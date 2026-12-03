@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#83AAD5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="RTU+" />
+  <meta name="apple-mobile-web-app-title" content="RTu+" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FEFFB9'/%3E%3Cstop offset='100%25' stop-color='%2383AAD5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='120' fill='url(%23g)'/%3E%3Crect x='96' y='156' width='320' height='200' rx='100' fill='rgba(255,255,255,0.45)' stroke='%23FFFFFF' stroke-width='10'/%3E%3Cpath d='M256 206v100M206 256h100' stroke='%23FFFFFF' stroke-width='32' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <title>RTU+ · Boni Campus Prototype</title>
+  <title>RTu+ · Boni Campus Prototype</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     /* Unified RTU Campus Map Palette & Helvetica Neue Typography */
@@ -426,7 +426,7 @@
           <div class="flex items-center justify-between">
             <div>
               <span class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Peer-to-Peer Campus Discovery</span>
-              <h2 class="text-lg font-bold tracking-tight text-slate-900">RTU+ Match</h2>
+              <h2 class="text-lg font-bold tracking-tight text-slate-900">RTu+ Match</h2>
             </div>
             <span class="text-[10.5px] font-bold px-2.5 py-1 rounded-full text-slate-900 border border-white" style="background-color: #FEFFB9;">
               RTU Verified
@@ -438,7 +438,7 @@
             <p class="text-[11px] font-bold text-slate-700 mb-1.5">Preference Filter</p>
             <div class="flex flex-wrap gap-1.5" id="match-pref-chips">
               <button onclick="setMatchPref('All', this)" class="match-pref pill-btn px-3 py-1.5 text-xs font-bold bg-slate-900 text-white">All</button>
-              <button onclick="setMatchPref('Fem', this)" class="match-pref pill-btn px-3 py-1.5 text-xs font-semibold bg-white/80 text-slate-900 border border-white">Fem</button>
+              <button onclick="setMatchPref('Female', this)" class="match-pref pill-btn px-3 py-1.5 text-xs font-semibold bg-white/80 text-slate-900 border border-white">Female</button>
               <button onclick="setMatchPref('Male', this)" class="match-pref pill-btn px-3 py-1.5 text-xs font-semibold bg-white/80 text-slate-900 border border-white">Male</button>
               <button onclick="setMatchPref('WLW', this)" class="match-pref pill-btn px-3 py-1.5 text-xs font-semibold bg-white/80 text-slate-900 border border-white">WLW</button>
               <button onclick="setMatchPref('MLM', this)" class="match-pref pill-btn px-3 py-1.5 text-xs font-semibold bg-white/80 text-slate-900 border border-white">MLM</button>
@@ -490,7 +490,7 @@
               <div class="flex items-center justify-between bg-white/90 rounded-2xl p-3 border border-white">
                 <div>
                   <span class="text-[10px] font-bold uppercase tracking-wider text-slate-900 px-2 py-0.5 rounded-full" style="background-color: #FEFFB9;">Connected</span>
-                  <h4 class="text-sm font-bold text-slate-900 mt-1" id="peer-name">2nd Yr BS Psychology · CAS</h4>
+                  <h4 class="text-sm font-bold text-slate-900 mt-1" id="peer-name">1st Yr BS Psychology · CAS</h4>
                   <p class="text-[11px] text-slate-600" id="peer-meta">Spot: B6 Library 2F · Vacant until 3:00 PM</p>
                 </div>
                 <button onclick="resetMatch()" class="pill-btn px-3 py-1.5 text-[11px] font-bold bg-slate-900 text-white">
@@ -521,7 +521,7 @@
         <div class="flex items-center justify-between px-1">
           <div>
             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Circular Campus Exchange</span>
-            <h2 class="text-lg font-bold tracking-tight text-slate-900">RTU+ Trade</h2>
+            <h2 class="text-lg font-bold tracking-tight text-slate-900">RTu+ Trade</h2>
           </div>
           <button onclick="openModal('modal-trade')" class="pill-btn px-3.5 py-2 bg-slate-900 text-white text-xs font-bold shadow-xs">
             + Post Listing
@@ -553,7 +553,7 @@
         <!-- Identity / Community Filter Pills -->
         <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
           <button onclick="filterCommIdentity('All', this)" class="comm-id pill-btn px-3 py-1 text-xs font-bold bg-slate-900 text-white shrink-0">All</button>
-          <button onclick="filterCommIdentity('Fem', this)" class="comm-id pill-btn px-3 py-1 text-xs font-semibold bg-white/80 text-slate-900 border border-white shrink-0">Fem</button>
+          <button onclick="filterCommIdentity('Female', this)" class="comm-id pill-btn px-3 py-1 text-xs font-semibold bg-white/80 text-slate-900 border border-white shrink-0">Female</button>
           <button onclick="filterCommIdentity('Male', this)" class="comm-id pill-btn px-3 py-1 text-xs font-semibold bg-white/80 text-slate-900 border border-white shrink-0">Male</button>
           <button onclick="filterCommIdentity('WLW', this)" class="comm-id pill-btn px-3 py-1 text-xs font-semibold bg-white/80 text-slate-900 border border-white shrink-0">WLW</button>
           <button onclick="filterCommIdentity('MLM', this)" class="comm-id pill-btn px-3 py-1 text-xs font-semibold bg-white/80 text-slate-900 border border-white shrink-0">MLM</button>
@@ -676,7 +676,7 @@
             </button>
           </div>
 
-          <!-- Large Circular PFP Uploader (Matches Notebook Sketch) -->
+          <!-- Large Circular PFP Uploader -->
           <div class="relative group">
             <label for="profile-pfp-upload" class="cursor-pointer block">
               <div id="profile-pfp-circle" class="w-28 h-28 rounded-full flex items-center justify-center overflow-hidden border-2 border-white shadow-md"
@@ -706,574 +706,509 @@
                    class="w-full rounded-full bg-white/90 border border-white px-3.5 py-2 focus:outline-none" />
             <input id="prof-input-handle" type="text" value="@hea.nvmb · BS Psychology (CAS-06-101A)" placeholder="@username · Program"
                    class="w-full rounded-full bg-white/90 border border-white px-3.5 py-2 focus:outline-none" />
-            <textarea id="prof-input-bio" rows="2" placeholder="Short campus bio..."
-                      class="w-full rounded-2xl bg-white/90 border border-white p-3 focus:outline-none resize-none">building rtu+ for boni campus · vacant block study sprints, barter &amp; iced coffee</textarea>
-            <input id="prof-input-music" type="text" value="Lust for Life — Lana Del Rey" placeholder="Now Playing / Music Vibe"
+            <textarea id="prof-input-bio" rows="2" placeholder="Short bio..."
+                      class="w-full rounded-2xl bg-white/90 border border-white px-3.5 py-2 focus:outline-none resize-none">building rtu+ for boni campus · vacant block study sprints, barter &amp; iced coffee</textarea>
+            <input id="prof-input-song" type="text" value="To the Bone" placeholder="Song Title"
                    class="w-full rounded-full bg-white/90 border border-white px-3.5 py-2 focus:outline-none" />
-            <button type="submit" class="pill-btn w-full py-2.5 bg-slate-900 text-white font-semibold">Save Profile</button>
+            <input id="prof-input-artist" type="text" value="Pamungkas" placeholder="Artist Name"
+                   class="w-full rounded-full bg-white/90 border border-white px-3.5 py-2 focus:outline-none" />
+            <button type="submit" class="pill-btn w-full py-2.5 bg-slate-900 text-white font-bold">
+              Save Card
+            </button>
           </form>
 
-          <!-- Bottom Now Playing / Music Vibe Pill (Matches Sketch) -->
-          <div class="w-full rounded-2xl p-3 border border-white flex items-center justify-between gap-2.5 text-left"
-               style="background: linear-gradient(135deg, rgba(254,255,185,0.75), rgba(131,170,213,0.45));">
-            <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center text-xs font-bold shrink-0">
-              ♫
+          <!-- Circular Music Badge (Matches Sketch) -->
+          <div class="w-full rounded-[22px] bg-white/80 border border-white p-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0 text-left">
+              <button onclick="toggleMusicSpin()" id="music-disc-btn"
+                      class="w-11 h-11 rounded-full shrink-0 flex items-center justify-center border-2 border-white shadow-sm"
+                      style="background: linear-gradient(135deg, #FEFFB9, #83AAD5);">
+                <div class="w-3 h-3 rounded-full bg-slate-900"></div>
+              </button>
+              <div class="min-w-0">
+                <span class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500 block">Campus Rotation</span>
+                <p class="text-xs font-bold text-slate-900 truncate" id="prof-display-song">To the Bone</p>
+                <p class="text-[11px] text-slate-600 truncate" id="prof-display-artist">Pamungkas</p>
+              </div>
             </div>
-            <div class="min-w-0 flex-1">
-              <span class="text-[9.5px] font-bold uppercase tracking-wider text-slate-600 block">Now Playing · Music Vibe</span>
-              <p class="text-xs font-bold text-slate-900 truncate" id="prof-display-music">Lust for Life — Lana Del Rey</p>
-            </div>
-            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/80 text-slate-800 shrink-0">On Repeat</span>
+            <span id="music-status-pill" class="text-[10px] font-bold px-2.5 py-1 rounded-full text-slate-900 shrink-0" style="background:#FEFFB9;">
+              On Repeat
+            </span>
           </div>
         </div>
       </section>
 
     </main>
 
-    <!-- Floating Frosted-Glass Bottom Navigation Dock (7 Tabs) -->
-    <nav class="absolute bottom-3 left-2.5 right-2.5 z-30 glass-strong px-1 py-1.5 flex items-center justify-between"
-         style="border-radius: 30px;">
-      <button onclick="switchTab('map')" class="nav-tab pill-btn flex-1 py-2 px-0.5 flex flex-col items-center gap-0.5 bg-slate-900 text-white" data-tab="map">
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
-        <span class="text-[9px] font-semibold">Map</span>
+    <!-- Floating Bottom 7-Tab Navigation Bar -->
+    <nav class="absolute bottom-3 left-3 right-3 z-30 glass-strong px-2 py-2 flex items-center justify-between shadow-lg">
+      <button onclick="switchTab('map')" class="nav-tab flex-1 flex flex-col items-center justify-center py-1 rounded-full bg-slate-900 text-white transition" data-tab="map">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="text-[9.5px] font-bold mt-0.5">Map</span>
       </button>
 
-      <button onclick="switchTab('match')" class="nav-tab pill-btn flex-1 py-2 px-0.5 flex flex-col items-center gap-0.5 text-slate-700" data-tab="match">
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-        <span class="text-[9px] font-semibold">Match</span>
+      <button onclick="switchTab('match')" class="nav-tab flex-1 flex flex-col items-center justify-center py-1 rounded-full text-slate-700 transition" data-tab="match">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="text-[9.5px] font-semibold mt-0.5">Match</span>
       </button>
 
-      <button onclick="switchTab('trade')" class="nav-tab pill-btn flex-1 py-2 px-0.5 flex flex-col items-center gap-0.5 text-slate-700" data-tab="trade">
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-        <span class="text-[9px] font-semibold">Trade</span>
+      <button onclick="switchTab('trade')" class="nav-tab flex-1 flex flex-col items-center justify-center py-1 rounded-full text-slate-700 transition" data-tab="trade">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="text-[9.5px] font-semibold mt-0.5">Trade</span>
       </button>
 
-      <button onclick="switchTab('community')" class="nav-tab pill-btn flex-1 py-2 px-0.5 flex flex-col items-center gap-0.5 text-slate-700" data-tab="community">
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
-        <span class="text-[9px] font-semibold">Community</span>
+      <button onclick="switchTab('community')" class="nav-tab flex-1 flex flex-col items-center justify-center py-1 rounded-full text-slate-700 transition" data-tab="community">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 8h10M7 12h10M7 16h6" stroke-linecap="round"/></svg>
+        <span class="text-[9.5px] font-semibold mt-0.5">Community</span>
       </button>
 
-      <button onclick="switchTab('mental')" class="nav-tab pill-btn flex-1 py-2 px-0.5 flex flex-col items-center gap-0.5 text-slate-700" data-tab="mental">
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
-        <span class="text-[9px] font-semibold">Mental</span>
+      <button onclick="switchTab('mental')" class="nav-tab flex-1 flex flex-col items-center justify-center py-1 rounded-full text-slate-700 transition" data-tab="mental">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="text-[9.5px] font-semibold mt-0.5">Mental</span>
       </button>
 
-      <button onclick="switchTab('suggest')" class="nav-tab pill-btn flex-1 py-2 px-0.5 flex flex-col items-center gap-0.5 text-slate-700" data-tab="suggest">
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
-        <span class="text-[9px] font-semibold">Suggest</span>
+      <button onclick="switchTab('suggest')" class="nav-tab flex-1 flex flex-col items-center justify-center py-1 rounded-full text-slate-700 transition" data-tab="suggest">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="text-[9.5px] font-semibold mt-0.5">Suggest</span>
       </button>
 
-      <button onclick="switchTab('profile')" class="nav-tab pill-btn flex-1 py-2 px-0.5 flex flex-col items-center gap-0.5 text-slate-700" data-tab="profile">
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
-        <span class="text-[9px] font-semibold">Profile</span>
+      <button onclick="switchTab('profile')" class="nav-tab flex-1 flex flex-col items-center justify-center py-1 rounded-full text-slate-700 transition" data-tab="profile">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="7" r="4"/></svg>
+        <span class="text-[9.5px] font-semibold mt-0.5">Profile</span>
       </button>
     </nav>
 
-    <!-- ==================== MODALS & SHEETS ==================== -->
-
-    <!-- Modal Overlay Backdrop -->
-    <div id="modal-backdrop" class="hidden absolute inset-0 z-40 bg-slate-900/25 backdrop-blur-sm flex items-end sm:items-center justify-center p-4" onclick="closeAllModals(event)">
-      
-      <!-- 1. Ask Crowd Modal (Map Status Ping) -->
-      <div id="modal-ask" class="hidden glass-strong w-full p-5 space-y-3.5" onclick="event.stopPropagation()">
+    <!-- ==================== MODAL: ASK CROWD ==================== -->
+    <div id="modal-ask" class="hidden absolute inset-0 z-40 bg-slate-900/35 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+      <div class="glass-strong w-full p-5 space-y-3.5 animate-fade-in">
         <div class="flex items-center justify-between">
           <div>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Live Campus Pulse</span>
-            <h3 class="text-base font-bold text-slate-900" id="ask-modal-location">Update Status: B2 · MAB</h3>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Live Crowdsourced Pulse</span>
+            <h3 class="text-base font-bold text-slate-900" id="ask-modal-title">Ask Crowd · B2 Main Building</h3>
           </div>
-          <button onclick="closeAllModals()" class="w-8 h-8 rounded-full bg-white/80 flex items-center justify-center text-xs font-bold">✕</button>
+          <button onclick="closeModal('modal-ask')" class="pill-btn w-8 h-8 bg-white/90 font-bold text-slate-700">×</button>
         </div>
-        <p class="text-xs text-slate-600">Tap a live condition to help fellow RTU students save time:</p>
-        <div class="grid grid-cols-2 gap-2">
-          <button onclick="postCrowdStatus('Empty · No Line')" class="pill-btn py-2.5 px-3 border border-white text-slate-900 font-semibold text-xs" style="background:#FEFFB9;">Empty · No Line</button>
-          <button onclick="postCrowdStatus('Moderate · ~10m')" class="pill-btn py-2.5 px-3 bg-white/85 border border-white text-slate-900 font-semibold text-xs">Moderate · ~10m</button>
-          <button onclick="postCrowdStatus('Long Line · Packed')" class="pill-btn py-2.5 px-3 border border-white text-slate-900 font-semibold text-xs" style="background:rgba(131,170,213,0.45);">Long Line · Packed</button>
-          <button onclick="postCrowdStatus('Aircon & Water OK')" class="pill-btn py-2.5 px-3 border border-white text-slate-900 font-semibold text-xs" style="background:linear-gradient(135deg,#FEFFB9,#83AAD5);">Aircon &amp; Water OK</button>
-        </div>
-      </div>
 
-      <!-- 2. Post Trade Item Modal -->
-      <div id="modal-trade" class="hidden glass-strong w-full p-5 space-y-3" onclick="event.stopPropagation()">
-        <div class="flex items-center justify-between">
-          <h3 class="text-base font-bold text-slate-900">Post to RTU+ Trade</h3>
-          <button onclick="closeAllModals()" class="w-8 h-8 rounded-full bg-white/80 flex items-center justify-center text-xs font-bold">✕</button>
-        </div>
-        <form onsubmit="addTradeItem(event)" class="space-y-2.5 text-xs">
-          <input id="trade-title-input" required type="text" placeholder="Item name (e.g., Lab Coat Medium, Sci-Cal)"
-                 class="w-full rounded-full bg-white/90 border border-white px-4 py-2.5 focus:outline-none" />
-          <div class="grid grid-cols-2 gap-2">
-            <select id="trade-cat-input" class="rounded-full bg-white/90 border border-white px-3.5 py-2.5 focus:outline-none font-medium">
-              <option value="Barter">Barter</option>
-              <option value="Buy & Sell">Buy &amp; Sell</option>
-              <option value="Yes Sign">Yes Sign (Free)</option>
-            </select>
-            <input id="trade-price-input" required type="text" placeholder="Price or Swap (e.g., ₱150 / Coffee)"
-                   class="rounded-full bg-white/90 border border-white px-3.5 py-2.5 focus:outline-none" />
-          </div>
-          <textarea id="trade-desc-input" rows="2" placeholder="Condition & RTU meetup spot (e.g., B2 MAB Lobby)..."
-                    class="w-full rounded-2xl bg-white/90 border border-white p-3 focus:outline-none resize-none"></textarea>
-          <button type="submit" class="pill-btn w-full py-3 bg-slate-900 text-white font-semibold">Publish Listing</button>
-        </form>
-      </div>
-
-      <!-- 3. Add Anonymous Vent Modal -->
-      <div id="modal-vent" class="hidden glass-strong w-full p-5 space-y-3" onclick="event.stopPropagation()">
-        <div class="flex items-center justify-between">
-          <div>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">100% Anonymous</span>
-            <h3 class="text-base font-bold text-slate-900">Post a Vent</h3>
-          </div>
-          <button onclick="closeAllModals()" class="w-8 h-8 rounded-full bg-white/80 flex items-center justify-center text-xs font-bold">✕</button>
-        </div>
-        <form onsubmit="addVentPost(event)" class="space-y-2.5 text-xs">
-          <input id="vent-tag-input" type="text" placeholder="Mood tag (optional, e.g., finals week, tired)"
-                 class="w-full rounded-full bg-white/90 border border-white px-4 py-2 focus:outline-none" />
-          <textarea id="vent-text-input" required rows="3" placeholder="What's weighing on you today? No names stored..."
-                    class="w-full rounded-2xl bg-white/90 border border-white p-3.5 focus:outline-none resize-none"></textarea>
-          <button type="submit" class="pill-btn w-full py-3 bg-slate-900 text-white font-semibold">Post Anonymously</button>
-        </form>
-      </div>
-
-      <!-- 4. Home / Goals Presentation Sheet -->
-      <div id="modal-info" class="hidden glass-strong w-full p-5 space-y-3" onclick="event.stopPropagation()">
-        <div class="flex items-center justify-between">
-          <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white">GE07 · STS Group 5</span>
-          <button onclick="closeAllModals()" class="w-8 h-8 rounded-full bg-white/80 flex items-center justify-center text-xs font-bold">✕</button>
-        </div>
-        <h3 class="text-lg font-bold text-slate-900" id="info-modal-title">RTU+ · Boni Campus OS</h3>
-        <p class="text-xs text-slate-700 leading-relaxed" id="info-modal-body"></p>
-        <div class="rounded-2xl p-3 text-[11px] bg-white/75 border border-white text-slate-700">
-          <strong>Architecture:</strong> ₱0-Capital Progressive Web App (PWA) designed for low-storage mobile browsers via Add to Home Screen.
-        </div>
-      </div>
-
-      <!-- 5. Group 5 "About · Get to Know" Team Showcase Modal -->
-      <div id="modal-team" class="hidden glass-strong w-full max-h-[82vh] overflow-y-auto no-scrollbar p-5 space-y-3" onclick="event.stopPropagation()">
-        <div class="flex items-center justify-between">
-          <div>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">GE07 · STS Group 5</span>
-            <h3 class="text-lg font-bold text-slate-900">Get to know RTU+</h3>
-          </div>
-          <button onclick="closeAllModals()" class="w-8 h-8 rounded-full bg-white/80 flex items-center justify-center text-xs font-bold">✕</button>
-        </div>
-        <p class="text-[11px] text-slate-600">Tap any member card to view their role &amp; socials, or tap their avatar to upload a photo.</p>
-        <div id="team-cards-list" class="space-y-2.5">
+        <div id="ask-feed-list" class="max-h-40 overflow-y-auto no-scrollbar space-y-2 text-xs">
           <!-- Populated by JS -->
         </div>
-      </div>
 
-      <!-- 6. iOS / Android "Add to Home Screen" Modal (Matches Notebook Sketch) -->
-      <div id="modal-install" class="hidden glass-strong w-full p-5 space-y-3.5" onclick="event.stopPropagation()">
-        <div class="flex items-center justify-between">
-          <div>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Install PWA · ₱0 Storage</span>
-            <h3 class="text-base font-bold text-slate-900">Add to Home Screen</h3>
+        <form onsubmit="postCrowdUpdate(event)" class="space-y-2">
+          <div class="flex gap-1.5">
+            <select id="ask-status-tag" class="rounded-full bg-white border border-white px-3 py-2 text-xs font-semibold text-slate-800 focus:outline-none">
+              <option value="Open / Chill">Open / Chill</option>
+              <option value="Moderate Line">Moderate Line</option>
+              <option value="Packed">Packed</option>
+              <option value="CR Bidet OK">CR Bidet OK</option>
+            </select>
+            <input id="ask-input" type="text" placeholder="Ask queue, aircon, or prof status..."
+                   class="flex-1 rounded-full bg-white border border-white px-3.5 py-2 text-xs focus:outline-none" />
           </div>
-          <button onclick="closeInstallModal()" class="w-8 h-8 rounded-full bg-white/80 flex items-center justify-center text-xs font-bold">✕</button>
-        </div>
-
-        <!-- iOS vs Android Toggle Pills -->
-        <div class="grid grid-cols-2 gap-2 bg-white/60 p-1.5 rounded-full border border-white">
-          <button onclick="setInstallOS('ios')" id="btn-os-ios" class="pill-btn py-2 text-xs font-bold bg-slate-900 text-white">iOS (Safari)</button>
-          <button onclick="setInstallOS('android')" id="btn-os-android" class="pill-btn py-2 text-xs font-semibold text-slate-800">Android (Chrome)</button>
-        </div>
-
-        <!-- OS Instructions Card -->
-        <div id="install-steps-box" class="rounded-2xl p-3.5 border border-white text-xs text-slate-800 space-y-1.5 leading-relaxed"
-             style="background: linear-gradient(135deg, rgba(254,255,185,0.7), rgba(131,170,213,0.35));">
-          <p><strong>1.</strong> Open <strong>RTU+</strong> in <strong>Safari</strong> on your iPhone.</p>
-          <p><strong>2.</strong> Tap the <strong>Share</strong> icon (square with upward arrow) at the bottom bar.</p>
-          <p><strong>3.</strong> Scroll down and tap <strong>"Add to Home Screen"</strong> → <strong>Add</strong>.</p>
-        </div>
-
-        <!-- Don't Show Again Checkbox + Done Button -->
-        <div class="flex items-center justify-between pt-1">
-          <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer select-none">
-            <input id="dont-show-install" type="checkbox" class="rounded accent-slate-900 w-4 h-4" />
-            <span>Don't show again</span>
-          </label>
-          <button onclick="closeInstallModal()" class="pill-btn px-4 py-2 bg-slate-900 text-white text-xs font-semibold">
-            Got it
+          <button type="submit" class="pill-btn w-full py-2.5 bg-slate-900 text-white text-xs font-bold">
+            Post Live Update
           </button>
-        </div>
+        </form>
       </div>
-
     </div>
 
-    <!-- Subtle Floating Toast Notification -->
-    <div id="toast" class="hidden absolute top-20 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-semibold px-4 py-2 rounded-full shadow-lg whitespace-nowrap">
-      Updated!
+    <!-- ==================== MODAL: POST TRADE LISTING ==================== -->
+    <div id="modal-trade" class="hidden absolute inset-0 z-40 bg-slate-900/35 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+      <div class="glass-strong w-full p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-bold text-slate-900">Post to RTu+ Trade</h3>
+          <button onclick="closeModal('modal-trade')" class="pill-btn w-8 h-8 bg-white/90 font-bold text-slate-700">×</button>
+        </div>
+        <form onsubmit="submitTradeListing(event)" class="space-y-2.5 text-xs">
+          <input id="trade-title" type="text" required placeholder="Item or Service (e.g., GE07 Reviewer, Scientific Calc)"
+                 class="w-full rounded-full bg-white border border-white px-3.5 py-2.5 focus:outline-none" />
+          <div class="grid grid-cols-2 gap-2">
+            <select id="trade-cat" class="rounded-full bg-white border border-white px-3 py-2.5 font-semibold focus:outline-none">
+              <option value="Buy & Sell">Buy &amp; Sell</option>
+              <option value="Barter">Barter</option>
+              <option value="Free-Box">Free-Box</option>
+              <option value="Yes Sign">Yes Sign</option>
+            </select>
+            <input id="trade-price" type="text" required placeholder="₱80 / Swap / ₱0"
+                   class="rounded-full bg-white border border-white px-3.5 py-2.5 focus:outline-none" />
+          </div>
+          <input id="trade-spot" type="text" required placeholder="Safe Meetup Pin (e.g., B2 Lobby, Promenade)"
+                 class="w-full rounded-full bg-white border border-white px-3.5 py-2.5 focus:outline-none" />
+          <button type="submit" class="pill-btn w-full py-3 bg-slate-900 text-white font-bold">
+            Publish Listing
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: ADD ANONYMOUS VENT ==================== -->
+    <div id="modal-vent" class="hidden absolute inset-0 z-40 bg-slate-900/35 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+      <div class="glass-strong w-full p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-600">100% Anonymous</span>
+            <h3 class="text-base font-bold text-slate-900">Share on Vent Wall</h3>
+          </div>
+          <button onclick="closeModal('modal-vent')" class="pill-btn w-8 h-8 bg-white/90 font-bold text-slate-700">×</button>
+        </div>
+        <form onsubmit="submitVent(event)" class="space-y-2.5 text-xs">
+          <select id="vent-tag" class="w-full rounded-full bg-white border border-white px-3.5 py-2.5 font-semibold focus:outline-none">
+            <option value="Finals Burnout">Mood: Finals Burnout</option>
+            <option value="Quiet Encouragement">Mood: Quiet Encouragement</option>
+            <option value="Allowance / Commute">Mood: Allowance / Commute</option>
+            <option value="Need a Listener">Mood: Need a Listener</option>
+          </select>
+          <textarea id="vent-text" rows="3" required placeholder="Let it out safely—no usernames, no judgment..."
+                    class="w-full rounded-[22px] bg-white border border-white p-3.5 focus:outline-none resize-none"></textarea>
+          <button type="submit" class="pill-btn w-full py-3 bg-slate-900 text-white font-bold">
+            Post Anonymously
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: ABOUT / GROUP 5 TEAM (LOCKED PFPS) ==================== -->
+    <div id="modal-team" class="hidden absolute inset-0 z-40 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="glass-strong w-full max-h-[84dvh] overflow-y-auto no-scrollbar p-5 space-y-3.5">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-600">GE07 · STS GROUP 5</span>
+            <h3 class="text-xl font-extrabold tracking-tight text-slate-900 mt-0.5">Get to know RTU+</h3>
+          </div>
+          <button onclick="closeModal('modal-team')" class="pill-btn w-8 h-8 bg-white/90 font-bold text-slate-700 shrink-0 shadow-2xs">×</button>
+        </div>
+
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Tap any member card to view their role &amp; socials.
+        </p>
+
+        <div id="team-member-list" class="space-y-2.5">
+          <!-- Populated by JS with expandable member cards & locked read-only PFPs -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: HOME / GOALS INFO ==================== -->
+    <div id="modal-info" class="hidden absolute inset-0 z-40 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="glass-strong w-full p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-bold text-slate-900" id="info-modal-title">RTu+ Overview</h3>
+          <button onclick="closeModal('modal-info')" class="pill-btn w-8 h-8 bg-white/90 font-bold text-slate-700">×</button>
+        </div>
+        <div id="info-modal-body" class="text-xs text-slate-700 space-y-2 leading-relaxed">
+          <!-- Populated by JS -->
+        </div>
+        <button onclick="closeModal('modal-info')" class="pill-btn w-full py-2.5 bg-slate-900 text-white text-xs font-bold">
+          Got it
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: ADD TO HOME SCREEN (START) ==================== -->
+    <div id="modal-install" class="hidden absolute inset-0 z-40 bg-slate-900/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+      <div class="glass-strong w-full p-5 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Zero App-Store Fees</span>
+            <h3 class="text-base font-bold text-slate-900">Add RTu+ to Home Screen</h3>
+          </div>
+          <button onclick="closeModal('modal-install')" class="pill-btn w-8 h-8 bg-white/90 font-bold text-slate-700">×</button>
+        </div>
+        <div class="bg-white/85 rounded-2xl p-3.5 border border-white space-y-2 text-xs text-slate-700">
+          <p><strong>iPhone (Safari):</strong> Tap the <strong>Share</strong> icon at the bottom → scroll down and tap <strong>Add to Home Screen</strong>.</p>
+          <p><strong>Android (Chrome):</strong> Tap the <strong>⋮ Menu</strong> at the top-right → tap <strong>Add to Home screen</strong> or <strong>Install app</strong>.</p>
+        </div>
+        <button id="native-install-btn" onclick="triggerNativeInstall()" class="hidden pill-btn w-full py-3 bg-slate-900 text-white text-xs font-bold">
+          Install App Now
+        </button>
+        <button onclick="closeModal('modal-install')" class="pill-btn w-full py-2.5 font-bold text-xs text-slate-900 border border-white"
+                style="background: linear-gradient(135deg, #FEFFB9, #83AAD5);">
+          Continue to RTu+
+        </button>
+      </div>
     </div>
 
   </div>
 
   <script>
-    // ==================== STATE & OFFICIAL RTU - BONI CAMPUS DATA ====================
-    const pins = {
+    // ==================== STATE & DATA ====================
+    const CAMPUS_PINS = {
       b2: {
-        name: "B2 · Main Building (MAB)",
-        cardTitle: "B2 · Main Building (MAB) — Rm 402",
-        meta: "4th Floor, Left Wing · Registrar & Admin · 2F CR Bidet OK",
-        eta: "1 min walk",
-        dist: "65 meters",
-        path: "M 170 163 L 184 176"
+        title: 'B2 · Main Building (MAB)',
+        place: 'B2 · Main Building (MAB) — Rm 402',
+        meta: '4th Floor, Left Wing · Registrar & Admin · 2F CR Bidet OK',
+        eta: '1 min walk',
+        dist: '65 meters',
+        route: 'M 170 163 L 184 176',
+        steps: '1. From Promenade, step south into B2 (Main Building / MAB).<br>2. Take West Stairs or Elevator to 4th Floor → Room 402.'
       },
       b1: {
-        name: "B1 · Wellness & Health Bldg",
-        cardTitle: "B1 · Wellness & Health Building",
-        meta: "University Clinic, Medical/Dental & Guidance Counseling (CASU)",
-        eta: "1 min walk",
-        dist: "75 meters",
-        path: "M 170 163 L 160 196"
+        title: 'B1 · Wellness & Health / CASU',
+        place: 'B1 · Wellness & Health Building (CASU)',
+        meta: 'Ground Floor Clinic · Guidance & Counseling · Calm Aircon',
+        eta: '2 min walk',
+        dist: '95 meters',
+        route: 'M 170 163 L 160 194',
+        steps: '1. Walk past B2 entrance toward Boni Ave gate.<br>2. B1 Wellness & CASU is directly on the south wing.'
       },
       b3: {
-        name: "B3 · Old Building (OB)",
-        cardTitle: "B3 · Old Building (OB)",
-        meta: "L-Wing Lecture Rooms & Student Org Offices along Promenade",
-        eta: "1 min walk",
-        dist: "45 meters",
-        path: "M 170 163 L 132 151"
-      },
-      b4: {
-        name: "B4 · Laboratory Building",
-        cardTitle: "B4 · Science & Technical Laboratory",
-        meta: "Chemistry, Biology & Physics Lab Rooms · Near Exit Gate 4",
-        eta: "2 min walk",
-        dist: "145 meters",
-        path: "M 170 163 L 56.5 151 L 56.5 74"
-      },
-      b5: {
-        name: "B5 · Josefine Estolas Building",
-        cardTitle: "B5 · Josefine Estolas Building (ESTOLAS)",
-        meta: "Academic Classrooms & Faculty Rooms · Beside Dormitory",
-        eta: "2 min walk",
-        dist: "120 meters",
-        path: "M 170 163 L 89 151 L 89 83"
+        title: 'B3 · Old Building (OB)',
+        place: 'B3 · Old Building (OB) — Promenade Wing',
+        meta: 'CAS & Humanities Rooms · Shaded Corridor · Water Station',
+        eta: '1 min walk',
+        dist: '40 meters',
+        route: 'M 170 163 L 132 152',
+        steps: '1. Step north directly off the Promenade walkway into B3 Old Building.'
       },
       b6: {
-        name: "B6 · Library Building",
-        cardTitle: "B6 · University Library Building",
-        meta: "Aircon Cold · Strong Campus Wi-Fi · Quiet Study Hall",
-        eta: "2 min walk",
-        dist: "140 meters",
-        path: "M 170 163 L 126 151 L 126 40"
-      },
-      b7: {
-        name: "B7 · Lydia M. Profeta Building",
-        cardTitle: "B7 · Lydia M. Profeta Building (PROFETA)",
-        meta: "North Academic Wing overlooking University Quadrangle",
-        eta: "2 min walk",
-        dist: "115 meters",
-        path: "M 170 163 L 172 66"
-      },
-      b8: {
-        name: "B8 · Research & Development Bldg",
-        cardTitle: "B8 · Research & Development Building (R&D)",
-        meta: "Innovation & Research Offices · Near Gate 5 Walkway",
-        eta: "3 min walk",
-        dist: "160 meters",
-        path: "M 170 163 L 250 151 L 270 55"
+        title: 'B6 · University Library',
+        place: 'B6 · Library Building — 2nd Floor Reading Hall',
+        meta: 'Aircon · Charging Outlets · Quiet Study Zone',
+        eta: '3 min walk',
+        dist: '160 meters',
+        route: 'M 170 163 L 220 140 L 126 42',
+        steps: '1. Head east along Promenade past B3.<br>2. Walk north toward Dormitory to reach B6 Library.'
       },
       snagah: {
-        name: "SNAGAH · Sen. Neptali Gonzales Academic Hall",
-        cardTitle: "SNAGAH (TED) · Academic Hall",
-        meta: "College of Education & Lecture Halls · Near Exit Gate 5",
-        eta: "3 min walk",
-        dist: "185 meters",
-        path: "M 170 163 L 250 151 L 302 40"
+        title: 'SNAGAH (TED)',
+        place: 'SNAGAH Building — Teacher Education Dept.',
+        meta: 'Northeast Corner near Gate 5 · Lecture & Demo Rooms',
+        eta: '4 min walk',
+        dist: '210 meters',
+        route: 'M 170 163 L 245 140 L 302 42',
+        steps: '1. Follow the east walkway past B3 and B8.<br>2. Enter SNAGAH next to Exit Gate 5.'
       },
       quad: {
-        name: "University Quadrangle & Stage",
-        cardTitle: "RTU University Quadrangle",
-        meta: "Central Open Court, Event Stage & Student Tambayan Benches",
-        eta: "1 min walk",
-        dist: "55 meters",
-        path: "M 170 163 L 170 113"
+        title: 'University Quadrangle & Stage',
+        place: 'University Quadrangle & Covered Stage',
+        meta: 'PE Drills · Org Booths · Campus Assemblies',
+        eta: '1 min walk',
+        dist: '55 meters',
+        route: 'M 170 163 L 170 120',
+        steps: '1. Walk north through the B3 breezeway straight to the Quadrangle.'
       },
       gym: {
-        name: "University Gymnasium",
-        cardTitle: "RTU University Gymnasium",
-        meta: "PE Classes, Indoor Courts & Sports Events · Beside Food Kiosk",
-        eta: "1 min walk",
-        dist: "90 meters",
-        path: "M 170 163 L 83 189"
+        title: 'University Gymnasium',
+        place: 'University Gymnasium — West Wing',
+        meta: 'PE Classes · Intramurals · Indoor Court',
+        eta: '2 min walk',
+        dist: '110 meters',
+        route: 'M 170 163 L 83 188',
+        steps: '1. Walk west along Promenade past Kiosk.<br>2. Enter University Gymnasium on the southwest side.'
+      },
+      b7: {
+        title: 'B7 · Lydia M. Profeta Building',
+        place: 'B7 · Lydia M. Profeta Building',
+        meta: 'North Central Wing · Lecture Halls & Faculty Offices',
+        eta: '2 min walk',
+        dist: '135 meters',
+        route: 'M 170 163 L 225 140 L 172 68',
+        steps: '1. Pass Quadrangle east corridor toward B7 Profeta Building.'
+      },
+      b4: {
+        title: 'B4 · Laboratory Building',
+        place: 'B4 · Science & Chemistry Laboratory Building',
+        meta: 'Northwest Wing · Gen Chem & Bio Labs (Lab Gown Req.)',
+        eta: '3 min walk',
+        dist: '175 meters',
+        route: 'M 170 163 L 56 140 L 56 76',
+        steps: '1. Walk west toward Gate 4.<br>2. Turn north past B3 to B4 Laboratory Building.'
+      },
+      b5: {
+        title: 'B5 · Josefine Estolas Building',
+        place: 'B5 · Josefine Estolas Building',
+        meta: 'Northwest Academic Wing · Adjacent to B4 & Dorm',
+        eta: '3 min walk',
+        dist: '165 meters',
+        route: 'M 170 163 L 89 140 L 89 85',
+        steps: '1. Head toward the northwest corridor beside B4 Laboratory.'
+      },
+      b8: {
+        title: 'B8 · Research & Development',
+        place: 'B8 · Research & Development Building',
+        meta: 'Northeast Wing · Research Offices & Seminar Rooms',
+        eta: '3 min walk',
+        dist: '190 meters',
+        route: 'M 170 163 L 245 140 L 270 57',
+        steps: '1. Walk along the east perimeter walkway north of B3 to B8.'
       }
     };
 
-    let currentPinKey = 'b2';
+    let selectedPinKey = 'b2';
+    let matchPref = 'All';
+    let matchMode = 'Study Sprint';
+    let tradeFilter = 'All';
+    let commIdentity = 'All';
 
-    const liveStatuses = [
-      { loc: "B2 Registrar", status: "Moderate · ~10m", color: "#83AAD5" },
-      { loc: "B6 Library", status: "Aircon Cold · Seats Open", color: "#FEFFB9" },
-      { loc: "B2 2F CR", status: "Bidet & Water OK", color: "#83AAD5" },
-      { loc: "Food Kiosk", status: "Short Line", color: "#FEFFB9" }
+    const STATUS_PILLS = [
+      'B2 Registrar: Moderate · ~10m',
+      'B6 Library: Aircon OK · 14 seats',
+      'B3 Promenade: Shaded · Chill',
+      'B2 2F CR: Bidet & Water OK'
     ];
 
-    const teamMembers = [
-      {
-        id: 'heart',
-        name: "Heart Mabini",
-        role: "Group Leader · Lead Architect, UI/UX & Developer",
-        socials: "IG: @hea.nvmb · FB: Heart Mabini · mabiniheart@gmail.com",
-        initials: "HM",
-        photo: ""
-      },
-      {
-        id: 'ariahnne',
-        name: "Ariahnne Liday",
-        role: "Researcher · Campus Data & Student Validation",
-        socials: "IG: @rineanha · Group 5 (CAS-06-101A)",
-        initials: "AL",
-        photo: ""
-      },
-      {
-        id: 'feona',
-        name: "Feona Hallares",
-        role: "Researcher · Market Survey & Student Demographics",
-        socials: "FB: Feona Trixie Hallares · Group 5 (CAS-06-101A)",
-        initials: "FH",
-        photo: ""
-      },
-      {
-        id: 'shane',
-        name: "Shane Gurrobat",
-        role: "Operations · Rollout & Campus Promotion",
-        socials: "FB: Shane Gurrobat · Group 5 (CAS-06-101A)",
-        initials: "SG",
-        photo: ""
-      },
-      {
-        id: 'trixie',
-        name: "Trixie Macarilay",
-        role: "Product Researcher · Feature Documentation & STS Alignment",
-        socials: "IG: @bringerofjoyy · Group 5 (CAS-06-101A)",
-        initials: "TM",
-        photo: ""
-      }
+    const CROWD_UPDATES = [
+      { spot: 'B2 Registrar', tag: 'Moderate Line', text: '10-minute wait for window 2, moving steady.', time: '3m ago' },
+      { spot: 'B6 Library 2F', tag: 'Open / Chill', text: 'Cold aircon and 6 outlet seats open near the back!', time: '8m ago' },
+      { spot: 'B2 2F CR', tag: 'CR Bidet OK', text: 'Clean and water pressure is working fine.', time: '14m ago' }
     ];
-    let expandedMemberId = 'heart';
 
-    // ==================== 3. TRADE, COMMUNITY, MENTAL, SUGGEST DATA ====================
-    let currentTradeFilter = 'All';
-    let currentCommIdentity = 'All';
-    let currentMatchPref = 'All';
-    let currentMatchMode = 'Study Sprint';
+    const TRADE_ITEMS = [
+      { title: 'GE07 STS Printed Reviewer + Notes', cat: 'Barter', price: 'Swap Iced Coffee', spot: 'B6 Library Lobby', seller: '1st Yr BS Psych' },
+      { title: 'Casio fx-991ES Plus Sci-Calc', cat: 'Buy & Sell', price: '₱350', spot: 'B2 Main Lobby', seller: '2nd Yr Civil Eng' },
+      { title: 'Extra Lab Gown (Medium, Washed)', cat: 'Free-Box', price: '₱0 Free', spot: 'B4 Lab Corridor', seller: '1st Yr Biology' },
+      { title: 'Need: 1x Yellow Pad & Scantron', cat: 'Yes Sign', price: '₱35 / Swap', spot: 'Promenade Kiosk', seller: '1st Yr BSBA' },
+      { title: 'Handmade Crochet Hibiscus Clip', cat: 'Buy & Sell', price: '₱65', spot: 'B3 Old Bldg', seller: 'CAS-06-101A' },
+      { title: 'MMW & PurCom Summarized Deck', cat: 'Free-Box', price: '₱0 Free', spot: 'Quadrangle Bleachers', seller: '1st Yr BS Psych' }
+    ];
 
-    let tradeItems = [
+    const PERMIT_POSTS = [
+      { title: 'CAS Org Booth & Room Reservation Permit', office: 'OSA / B2 2nd Floor', identity: 'All', desc: 'Submit activity proposals at least 5 working days prior with adviser signature.' },
+      { title: 'Women & Safe Spaces Campus Desk', office: 'B1 CASU / Gender & Dev', identity: 'Female', desc: 'Walk-in support, peer accompaniment, and safe-zone reporting available Mon–Fri.' },
+      { title: 'Pride & Inclusive Peer Circle Meetup', office: 'B3 Promenade Lounge', identity: 'WLW', desc: 'Open vacant-block solidarity & study session every Wednesday 3:00–5:00 PM.' },
+      { title: 'Men’s Wellness & Peer Support Check-in', office: 'B1 CASU Room 104', identity: 'Male', desc: 'Confidential stress & academic coaching open to all RTU – Boni students.' },
+      { title: 'Queer Student Mutual-Aid & Study Hub', office: 'B6 Library Group Table', identity: 'MLM', desc: 'Peer notes sharing and safe campus buddy pairing during exam weeks.' }
+    ];
+
+    const DONATION_POSTS = [
+      { title: 'Bigay-daan: Extra Bluebooks & Scantrons', drive: 'Finals Week Mutual Aid', progress: '48 / 60 kits ready', spot: 'B2 Lobby Drop-box' },
+      { title: 'Preloved RTU Uniform & PE Shirt Drive', drive: 'Freshman Support', progress: '22 sets donated', spot: 'B3 Student Lounge' }
+    ];
+
+    let TASKS = [
+      { text: 'Submit GE07 STS Term Paper & PWA Link', done: true },
+      { text: 'B2 Registrar: Claim Certified True Copy', done: true },
+      { text: 'PurCom Group 4 Slides Final Check', done: false },
+      { text: 'CWTS Bandaging Practical Review', done: false }
+    ];
+
+    const VENTS = [
+      { tag: 'Finals Burnout', text: 'Ang bigat ng sunod-sunod na deadlines pero kakayanin natin ’to one task at a time. Hingang malalim muna sa Promenade.', hugs: 19, time: '12m ago' },
+      { tag: 'Quiet Encouragement', text: 'To whoever is reviewing alone sa B6 Library right now: proud of you for showing up today even when you’re tired.', hugs: 34, time: '29m ago' },
+      { tag: 'Allowance / Commute', text: 'Petsa de peligro na naman pero salamat sa ₱0 free-box reviewers dito, nakatipid ako sa printing!', hugs: 15, time: '1h ago' }
+    ];
+
+    const SUGGESTIONS = [
+      { text: 'Add live socket availability counter for B6 Library 2nd floor!', time: 'Today' },
+      { text: 'Include Boni MRT / Jeepney commute traffic ping around 6 PM.', time: 'Yesterday' }
+    ];
+
+    // Locked Group 5 Team Roster (Read-only PFPs — viewers cannot edit or upload)
+    const TEAM_MEMBERS = [
       {
-        id: 1,
-        title: "Casio fx-991ES Plus",
-        category: "Barter",
-        price: "Barter / ₱250",
-        desc: "Working solar + battery. Swap for iced coffee or engineering pad!",
-        seller: "2nd Yr CE · B2 MAB Lobby",
-        interested: 7,
-        liked: false,
-        saved: false,
-        badgeBg: "#FEFFB9",
-        badgeText: "#14181F"
+        name: 'Heart Mabini',
+        role: 'Group Leader · Lead Architect, UI/UX & Full-Stack Builder',
+        socials: 'IG: @hea.nvmb · FB: Heart Mabini · mabiniheart@gmail.com',
+        initials: 'HM',
+        gradient: 'linear-gradient(135deg, #FEFFB9 0%, #83AAD5 100%)',
+        expanded: true
       },
       {
-        id: 2,
-        title: "BS Psych 1st Yr Reviewers",
-        category: "Yes Sign",
-        price: "Free (Yes Sign)",
-        desc: "Printed & highlighted UTS, PurCom, and Intro to Psych transes.",
-        seller: "1st Yr Psych · CAS",
-        interested: 14,
-        liked: true,
-        saved: false,
-        badgeBg: "#83AAD5",
-        badgeText: "#FFFFFF"
+        name: 'Ariahnne Liday',
+        role: 'Researcher · Campus Data & Student Validation',
+        socials: 'GE07 · STS Group 5 · RTU – Boni Campus',
+        initials: 'AL',
+        gradient: 'linear-gradient(135deg, #FEFFB9 0%, #83AAD5 100%)',
+        expanded: false
       },
       {
-        id: 3,
-        title: "Crochet Hibiscus Hair Clip",
-        category: "Buy & Sell",
-        price: "₱85 each",
-        desc: "Handmade gradient yarn w/ pearl center. Meetup at Promenade!",
-        seller: "CAS Student Hustle",
-        interested: 11,
-        liked: false,
-        saved: true,
-        badgeBg: "#14181F",
-        badgeText: "#FEFFB9"
+        name: 'Feona Hallares',
+        role: 'Researcher · Market Survey & Student Discovery',
+        socials: 'GE07 · STS Group 5 · RTU – Boni Campus',
+        initials: 'FH',
+        gradient: 'linear-gradient(135deg, #FEFFB9 0%, #83AAD5 100%)',
+        expanded: false
       },
       {
-        id: 4,
-        title: "White Lab Gown (Medium)",
-        category: "Free-Box",
-        price: "Free-Box Share",
-        desc: "Used 1 sem in Gen Chem, freshly washed. Pickup near B4 Lab.",
-        seller: "1st Yr Bio · B4 Lab",
-        interested: 5,
-        liked: false,
-        saved: false,
-        badgeBg: "#83AAD5",
-        badgeText: "#FFFFFF"
+        name: 'Shane Gurrobat',
+        role: 'Operations · Rollout & Campus Promotion',
+        socials: 'GE07 · STS Group 5 · RTU – Boni Campus',
+        initials: 'SG',
+        gradient: 'linear-gradient(135deg, #FEFFB9 0%, #83AAD5 100%)',
+        expanded: false
+      },
+      {
+        name: 'Trixie Macarilay',
+        role: 'Product Researcher · Feature Documentation & QA',
+        socials: 'GE07 · STS Group 5 · RTU – Boni Campus',
+        initials: 'TM',
+        gradient: 'linear-gradient(135deg, #FEFFB9 0%, #83AAD5 100%)',
+        expanded: false
       }
     ];
 
-    const permitPosts = [
-      {
-        tag: "Permit Announcement",
-        identity: "All",
-        title: "CAS Organization Week Booths",
-        body: "Approved use of University Quadrangle (8:00 AM–5:00 PM). Student merch & art booths welcome.",
-        time: "1h ago"
-      },
-      {
-        tag: "Library Notice",
-        identity: "All",
-        title: "Extended Study Hours at B6 Library",
-        body: "B6 Library Building 2F open until 7:30 PM during Finals Week. Present validated RTU ID at entry.",
-        time: "3h ago"
-      },
-      {
-        tag: "Safe Space Circle",
-        identity: "WLW",
-        title: "Queer & Ally Study Tambayan",
-        body: "Open vacant-hour reading & peer support circle every Friday 2:00 PM at Quadrangle East Benches.",
-        time: "5h ago"
-      }
+    const PEERS_POOL = [
+      { name: '1st Yr BS Psychology · CAS', pref: 'Female', spot: 'B6 Library 2F · Vacant until 3:00 PM' },
+      { name: '2nd Yr BS Civil Eng · CEA', pref: 'Male', spot: 'B3 Promenade · Vacant 1:30–4:00 PM' },
+      { name: '1st Yr BA Political Science · CAS', pref: 'WLW', spot: 'B6 Library 1F · Study Sprint' },
+      { name: '1st Yr BSIT · CICT', pref: 'MLM', spot: 'B2 Main Lobby · Food Split' },
+      { name: '1st Yr BS Psychology · CAS', pref: 'Rather not say', spot: 'Quadrangle Bleachers · ₱0 Tambay' }
     ];
 
-    let donationDrives = [
-      {
-        id: 1,
-        title: "Scantron & Bluebook Student Pool",
-        desc: "Free exam sheets & pens for students short on allowance this week.",
-        raised: 680,
-        goal: 1000,
-        supporters: 24
-      },
-      {
-        id: 2,
-        title: "Campus Cats Food & Vet Fund",
-        desc: "Community-led feeding bowls near B2 MAB & SNAGAH walkways.",
-        raised: 1250,
-        goal: 1500,
-        supporters: 39
-      }
-    ];
+    // ==================== INITIALIZATION ====================
+    function initApp() {
+      renderStatusPills();
+      renderAskFeed();
+      renderTrade();
+      renderCommunity();
+      renderTasks();
+      renderVents();
+      renderSuggestions();
+      renderTeamMembers();
+    }
 
-    let tasks = [
-      { id: 1, text: "GE07 STS RTU+ Prototype & Term Paper", done: true },
-      { id: 2, text: "PurCom Multimodal Advocacy Slides", done: true },
-      { id: 3, text: "CWTS Bandaging Practical Drill", done: false },
-      { id: 4, text: "Gen Chem Final Lab Clearance", done: false }
-    ];
-
-    let vents = [
-      {
-        id: 1,
-        tag: "mga - i'm okay · 12m ago",
-        text: "Vent... super overwhelmed with back-to-back deadlines at B2 MAB pero kakayanin natin 'to.",
-        comments: ["Hinga muna! Kaya mo 'yan, 1 step at a time 💛", "Same!! Bili ka muna iced coffee sa Food Kiosk."]
-      },
-      {
-        id: 2,
-        tag: "commute · 48m ago",
-        text: "hirap mag-commute sa Boni Ave pag biglang umuulan tapos 7:30 AM class, sana safe lahat nakauwi.",
-        comments: ["Ingat pauwi!!"]
-      }
-    ];
-
-    let suggestions = [
-      { text: "Add water refilling station pins inside B2 MAB & SNAGAH!", time: "Today" },
-      { text: "Include B3 Registrar lunch break hours so freshmen don't line up at 12 NN.", time: "Yesterday" }
-    ];
-
-    // ==================== NAVIGATION & UI HELPERS ====================
+    // ==================== NAVIGATION & TABS ====================
     function switchTab(tabName) {
-      const tabs = ['map', 'match', 'trade', 'community', 'mental', 'suggest', 'profile'];
-      tabs.forEach(t => {
-        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
+      const sections = ['map', 'match', 'trade', 'community', 'mental', 'suggest', 'profile'];
+      sections.forEach((s) => {
+        const el = document.getElementById('tab-' + s);
+        if (el) el.classList.toggle('hidden', s !== tabName);
       });
 
-      document.querySelectorAll('.nav-tab').forEach(btn => {
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
         const isActive = btn.dataset.tab === tabName;
         btn.classList.toggle('bg-slate-900', isActive);
         btn.classList.toggle('text-white', isActive);
         btn.classList.toggle('text-slate-700', !isActive);
       });
-
-      document.getElementById('screen-container').scrollTop = 0;
     }
 
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.remove('hidden');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2200);
+    // ==================== MAP FUNCTIONS ====================
+    function renderStatusPills() {
+      const wrap = document.getElementById('map-status-pills');
+      wrap.innerHTML = STATUS_PILLS.map(
+        (txt) => `<span class="shrink-0 px-3 py-1 rounded-full bg-white/85 border border-white text-[11px] font-semibold text-slate-800 shadow-2xs flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#83AAD5]"></span>${txt}
+        </span>`
+      ).join('');
     }
 
-    // ==================== MAP & CUSTOM UPLOAD FUNCTIONS ====================
-    function renderMapStatuses() {
-      const container = document.getElementById('map-status-pills');
-      container.innerHTML = liveStatuses.map(s => `
-        <div class="glass-card px-3 py-1.5 flex items-center gap-1.5 shrink-0 text-[11px] font-bold">
-          <span class="w-2.5 h-2.5 rounded-full border border-slate-900/20" style="background-color: ${s.color};"></span>
-          <span class="text-slate-900">${s.loc}:</span>
-          <span class="text-slate-700 font-semibold">${s.status}</span>
-        </div>
-      `).join('');
-    }
+    function selectPin(pinKey) {
+      const data = CAMPUS_PINS[pinKey];
+      if (!data) return;
+      selectedPinKey = pinKey;
 
-    function selectPin(key) {
-      currentPinKey = key;
-      const p = pins[key];
-      document.getElementById('map-selected-title').textContent = p.name;
-      document.getElementById('place-card-name').textContent = p.cardTitle;
-      document.getElementById('place-card-meta').textContent = p.meta;
-      document.getElementById('place-card-eta').textContent = p.eta;
-      document.getElementById('place-card-dist').textContent = p.dist;
-      document.getElementById('nav-step-text').innerHTML = `1. Walk along the Promenade toward <strong>${p.name}</strong>.<br>2. Follow campus markers (${p.eta} · ${p.dist}).`;
+      document.getElementById('map-selected-title').innerText = data.title;
+      document.getElementById('place-card-name').innerText = data.place;
+      document.getElementById('place-card-meta').innerText = data.meta;
+      document.getElementById('place-card-eta').innerText = data.eta;
+      document.getElementById('place-card-dist').innerText = data.dist;
+      document.getElementById('nav-step-text').innerHTML = data.steps;
 
-      Object.keys(pins).forEach(id => {
-        const el = document.getElementById(`bldg-${id}`);
-        if (el) {
-          el.setAttribute('stroke', id === key ? '#14181F' : (['quad','gym','snagah'].includes(id) ? '#FFFFFF' : '#83AAD5'));
-          el.setAttribute('stroke-width', id === key ? '2.2' : '1.5');
-        }
-      });
+      const routeLine = document.getElementById('nav-route-line');
+      routeLine.setAttribute('d', data.route);
 
-      document.querySelectorAll('.pin-chip').forEach(chip => {
-        const active = chip.dataset.pin === key;
+      document.querySelectorAll('.pin-chip').forEach((chip) => {
+        const active = chip.dataset.pin === pinKey;
         chip.classList.toggle('bg-slate-900', active);
         chip.classList.toggle('text-white', active);
         chip.classList.toggle('bg-white/75', !active);
         chip.classList.toggle('text-slate-800', !active);
       });
-
-      const line = document.getElementById('nav-route-line');
-      line.setAttribute('d', p.path);
-    }
-
-    function handleMapUpload(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        document.getElementById('uploaded-map-img').src = ev.target.result;
-        document.getElementById('uploaded-map-wrapper').classList.remove('hidden');
-        document.getElementById('campus-svg').classList.add('opacity-20');
-        showToast('RTU Map uploaded with blue & yellow theme');
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function resetCustomMap() {
-      document.getElementById('uploaded-map-wrapper').classList.add('hidden');
-      document.getElementById('campus-svg').classList.remove('opacity-20');
-      showToast('Restored cohesive vector map');
     }
 
     function triggerNavigation() {
       document.getElementById('nav-route-line').classList.remove('hidden');
       document.getElementById('navigation-steps').classList.remove('hidden');
-      showToast(`Routing to ${pins[currentPinKey].name}`);
     }
 
     function stopNavigation() {
@@ -1281,50 +1216,93 @@
       document.getElementById('navigation-steps').classList.add('hidden');
     }
 
+    function handleMapUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        document.getElementById('uploaded-map-img').src = e.target.result;
+        document.getElementById('uploaded-map-wrapper').classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetCustomMap() {
+      document.getElementById('uploaded-map-wrapper').classList.add('hidden');
+      document.getElementById('uploaded-map-img').src = '';
+    }
+
     function openAskModal() {
-      document.getElementById('ask-modal-location').textContent = `Update Status: ${pins[currentPinKey].name}`;
+      const data = CAMPUS_PINS[selectedPinKey] || CAMPUS_PINS.b2;
+      document.getElementById('ask-modal-title').innerText = 'Ask Crowd · ' + data.title;
       openModal('modal-ask');
     }
 
-    function postCrowdStatus(statusText) {
-      const shortLoc = pins[currentPinKey].name.split('·')[0].trim();
-      liveStatuses.unshift({ loc: shortLoc, status: statusText, color: '#FEFFB9' });
-      if (liveStatuses.length > 6) liveStatuses.pop();
-      renderMapStatuses();
-      closeAllModals();
-      showToast(`Posted live update for ${shortLoc}`);
+    function renderAskFeed() {
+      const list = document.getElementById('ask-feed-list');
+      list.innerHTML = CROWD_UPDATES.map(
+        (u) => `<div class="bg-white/85 rounded-2xl p-2.5 border border-white">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-slate-900">${u.spot}</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full text-slate-900" style="background:#FEFFB9;">${u.tag}</span>
+          </div>
+          <p class="text-slate-700 mt-1">${u.text}</p>
+          <span class="text-[10px] text-slate-400">${u.time}</span>
+        </div>`
+      ).join('');
+    }
+
+    function postCrowdUpdate(event) {
+      event.preventDefault();
+      const input = document.getElementById('ask-input');
+      const tag = document.getElementById('ask-status-tag').value;
+      const val = input.value.trim();
+      if (!val) return;
+      const data = CAMPUS_PINS[selectedPinKey] || CAMPUS_PINS.b2;
+      CROWD_UPDATES.unshift({ spot: data.title.split('·')[0].trim(), tag, text: val, time: 'Just now' });
+      input.value = '';
+      renderAskFeed();
     }
 
     // ==================== MATCH FUNCTIONS ====================
     function setMatchPref(pref, btn) {
-      currentMatchPref = pref;
-      document.querySelectorAll('.match-pref').forEach(b => {
-        const active = b === btn;
-        b.classList.toggle('bg-slate-900', active);
-        b.classList.toggle('text-white', active);
-        b.classList.toggle('bg-white/80', !active);
-        b.classList.toggle('text-slate-900', !active);
+      matchPref = pref;
+      document.querySelectorAll('.match-pref').forEach((b) => {
+        b.classList.remove('bg-slate-900', 'text-white', 'font-bold');
+        b.classList.add('bg-white/80', 'text-slate-900', 'font-semibold');
       });
+      btn.classList.remove('bg-white/80', 'text-slate-900', 'font-semibold');
+      btn.classList.add('bg-slate-900', 'text-white', 'font-bold');
     }
 
     function setMatchMode(mode, btn) {
-      currentMatchMode = mode;
-      document.querySelectorAll('.match-mode').forEach(b => {
-        const active = b === btn;
-        b.style.background = active ? '#83AAD5' : 'rgba(255,255,255,0.8)';
+      matchMode = mode;
+      document.querySelectorAll('.match-mode').forEach((b) => {
+        b.style.background = '';
+        b.classList.add('bg-white/80', 'font-semibold');
+        b.classList.remove('font-bold');
       });
+      btn.classList.remove('bg-white/80', 'font-semibold');
+      btn.classList.add('font-bold');
+      btn.style.background = '#83AAD5';
     }
 
     function startFindMatch() {
       document.getElementById('match-idle').classList.add('hidden');
       document.getElementById('match-connected').classList.add('hidden');
       document.getElementById('match-scanning').classList.remove('hidden');
-      document.getElementById('match-scan-sub').textContent = `Filtering: ${currentMatchPref} · ${currentMatchMode}`;
+      document.getElementById('match-scan-sub').innerText = `Filtering: ${matchPref} · ${matchMode}`;
 
       setTimeout(() => {
+        const candidates = matchPref === 'All'
+          ? PEERS_POOL
+          : PEERS_POOL.filter((p) => p.pref === matchPref);
+        const chosen = candidates[Math.floor(Math.random() * candidates.length)] || PEERS_POOL[0];
+
+        document.getElementById('peer-name').innerText = chosen.name;
+        document.getElementById('peer-meta').innerText = `${chosen.spot} · ${matchMode}`;
         document.getElementById('match-scanning').classList.add('hidden');
         document.getElementById('match-connected').classList.remove('hidden');
-        document.getElementById('peer-meta').textContent = `Mode: ${currentMatchMode} · Filter: ${currentMatchPref}`;
       }, 1100);
     }
 
@@ -1333,462 +1311,349 @@
       document.getElementById('match-idle').classList.remove('hidden');
     }
 
-    function sendMatchChat(e) {
-      e.preventDefault();
+    function sendMatchChat(event) {
+      event.preventDefault();
       const input = document.getElementById('match-chat-input');
       const msg = input.value.trim();
       if (!msg) return;
       const log = document.getElementById('match-chat-log');
-      log.innerHTML += `
-        <div class="text-right">
-          <div class="rounded-2xl rounded-tr-sm px-3 py-2 inline-block max-w-[85%] text-left border border-white" style="background:#FEFFB9;">
-            <span class="font-bold block text-[10px] text-slate-800">You</span>
-            ${escapeHtml(msg)}
-          </div>
+      log.innerHTML += `<div class="text-right">
+        <div class="rounded-2xl rounded-tr-sm px-3 py-2 inline-block max-w-[85%] bg-slate-900 text-white text-left">
+          <span class="font-bold block text-[10px] text-[#FEFFB9]">You</span>
+          ${escapeHtml(msg)}
         </div>
-      `;
+      </div>`;
       input.value = '';
       log.scrollTop = log.scrollHeight;
     }
 
     // ==================== TRADE FUNCTIONS ====================
     function filterTrade(cat, btn) {
-      currentTradeFilter = cat;
-      document.querySelectorAll('.trade-filter').forEach(b => {
-        const active = b === btn;
-        b.classList.toggle('bg-slate-900', active);
-        b.classList.toggle('text-white', active);
-        b.classList.toggle('bg-white/80', !active);
-        b.classList.toggle('text-slate-900', !active);
+      tradeFilter = cat;
+      document.querySelectorAll('.trade-filter').forEach((b) => {
+        b.classList.remove('bg-slate-900', 'text-white', 'font-bold');
+        b.classList.add('bg-white/80', 'text-slate-900', 'font-semibold');
       });
+      btn.classList.remove('bg-white/80', 'text-slate-900', 'font-semibold');
+      btn.classList.add('bg-slate-900', 'text-white', 'font-bold');
       renderTrade();
     }
 
     function renderTrade() {
-      const container = document.getElementById('trade-masonry');
-      const list = currentTradeFilter === 'All' ? tradeItems : tradeItems.filter(i => i.category === currentTradeFilter);
-      container.innerHTML = list.map(item => `
-        <div class="masonry-item glass-card p-3 space-y-2">
+      const grid = document.getElementById('trade-masonry');
+      const list = tradeFilter === 'All' ? TRADE_ITEMS : TRADE_ITEMS.filter((i) => i.cat === tradeFilter);
+      grid.innerHTML = list.map((item, idx) => {
+        const badgeBg = item.cat === 'Free-Box' || item.cat === 'Yes Sign' ? '#FEFFB9' : '#83AAD5';
+        const badgeText = item.cat === 'Free-Box' || item.cat === 'Yes Sign' ? 'text-slate-900' : 'text-white';
+        return `<div class="masonry-item glass-card p-3.5 space-y-2">
           <div class="flex items-center justify-between gap-1">
-            <span class="text-[9.5px] font-bold px-2 py-0.5 rounded-full" style="background:${item.badgeBg}; color:${item.badgeText};">
-              ${escapeHtml(item.category)}
-            </span>
-            <button onclick="toggleTradeSave(${item.id})" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/85 text-slate-800">
-              ${item.saved ? 'Saved ★' : 'Save'}
+            <span class="text-[9.5px] font-bold px-2 py-0.5 rounded-full ${badgeText}" style="background:${badgeBg};">${item.cat}</span>
+            <span class="text-[11px] font-extrabold text-slate-900">${item.price}</span>
+          </div>
+          <h4 class="text-xs font-bold text-slate-900 leading-snug">${item.title}</h4>
+          <p class="text-[10.5px] text-slate-600">Pin: ${item.spot}</p>
+          <div class="pt-1 border-t border-white flex items-center justify-between">
+            <span class="text-[10px] font-semibold text-slate-500">${item.seller}</span>
+            <button onclick="claimTradeItem(${idx}, this)" class="pill-btn px-2.5 py-1 bg-slate-900 text-white text-[10px] font-bold">
+              Ping
             </button>
           </div>
-          <div>
-            <h3 class="text-xs font-bold text-slate-900 leading-snug">${escapeHtml(item.title)}</h3>
-            <p class="text-[11px] font-bold text-sky-800 mt-0.5">${escapeHtml(item.price)}</p>
-            <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">${escapeHtml(item.desc)}</p>
-          </div>
-          <p class="text-[10px] text-slate-500 font-medium">${escapeHtml(item.seller)}</p>
-          <div class="flex items-center gap-1.5 pt-1">
-            <button onclick="toggleTradeInterest(${item.id})" class="pill-btn flex-1 py-1.5 text-[10.5px] font-bold ${item.liked ? 'bg-slate-900 text-white' : 'bg-white/85 text-slate-900'}">
-              Interested (${item.interested})
-            </button>
-            <button onclick="showToast('Chat opened with ${escapeHtml(item.seller)}')" class="pill-btn px-2.5 py-1.5 text-[10.5px] font-bold text-slate-900" style="background:#FEFFB9;">
-              Chat
-            </button>
-          </div>
-        </div>
-      `).join('');
+        </div>`;
+      }).join('');
     }
 
-    function toggleTradeInterest(id) {
-      const item = tradeItems.find(i => i.id === id);
-      if (!item) return;
-      item.liked = !item.liked;
-      item.interested += item.liked ? 1 : -1;
-      renderTrade();
+    function claimTradeItem(idx, btn) {
+      btn.innerText = 'Pinged ✓';
+      btn.style.background = '#83AAD5';
+      btn.classList.remove('text-white');
+      btn.classList.add('text-slate-900');
     }
 
-    function toggleTradeSave(id) {
-      const item = tradeItems.find(i => i.id === id);
-      if (!item) return;
-      item.saved = !item.saved;
+    function submitTradeListing(event) {
+      event.preventDefault();
+      const title = document.getElementById('trade-title').value.trim();
+      const cat = document.getElementById('trade-cat').value;
+      const price = document.getElementById('trade-price').value.trim();
+      const spot = document.getElementById('trade-spot').value.trim();
+      if (!title) return;
+      TRADE_ITEMS.unshift({ title, cat, price, spot, seller: 'You · RTU' });
+      document.getElementById('trade-title').value = '';
+      document.getElementById('trade-price').value = '';
+      document.getElementById('trade-spot').value = '';
+      closeModal('modal-trade');
       renderTrade();
-      showToast(item.saved ? 'Saved to bookmarks' : 'Removed from saved');
-    }
-
-    function addTradeItem(e) {
-      e.preventDefault();
-      const title = document.getElementById('trade-title-input').value.trim();
-      const category = document.getElementById('trade-cat-input').value;
-      const price = document.getElementById('trade-price-input').value.trim();
-      const desc = document.getElementById('trade-desc-input').value.trim() || 'Meetup at B2 MAB Lobby.';
-      const author = document.getElementById('prof-display-name').textContent || 'RTU Student';
-
-      tradeItems.unshift({
-        id: Date.now(),
-        title,
-        category,
-        price,
-        desc,
-        seller: `${author} · Boni`,
-        interested: 1,
-        liked: true,
-        saved: false,
-        badgeBg: '#FEFFB9',
-        badgeText: '#14181F'
-      });
-
-      e.target.reset();
-      closeAllModals();
-      renderTrade();
-      showToast('Listing published to RTU+ Trade');
     }
 
     // ==================== COMMUNITY FUNCTIONS ====================
     function filterCommIdentity(id, btn) {
-      currentCommIdentity = id;
-      document.querySelectorAll('.comm-id').forEach(b => {
-        const active = b === btn;
-        b.classList.toggle('bg-slate-900', active);
-        b.classList.toggle('text-white', active);
-        b.classList.toggle('bg-white/80', !active);
-        b.classList.toggle('text-slate-900', !active);
+      commIdentity = id;
+      document.querySelectorAll('.comm-id').forEach((b) => {
+        b.classList.remove('bg-slate-900', 'text-white', 'font-bold');
+        b.classList.add('bg-white/80', 'text-slate-900', 'font-semibold');
       });
-      renderPermits();
+      btn.classList.remove('bg-white/80', 'text-slate-900', 'font-semibold');
+      btn.classList.add('bg-slate-900', 'text-white', 'font-bold');
+      renderCommunity();
     }
 
     function switchCommSection(sec, btn) {
-      ['permits', 'donations', 'organizer'].forEach(s => {
-        document.getElementById(`comm-${s}`).classList.toggle('hidden', s !== sec);
+      ['permits', 'donations', 'organizer'].forEach((s) => {
+        document.getElementById('comm-' + s).classList.toggle('hidden', s !== sec);
       });
-      document.querySelectorAll('.comm-sec').forEach(b => {
-        const active = b === btn;
-        b.classList.toggle('bg-slate-900', active);
-        b.classList.toggle('text-white', active);
-        b.classList.toggle('text-slate-900', !active);
+      document.querySelectorAll('.comm-sec').forEach((b) => {
+        b.classList.remove('bg-slate-900', 'text-white', 'font-bold');
+        b.classList.add('text-slate-900', 'font-semibold');
       });
+      btn.classList.add('bg-slate-900', 'text-white', 'font-bold');
     }
 
-    function renderPermits() {
-      const container = document.getElementById('comm-permits');
-      const filtered = currentCommIdentity === 'All'
-        ? permitPosts
-        : permitPosts.filter(p => p.identity === 'All' || p.identity === currentCommIdentity);
+    function renderCommunity() {
+      const filteredPermits = commIdentity === 'All'
+        ? PERMIT_POSTS
+        : PERMIT_POSTS.filter((p) => p.identity === commIdentity || p.identity === 'All');
 
-      container.innerHTML = filtered.map(p => `
-        <div class="glass-card p-3.5 space-y-1.5">
+      document.getElementById('comm-permits').innerHTML = filteredPermits.map(
+        (p) => `<div class="glass-card p-3.5 space-y-1.5">
           <div class="flex items-center justify-between">
-            <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full text-slate-900" style="background:#FEFFB9;">${escapeHtml(p.tag)}</span>
-            <span class="text-[10.5px] text-slate-500">${escapeHtml(p.time)}</span>
+            <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full text-slate-900" style="background:#FEFFB9;">${p.office}</span>
+            <span class="text-[10px] font-bold text-slate-600">${p.identity}</span>
           </div>
-          <h3 class="text-sm font-bold text-slate-900">${escapeHtml(p.title)}</h3>
-          <p class="text-xs text-slate-700 leading-relaxed">${escapeHtml(p.body)}</p>
-        </div>
-      `).join('');
-    }
+          <h4 class="text-xs font-bold text-slate-900">${p.title}</h4>
+          <p class="text-[11px] text-slate-600 leading-relaxed">${p.desc}</p>
+        </div>`
+      ).join('');
 
-    function renderDonations() {
-      const container = document.getElementById('comm-donations');
-      container.innerHTML = donationDrives.map(d => {
-        const pct = Math.min(100, Math.round((d.raised / d.goal) * 100));
-        return `
-          <div class="glass-card p-4 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white text-slate-900">Optional Bigay-daan</span>
-              <span class="text-[11px] font-semibold text-slate-600">${d.supporters} students</span>
-            </div>
-            <div>
-              <h3 class="text-sm font-bold text-slate-900">${escapeHtml(d.title)}</h3>
-              <p class="text-xs text-slate-600 mt-0.5">${escapeHtml(d.desc)}</p>
-            </div>
-            <div class="w-full h-2.5 rounded-full bg-white/85 overflow-hidden">
-              <div class="h-full rounded-full" style="width:${pct}%; background: linear-gradient(90deg, #83AAD5, #14181F);"></div>
-            </div>
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-bold text-slate-900">₱${d.raised} / ₱${d.goal} (${pct}%)</span>
-              <button onclick="pledgeDonation(${d.id})" class="pill-btn px-3 py-1.5 text-[11px] font-bold text-slate-900" style="background:#FEFFB9;">
-                + ₱20 Share
-              </button>
-            </div>
+      document.getElementById('comm-donations').innerHTML = DONATION_POSTS.map(
+        (d) => `<div class="glass-card p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full text-white" style="background:#83AAD5;">${d.drive}</span>
+            <span class="text-[10.5px] font-bold text-slate-800">${d.progress}</span>
           </div>
-        `;
-      }).join('');
-    }
-
-    function pledgeDonation(id) {
-      const d = donationDrives.find(item => item.id === id);
-      if (!d) return;
-      d.raised += 20;
-      d.supporters += 1;
-      renderDonations();
-      showToast('Thank you for your ₱20 Bigay-daan!');
+          <h4 class="text-xs font-bold text-slate-900">${d.title}</h4>
+          <div class="flex items-center justify-between pt-1">
+            <span class="text-[10.5px] text-slate-600">Drop-off: ${d.spot}</span>
+            <button onclick="this.innerText='Pledged ✓'" class="pill-btn px-3 py-1 bg-slate-900 text-white text-[10px] font-bold">Pledge</button>
+          </div>
+        </div>`
+      ).join('');
     }
 
     function renderTasks() {
-      const list = document.getElementById('task-list');
-      const doneCount = tasks.filter(t => t.done).length;
-      document.getElementById('task-counter').textContent = `${doneCount}/${tasks.length} Done`;
-      list.innerHTML = tasks.map(t => `
-        <div onclick="toggleTask(${t.id})" class="cursor-pointer flex items-center gap-2.5 bg-white/85 rounded-2xl px-3.5 py-2.5 border border-white text-xs">
+      const doneCount = TASKS.filter((t) => t.done).length;
+      document.getElementById('task-counter').innerText = `${doneCount}/${TASKS.length} Done`;
+      document.getElementById('task-list').innerHTML = TASKS.map(
+        (t, i) => `<div onclick="toggleTask(${i})" class="cursor-pointer flex items-center gap-2.5 bg-white/85 rounded-2xl px-3.5 py-2.5 border border-white">
           <span class="w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold ${t.done ? 'bg-slate-900 text-white' : 'border border-slate-400'}">
             ${t.done ? '✓' : ''}
           </span>
-          <span class="flex-1 ${t.done ? 'line-through text-slate-400' : 'font-semibold text-slate-900'}">${escapeHtml(t.text)}</span>
-        </div>
-      `).join('');
+          <span class="text-xs ${t.done ? 'line-through text-slate-400' : 'font-semibold text-slate-800'}">${t.text}</span>
+        </div>`
+      ).join('');
     }
 
-    function toggleTask(id) {
-      const t = tasks.find(item => item.id === id);
-      if (!t) return;
-      t.done = !t.done;
+    function toggleTask(index) {
+      TASKS[index].done = !TASKS[index].done;
       renderTasks();
     }
 
-    function addTask(e) {
-      e.preventDefault();
+    function addTask(event) {
+      event.preventDefault();
       const input = document.getElementById('new-task-input');
       const val = input.value.trim();
       if (!val) return;
-      tasks.unshift({ id: Date.now(), text: val, done: false });
+      TASKS.unshift({ text: val, done: false });
       input.value = '';
       renderTasks();
     }
 
-    // ==================== MENTAL HELP & SUGGESTIONS ====================
+    // ==================== MENTAL HELP FUNCTIONS ====================
     function renderVents() {
-      const container = document.getElementById('vent-feed');
-      container.innerHTML = vents.map(v => `
-        <div class="glass-card p-4 space-y-2.5">
+      document.getElementById('vent-feed').innerHTML = VENTS.map(
+        (v, i) => `<div class="glass-card p-4 space-y-2.5">
           <div class="flex items-center justify-between">
-            <span class="text-[10.5px] font-bold px-2.5 py-0.5 rounded-full bg-white/85 text-slate-700">${escapeHtml(v.tag)}</span>
-            <span class="text-[10px] text-slate-500">Anonymous</span>
+            <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full text-slate-900" style="background:#FEFFB9;">${v.tag}</span>
+            <span class="text-[10px] text-slate-500">Anonymous · ${v.time}</span>
           </div>
-          <p class="text-xs text-slate-900 leading-relaxed font-medium">${escapeHtml(v.text)}</p>
-          <div class="space-y-1.5 pt-1">
-            ${v.comments.map(c => `
-              <div class="rounded-2xl px-3 py-1.5 text-[11px] text-slate-800 border border-white" style="background: rgba(254,255,185,0.55);">
-                ${escapeHtml(c)}
-              </div>
-            `).join('')}
+          <p class="text-xs text-slate-800 leading-relaxed">${v.text}</p>
+          <div class="flex items-center justify-between pt-1">
+            <span class="text-[10.5px] text-slate-500">Safe wall · No replies</span>
+            <button onclick="sendHug(${i})" class="pill-btn px-3 py-1 bg-white/90 border border-white text-[11px] font-bold text-slate-900 shadow-2xs">
+              Send Hug · ${v.hugs}
+            </button>
           </div>
-          <form onsubmit="addVentReply(event, ${v.id})" class="flex gap-1.5 pt-1">
-            <input id="vent-reply-${v.id}" type="text" placeholder="Show some support..."
-                   class="flex-1 rounded-full bg-white/90 border border-white px-3 py-1.5 text-[11px] focus:outline-none" />
-            <button type="submit" class="pill-btn px-3 py-1.5 bg-slate-900 text-white text-[11px] font-semibold">Send</button>
-          </form>
-        </div>
-      `).join('');
+        </div>`
+      ).join('');
     }
 
-    function addVentPost(e) {
-      e.preventDefault();
-      const tag = document.getElementById('vent-tag-input').value.trim() || 'anonymous';
-      const text = document.getElementById('vent-text-input').value.trim();
+    function sendHug(idx) {
+      VENTS[idx].hugs += 1;
+      renderVents();
+    }
+
+    function submitVent(event) {
+      event.preventDefault();
+      const tag = document.getElementById('vent-tag').value;
+      const text = document.getElementById('vent-text').value.trim();
       if (!text) return;
-      vents.unshift({
-        id: Date.now(),
-        tag: `${tag} · just now`,
-        text,
-        comments: []
-      });
-      e.target.reset();
-      closeAllModals();
-      renderVents();
-      showToast('Posted anonymously');
-    }
-
-    function addVentReply(e, id) {
-      e.preventDefault();
-      const input = document.getElementById(`vent-reply-${id}`);
-      const msg = input.value.trim();
-      if (!msg) return;
-      const vent = vents.find(v => v.id === id);
-      if (vent) vent.comments.push(msg);
+      VENTS.unshift({ tag, text, hugs: 1, time: 'Just now' });
+      document.getElementById('vent-text').value = '';
+      closeModal('modal-vent');
       renderVents();
     }
 
+    // ==================== SUGGESTIONS FUNCTIONS ====================
     function renderSuggestions() {
-      const container = document.getElementById('suggestion-list');
-      container.innerHTML = suggestions.map(s => `
-        <div class="bg-white/85 rounded-2xl p-3 border border-white flex items-start justify-between gap-2">
-          <p class="text-slate-800 leading-snug">${escapeHtml(s.text)}</p>
-          <span class="text-[10px] text-slate-500 shrink-0">${escapeHtml(s.time)}</span>
-        </div>
-      `).join('');
+      document.getElementById('suggestion-list').innerHTML = SUGGESTIONS.map(
+        (s) => `<div class="bg-white/85 rounded-2xl p-3 border border-white flex items-center justify-between gap-2">
+          <p class="text-slate-800">${s.text}</p>
+          <span class="text-[10px] font-semibold text-slate-400 shrink-0">${s.time}</span>
+        </div>`
+      ).join('');
     }
 
-    function submitSuggestion(e) {
-      e.preventDefault();
+    function submitSuggestion(event) {
+      event.preventDefault();
       const input = document.getElementById('suggestion-input');
       const val = input.value.trim();
       if (!val) return;
-      suggestions.unshift({ text: val, time: 'Just now' });
+      SUGGESTIONS.unshift({ text: val, time: 'Just now' });
       input.value = '';
       renderSuggestions();
-      showToast('Suggestion sent to Group 5');
     }
 
-    // ==================== PROFILE, TEAM & INSTALL MODAL FUNCTIONS ====================
-    function toggleEditProfile() {
-      const form = document.getElementById('profile-edit-form');
-      const disp = document.getElementById('profile-display-view');
-      const isEditing = !form.classList.contains('hidden');
-      form.classList.toggle('hidden', isEditing);
-      disp.classList.toggle('hidden', !isEditing);
-      document.getElementById('edit-profile-btn').textContent = isEditing ? 'Edit Profile' : 'Cancel';
-    }
-
-    function saveProfile(e) {
-      e.preventDefault();
-      document.getElementById('prof-display-name').textContent = document.getElementById('prof-input-name').value.trim() || 'RTU Student';
-      document.getElementById('prof-display-handle').textContent = document.getElementById('prof-input-handle').value.trim() || '@rtu.student';
-      document.getElementById('prof-display-bio').textContent = document.getElementById('prof-input-bio').value.trim();
-      document.getElementById('prof-display-music').textContent = document.getElementById('prof-input-music').value.trim() || 'Lust for Life — Lana Del Rey';
-      toggleEditProfile();
-      showToast('Profile & music vibe saved');
-    }
-
-    function handleProfilePfp(e) {
-      const file = e.target.files[0];
+    // ==================== PROFILE FUNCTIONS ====================
+    function handleProfilePfp(event) {
+      const file = event.target.files && event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = ev => {
+      reader.onload = function (e) {
         const img = document.getElementById('profile-pfp-img');
-        img.src = ev.target.result;
+        img.src = e.target.result;
         img.classList.remove('hidden');
         document.getElementById('profile-pfp-initials').classList.add('hidden');
-        showToast('Profile photo updated');
       };
       reader.readAsDataURL(file);
     }
 
-    function openTeamModal() {
-      renderTeamCards();
-      openModal('modal-team');
+    function toggleEditProfile() {
+      const form = document.getElementById('profile-edit-form');
+      const display = document.getElementById('profile-display-view');
+      const btn = document.getElementById('edit-profile-btn');
+      const isEditing = !form.classList.contains('hidden');
+      form.classList.toggle('hidden', isEditing);
+      display.classList.toggle('hidden', !isEditing);
+      btn.innerText = isEditing ? 'Edit Profile' : 'Cancel';
     }
 
-    function renderTeamCards() {
-      const container = document.getElementById('team-cards-list');
-      container.innerHTML = teamMembers.map(m => {
-        const isOpen = expandedMemberId === m.id;
-        return `
-          <div class="rounded-2xl bg-white/75 border border-white p-3 transition-all">
-            <div class="flex items-center gap-3">
-              <label class="cursor-pointer shrink-0 relative" onclick="event.stopPropagation()">
-                <div class="w-12 h-12 rounded-full overflow-hidden flex items-center justify-center font-bold text-xs text-slate-900 border border-white shadow-xs"
-                     style="background: linear-gradient(135deg, #FEFFB9, #83AAD5);">
-                  ${m.photo ? `<img src="${m.photo}" class="w-full h-full object-cover" />` : m.initials}
-                </div>
-                <input type="file" accept="image/*" class="hidden" onchange="uploadMemberPhoto(event, '${m.id}')" />
-              </label>
-              <div class="flex-1 min-w-0 cursor-pointer" onclick="toggleMemberCard('${m.id}')">
-                <div class="flex items-center justify-between gap-1">
-                  <h4 class="text-xs font-bold text-slate-900 truncate">${m.name}</h4>
-                  <span class="text-[10px] font-semibold text-slate-500">${isOpen ? '▲' : '▼'}</span>
-                </div>
+    function saveProfile(event) {
+      event.preventDefault();
+      document.getElementById('prof-display-name').innerText = document.getElementById('prof-input-name').value;
+      document.getElementById('prof-display-handle').innerText = document.getElementById('prof-input-handle').value;
+      document.getElementById('prof-display-bio').innerText = document.getElementById('prof-input-bio').value;
+      document.getElementById('prof-display-song').innerText = document.getElementById('prof-input-song').value;
+      document.getElementById('prof-display-artist').innerText = document.getElementById('prof-input-artist').value;
+      toggleEditProfile();
+    }
+
+    function toggleMusicSpin() {
+      const disc = document.getElementById('music-disc-btn');
+      const pill = document.getElementById('music-status-pill');
+      const spinning = disc.classList.toggle('radar-ring');
+      pill.innerText = spinning ? 'Playing' : 'On Repeat';
+    }
+
+    // ==================== LOCKED TEAM ROSTER (ABOUT MODAL) ====================
+    function renderTeamMembers() {
+      const list = document.getElementById('team-member-list');
+      list.innerHTML = TEAM_MEMBERS.map(
+        (m, idx) => `<div onclick="toggleTeamMember(${idx})" class="cursor-pointer bg-white/88 rounded-2xl p-3.5 border border-white shadow-2xs transition">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-12 h-12 rounded-full shrink-0 flex items-center justify-center border-2 border-white shadow-xs select-none pointer-events-none"
+                   style="background:${m.gradient};">
+                <span class="text-xs font-extrabold text-slate-900">${m.initials}</span>
+              </div>
+              <div class="min-w-0">
+                <h4 class="text-xs font-bold text-slate-900 truncate">${m.name}</h4>
                 <p class="text-[11px] text-slate-600 truncate">${m.role}</p>
               </div>
             </div>
-            ${isOpen ? `
-              <div class="mt-2.5 pt-2.5 border-t border-slate-200/70 text-[11px] text-slate-700 space-y-1">
-                <p class="text-slate-600">${m.socials}</p>
-              </div>
-            ` : ''}
+            <span class="text-[10px] text-slate-500 shrink-0">${m.expanded ? '▲' : '▼'}</span>
           </div>
-        `;
-      }).join('');
+          ${m.expanded ? `<div class="mt-2.5 pt-2.5 border-t border-slate-200/70 text-[11px] text-slate-700 leading-relaxed">
+            ${m.socials}
+          </div>` : ''}
+        </div>`
+      ).join('');
     }
 
-    function toggleMemberCard(id) {
-      expandedMemberId = expandedMemberId === id ? null : id;
-      renderTeamCards();
+    function toggleTeamMember(idx) {
+      TEAM_MEMBERS[idx].expanded = !TEAM_MEMBERS[idx].expanded;
+      renderTeamMembers();
     }
 
-    function uploadMemberPhoto(e, memberId) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        const member = teamMembers.find(m => m.id === memberId);
-        if (member) member.photo = ev.target.result;
-        renderTeamCards();
-        showToast(`Photo added for ${member.name}`);
-      };
-      reader.readAsDataURL(file);
+    function openTeamModal() {
+      renderTeamMembers();
+      openModal('modal-team');
     }
 
-    function openInstallModal(forceOpen = false) {
-      if (!forceOpen && localStorage.getItem('rtu_plus_hide_install') === '1') return;
-      openModal('modal-install');
-    }
-
-    function closeInstallModal() {
-      if (document.getElementById('dont-show-install').checked) {
-        localStorage.setItem('rtu_plus_hide_install', '1');
+    function openInfoModal(type) {
+      const title = document.getElementById('info-modal-title');
+      const body = document.getElementById('info-modal-body');
+      if (type === 'home') {
+        title.innerText = 'Welcome to RTu+ · Boni Campus';
+        body.innerHTML = `<p><strong>RTu+</strong> is your lightweight, installable campus companion built for Rizal Technological University – Boni students with zero app-store fees or heavy storage.</p>
+          <p>Switch across <strong>Map, Match, Trade, Community, Mental, Suggest,</strong> and <strong>Profile</strong> at the bottom bar to navigate buildings, pair for vacant-block study sprints, barter supplies, and check campus updates.</p>`;
+      } else {
+        title.innerText = 'Project Goals · GE07 STS';
+        body.innerHTML = `<p><strong>1. Frictionless Wayfinding:</strong> Help students locate B1–B8, SNAGAH, Quadrangle, and working facilities fast.</p>
+          <p><strong>2. Safe Peer Connection:</strong> Verified vacant-block pairing with inclusive preference filters.</p>
+          <p><strong>3. Circular Campus Economy:</strong> Anti-consumerist barter, buy/sell, and ₱0 free-box sharing to ease student allowance stress.</p>
+          <p><strong>4. Student Well-Being:</strong> Centralized permits, Bigay-daan drives, and an anonymous vent wall.</p>`;
       }
-      closeAllModals();
-    }
-
-    function setInstallOS(os) {
-      const isIos = os === 'ios';
-      document.getElementById('btn-os-ios').className = `pill-btn py-2 text-xs font-bold ${isIos ? 'bg-slate-900 text-white' : 'text-slate-800'}`;
-      document.getElementById('btn-os-android').className = `pill-btn py-2 text-xs font-bold ${!isIos ? 'bg-slate-900 text-white' : 'text-slate-800'}`;
-      document.getElementById('install-steps-box').innerHTML = isIos
-        ? `<p><strong>1.</strong> Open <strong>RTU+</strong> in <strong>Safari</strong> on your iPhone.</p>
-           <p><strong>2.</strong> Tap the <strong>Share</strong> icon (square with upward arrow) at the bottom bar.</p>
-           <p><strong>3.</strong> Scroll down and tap <strong>"Add to Home Screen"</strong> → <strong>Add</strong>.</p>`
-        : `<p><strong>1.</strong> Open <strong>RTU+</strong> in <strong>Google Chrome</strong> on your Android phone.</p>
-           <p><strong>2.</strong> Tap the <strong>⋮ menu</strong> in the top-right corner.</p>
-           <p><strong>3.</strong> Tap <strong>"Install app"</strong> or <strong>"Add to Home screen"</strong>.</p>`;
-    }
-
-    function openInfoModal(section) {
-      const content = {
-        home: {
-          title: "RTU+ · Boni Campus OS",
-          body: "An all-in-one, mobile-first Progressive Web App designed by Group 5 for Rizal Technological University – Boni Campus. Combines live spatial wayfinding, crowd-verified queue alerts, circular student barter, peer discovery, and an anonymous mental wellness space."
-        },
-        goals: {
-          title: "Core STS & Campus Goals",
-          body: "1. Eliminate room-finding & queue friction via real-time crowd intel. 2. Promote circular student sustainability through barter and Yes Sign giveaways. 3. Foster stigma-free peer solidarity and accessible campus navigation."
-        }
-      };
-      document.getElementById('info-modal-title').textContent = content[section].title;
-      document.getElementById('info-modal-body').textContent = content[section].body;
       openModal('modal-info');
     }
 
-    function openModal(modalId) {
-      const backdrop = document.getElementById('modal-backdrop');
-      ['modal-ask', 'modal-trade', 'modal-vent', 'modal-info', 'modal-team', 'modal-install'].forEach(id => {
-        document.getElementById(id).classList.toggle('hidden', id !== modalId);
-      });
-      backdrop.classList.remove('hidden');
+    // ==================== MODAL & PWA HELPERS ====================
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
     }
 
-    function closeAllModals(e) {
-      if (!e || e.target.id === 'modal-backdrop') {
-        document.getElementById('modal-backdrop').classList.add('hidden');
-      }
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function openInstallModal() {
+      openModal('modal-install');
+    }
+
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const btn = document.getElementById('native-install-btn');
+      if (btn) btn.classList.remove('hidden');
+    });
+
+    async function triggerNativeInstall() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      closeModal('modal-install');
     }
 
     function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      return str.replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
       }[m]));
     }
 
-    // Initialize Prototype Screens & Register Service Worker
-    window.addEventListener('DOMContentLoaded', () => {
-      renderMapStatuses();
-      renderTrade();
-      renderPermits();
-      renderDonations();
-      renderTasks();
-      renderVents();
-      renderSuggestions();
-      setTimeout(() => openInstallModal(false), 600);
-
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      }
-    });
+    window.onload = initApp;
   </script>
 </body>
 </html>
