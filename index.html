@@ -32,7 +32,8 @@
 
     body {
       margin: 0;
-      min-height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
       background-color: #EEF4FA;
       background-image:
         radial-gradient(circle at 12% 10%, rgba(254, 255, 185, 0.95) 0%, transparent 48%),
@@ -50,6 +51,8 @@
     }
 
     html {
+      height: 100dvh;
+      overflow: hidden;
       touch-action: manipulation;
       font-size: 16px;
       transition: font-size 0.2s ease;
@@ -483,7 +486,7 @@
     </header>
 
     <!-- Scrollable Screen Viewport -->
-    <main id="screen-container" class="flex-1 overflow-y-auto no-scrollbar px-3.5 pb-24 pt-1 space-y-2.5">
+    <main id="screen-container" class="flex-1 overflow-y-auto no-scrollbar px-3.5 pb-20 pt-1 space-y-2.5">
 
       <!-- ==================== TAB 1: MAP ==================== -->
       <section id="tab-map" class="space-y-2.5 slide-fade-in">
@@ -725,22 +728,31 @@
       </section>
 
       <!-- ==================== TAB 2: MATCH ==================== -->
-      <section id="tab-match" class="hidden space-y-4 slide-fade-in">
-        <div class="glass-card p-4 space-y-4">
-          <div class="flex items-center justify-between">
+      <section id="tab-match" class="hidden space-y-3 slide-fade-in">
+        <div class="glass-card p-3.5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
             <div>
               <span class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">Peer Discovery</span>
               <h2 class="text-lg font-extrabold tracking-tight text-slate-900 mt-0.5">RTu+ Match</h2>
             </div>
-            <span class="text-[10px] font-bold px-2.5 py-1 rounded-full text-slate-900 border border-white" style="background-color: #FEFFB9;">
-              RTU Verified
-            </span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="toggleFilterCard('match')" id="match-filter-pill"
+                      class="pill-btn px-3 py-1.5 text-[11px] font-bold bg-white/85 text-slate-900 border border-white flex items-center gap-1.5 shadow-2xs">
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                </svg>
+                <span id="match-filter-pill-label">Filter</span>
+              </button>
+              <span class="text-[10px] font-bold px-2.5 py-1 rounded-full text-slate-900 border border-white" style="background-color: #FEFFB9;">
+                RTU Verified
+              </span>
+            </div>
           </div>
 
-          <div id="match-filters" class="space-y-3 bg-white/45 rounded-2xl p-3 border border-white/80"></div>
+          <div id="match-filters" class="hidden space-y-2.5 bg-white/45 rounded-2xl p-3 border border-white/80 slide-fade-in"></div>
 
           <div>
-            <p class="text-[11px] font-bold text-slate-700 mb-2">Vacant Block Intent</p>
+            <p class="text-[11px] font-bold text-slate-700 mb-1.5">Vacant Block Intent</p>
             <div class="grid grid-cols-3 gap-2" id="match-mode-chips">
               <button onclick="setMatchMode('Study Sprint', this)" class="match-mode pill-btn py-2 px-2 text-[11px] font-bold text-slate-900 border border-white text-center" style="background:#83AAD5;">Study Sprint</button>
               <button onclick="setMatchMode('Pasabay / Split', this)" class="match-mode pill-btn py-2 px-2 text-[11px] font-semibold bg-white/85 text-slate-900 border border-white text-center">Pasabay / Split</button>
@@ -828,14 +840,23 @@
       </section>
 
       <!-- ==================== TAB 4: COMMUNITY ==================== -->
-      <section id="tab-community" class="hidden space-y-3.5 slide-fade-in">
-        <div class="px-0.5">
-          <span class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">Civic Commons</span>
-          <h2 class="text-lg font-extrabold tracking-tight text-slate-900 mt-0.5">Campus Community</h2>
+      <section id="tab-community" class="hidden space-y-3 slide-fade-in">
+        <div class="flex items-center justify-between gap-2 px-0.5">
+          <div>
+            <span class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">Civic Commons</span>
+            <h2 class="text-lg font-extrabold tracking-tight text-slate-900 mt-0.5">Campus Community</h2>
+          </div>
+          <button type="button" onclick="toggleFilterCard('comm')" id="comm-filter-pill"
+                  class="pill-btn px-3.5 py-1.5 text-[11px] font-bold bg-white/85 text-slate-900 border border-white flex items-center gap-1.5 shadow-2xs">
+            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+            </svg>
+            <span id="comm-filter-pill-label">Filter</span>
+          </button>
         </div>
 
-        <div class="glass-card p-3.5">
-          <div id="comm-filters" class="space-y-3"></div>
+        <div id="comm-filter-card" class="hidden glass-card p-3.5 slide-fade-in">
+          <div id="comm-filters" class="space-y-2.5"></div>
         </div>
         <div id="comm-permits" class="space-y-2.5"></div>
       </section>
@@ -866,53 +887,53 @@
       </section>
 
       <!-- ==================== TAB 6: SUGGEST ==================== -->
-      <section id="tab-suggest" class="hidden space-y-3.5 slide-fade-in">
-        <div class="glass-strong p-4 space-y-3">
+      <section id="tab-suggest" class="hidden space-y-2.5 slide-fade-in">
+        <div class="glass-strong p-3.5 space-y-2">
           <div>
             <span class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">Co-Design</span>
-            <h2 class="text-lg font-extrabold tracking-tight text-slate-900 mt-0.5">Suggestion / Page Feedback</h2>
+            <h2 class="text-base font-extrabold tracking-tight text-slate-900 mt-0.5">Suggestion / Page Feedback</h2>
           </div>
 
-          <form onsubmit="submitSuggestion(event)" class="space-y-2.5">
-            <textarea id="suggestion-input" rows="3" placeholder="Write your suggestion or page feedback..."
-                      class="w-full rounded-[22px] bg-white border border-white p-3.5 text-xs focus:outline-none resize-none"></textarea>
-            <button type="submit" class="pill-btn w-full py-2.5 font-bold text-xs shadow-2xs bg-slate-900 text-white">
+          <form onsubmit="submitSuggestion(event)" class="space-y-2">
+            <textarea id="suggestion-input" rows="2" placeholder="Write your suggestion or page feedback..."
+                      class="w-full rounded-[18px] bg-white border border-white p-3 text-xs focus:outline-none resize-none"></textarea>
+            <button type="submit" class="pill-btn w-full py-2 font-bold text-xs shadow-2xs bg-slate-900 text-white">
               Send
             </button>
           </form>
         </div>
 
-        <div class="glass-card p-4 space-y-2.5">
+        <div class="glass-card p-3.5 space-y-1.5">
           <span class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">Direct Contact</span>
-          <div class="space-y-2 text-xs">
-            <div class="flex items-center justify-between bg-white/85 rounded-2xl px-3.5 py-2.5 border border-white">
+          <div class="space-y-1.5 text-xs">
+            <div class="flex items-center justify-between bg-white/85 rounded-xl px-3 py-2 border border-white">
               <span class="text-slate-600 font-medium">Email</span>
               <span class="font-bold text-slate-900">mabiniheart@gmail.com</span>
             </div>
-            <div class="flex items-center justify-between bg-white/85 rounded-2xl px-3.5 py-2.5 border border-white">
+            <div class="flex items-center justify-between bg-white/85 rounded-xl px-3 py-2 border border-white">
               <span class="text-slate-600 font-medium">Facebook</span>
               <span class="font-bold text-slate-900">Heart Mabini</span>
             </div>
-            <div class="flex items-center justify-between bg-white/85 rounded-2xl px-3.5 py-2.5 border border-white">
+            <div class="flex items-center justify-between bg-white/85 rounded-xl px-3 py-2 border border-white">
               <span class="text-slate-600 font-medium">Instagram</span>
               <span class="font-bold text-slate-900">@hea.nvmb</span>
             </div>
           </div>
         </div>
 
-        <div class="glass-card p-4 space-y-2"
+        <div class="glass-card p-3.5 space-y-1.5"
              style="background: linear-gradient(135deg, rgba(254, 255, 185, 0.72), rgba(131, 170, 213, 0.35));">
-          <span class="inline-block text-[9.5px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full text-slate-900" style="background:#FEFFB9;">
+          <span class="inline-block text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full text-slate-900" style="background:#FEFFB9;">
             Salamat, RTU!
           </span>
-          <h3 class="text-sm font-extrabold text-slate-900 pt-0.5">Thank you for using RTu+!</h3>
-          <p class="text-xs text-slate-700 leading-relaxed">
-            Every bug report, room tip, and feature idea helps us build a smoother, zero-cost campus companion for RTU – Boni students. Your input goes straight to the developer inbox.
+          <h3 class="text-xs font-extrabold text-slate-900">Thank you for using RTu+!</h3>
+          <p class="text-[11px] text-slate-700 leading-snug">
+            Every bug report, room tip, and feature idea helps us build a smoother, zero-cost campus companion for RTU – Boni students.
           </p>
         </div>
 
         <!-- Developer-Only Campus Inputs Vault -->
-        <div class="glass-card p-4 space-y-2.5 text-xs">
+        <div class="glass-card p-3.5 space-y-2 text-xs">
           <div class="flex items-center justify-between gap-3">
             <div>
               <p class="font-bold text-slate-900">Developer Inbox</p>
@@ -930,7 +951,7 @@
               View
             </button>
           </form>
-          <div id="dev-suggestion-list" class="hidden max-h-36 overflow-y-auto no-scrollbar space-y-1.5 pt-1"></div>
+          <div id="dev-suggestion-list" class="hidden max-h-28 overflow-y-auto no-scrollbar space-y-1.5 pt-1"></div>
         </div>
       </section>
 
@@ -1579,70 +1600,133 @@
     ].map((p) => ({ ...p, name: `${p.year} Yr ${p.program} · ${p.college}` }));
 
     const makeFilterState = () => ({
-      gender: new Set(), year: new Set(), college: new Set(), program: new Set(), othersOpen: false, exact: false
+      gender: new Set(), year: new Set(), college: new Set(), program: new Set(), othersOpen: false, exact: false, cardOpen: false
     });
     const FILTER_STATE = { match: makeFilterState(), comm: makeFilterState() };
 
-    // ==================== SAVE / LOAD (this phone only) ====================
-    const STORE_KEY = 'rtuplus-demo-v1';
-    const PRIVATE_TASKS_KEY = 'rtuplus-private-tasks-v1';
-    const PREFS_KEY = 'rtuplus-prefs-v1';
+    const STORE_KEY = 'rtu_plus_state_v1';
+    const PREFS_KEY = 'rtu_plus_prefs_v1';
+    const PRIVATE_TASKS_KEY = 'rtu_plus_private_tasks_v1';
 
+    let audioCtx = null;
     let soundEnabled = true;
     let bgmEnabled = false;
     let darkModeEnabled = false;
     let appZoomScale = 1;
-    let audioCtx = null;
-    let iosSilentCarrier = null;
-    let iosHtml5AudioPool = [];
-    let bgmLoopAudio = null;
-    let bgmMasterGain = null;
     let bgmTimer = null;
     let jazzCompTimer = null;
     let breezeNode = null;
+    let bgmMasterGain = null;
     let bgmStep = 0;
     let jazzBar = 0;
-    const YT_BGM_VIDEO_ID = 'D0yLRBmlwjc';
+    let tapDropWavUrl = null;
+    let jazzLoopWavUrl = null;
+    let iosSilentCarrier = null;
+    let bgmLoopAudio = null;
+    let iosHtml5AudioPool = [];
     let ytPlayer = null;
     let ytPlayerReady = false;
     let ytApiRequested = false;
 
-    function initYtBgmPlayer() {
-      if (ytPlayer || ytApiRequested) return;
-      ytApiRequested = true;
+    function buildPcmWavDataUrl(sampleRate, numSamples, renderSampleFn) {
+      const dataBytes = numSamples * 2;
+      const buffer = new ArrayBuffer(44 + dataBytes);
+      const view = new DataView(buffer);
+      const writeStr = (offset, s) => {
+        for (let i = 0; i < s.length; i++) view.setUint8(offset + i, s.charCodeAt(i));
+      };
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + dataBytes, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, dataBytes, true);
+      for (let i = 0; i < numSamples; i++) {
+        const clamped = Math.max(-1, Math.min(1, renderSampleFn(i / sampleRate)));
+        view.setInt16(44 + i * 2, clamped * 32767, true);
+      }
+      const bytes = new Uint8Array(buffer);
+      let binary = '';
+      for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+      return 'data:audio/wav;base64,' + btoa(binary);
+    }
 
+    function initIosMediaAudio() {
+      if (!tapDropWavUrl) {
+        const sr = 22050;
+        const len = Math.floor(sr * 0.13);
+        tapDropWavUrl = buildPcmWavDataUrl(sr, len, (t) => {
+          const freq = 520 * Math.pow(1180 / 520, Math.min(1, t / 0.085));
+          const env = t < 0.015 ? (t / 0.015) : Math.exp(-(t - 0.015) * 34);
+          return Math.sin(2 * Math.PI * freq * t) * env * 0.42;
+        });
+      }
+      if (!jazzLoopWavUrl) {
+        const sr = 16000;
+        const loopSec = 9.6;
+        const len = Math.floor(sr * loopSec);
+        const notes = [
+          { t: 0.0, d: 1.1, f: 440.00 },
+          { t: 1.2, d: 1.1, f: 369.99 },
+          { t: 2.4, d: 1.1, f: 440.00 },
+          { t: 3.6, d: 1.1, f: 369.99 },
+          { t: 4.8, d: 1.1, f: 392.00 },
+          { t: 6.0, d: 1.1, f: 329.63 },
+          { t: 7.2, d: 1.1, f: 293.66 },
+          { t: 8.4, d: 1.1, f: 261.63 }
+        ];
+        const roots = [146.83, 110.00, 130.81, 98.00];
+        jazzLoopWavUrl = buildPcmWavDataUrl(sr, len, (t) => {
+          const barIdx = Math.min(3, Math.floor(t / 2.4));
+          const barT = t - barIdx * 2.4;
+          const rootEnv = Math.exp(-barT * 1.4) * 0.16;
+          let sample = Math.sin(2 * Math.PI * roots[barIdx] * barT) * rootEnv;
+          for (let i = 0; i < notes.length; i++) {
+            const n = notes[i];
+            if (t >= n.t && t <= n.t + n.d) {
+              const dt = t - n.t;
+              const env = (dt < 0.02 ? dt / 0.02 : Math.exp(-(dt - 0.02) * 2.4)) * 0.22;
+              sample += Math.sin(2 * Math.PI * n.f * dt) * env;
+            }
+          }
+          return sample;
+        });
+      }
+    }
+
+    function initYtBgmPlayer() {
+      if (ytPlayerReady || ytApiRequested) return;
+      if (navigator.onLine === false) return;
+      ytApiRequested = true;
       window.onYouTubeIframeAPIReady = function () {
-        const host = document.getElementById('yt-bgm-host');
-        if (!host || !window.YT || !window.YT.Player) return;
+        if (typeof YT === 'undefined' || !YT.Player) return;
         ytPlayer = new YT.Player('yt-bgm-host', {
           height: '1',
           width: '1',
-          videoId: YT_BGM_VIDEO_ID,
+          videoId: 'D0yLRBmlwjc',
           playerVars: {
-            autoplay: bgmEnabled ? 1 : 0,
+            autoplay: 0,
             controls: 0,
             loop: 1,
-            playlist: YT_BGM_VIDEO_ID,
+            playlist: 'D0yLRBmlwjc',
             playsinline: 1,
-            rel: 0,
-            modestbranding: 1
+            rel: 0
           },
           events: {
-            onReady: function (e) {
+            onReady: function (ev) {
               ytPlayerReady = true;
-              e.target.setVolume(22);
+              ev.target.setVolume(22);
               if (bgmEnabled) {
-                e.target.unMute();
-                e.target.playVideo();
-              }
-            },
-            onStateChange: function (e) {
-              if (e.data === YT.PlayerState.PLAYING) {
-                // Stop offline fallback synth once real YouTube piano cover starts streaming
+                ev.target.unMute();
+                ev.target.playVideo();
                 stopFallbackSynthBgm();
-              } else if (e.data === YT.PlayerState.ENDED && bgmEnabled) {
-                e.target.seekTo(0);
-                e.target.playVideo();
               }
             },
             onError: function () {
@@ -1652,167 +1736,47 @@
           }
         });
       };
-
       const tag = document.createElement('script');
       tag.src = 'https://www.youtube.com/iframe_api';
+      tag.async = true;
       document.head.appendChild(tag);
     }
 
-    // Prevent iOS Safari pinch-to-zoom & double-tap zoom gestures cleanly
-    document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
-    document.addEventListener('gesturechange', (e) => e.preventDefault(), { passive: false });
-    document.addEventListener('gestureend', (e) => e.preventDefault(), { passive: false });
-    document.addEventListener('touchmove', (e) => {
-      if (e.touches && e.touches.length > 1) e.preventDefault();
-    }, { passive: false });
-
-    // Generate a tiny in-memory PCM WAV Blob URL so iOS Safari routes audio through the Media channel (works even on Silent Mode)
-    function createWavBlobUrl(freq, durationSec, volume, isChord) {
-      const sampleRate = 22050;
-      const numSamples = Math.floor(sampleRate * durationSec);
-      const buffer = new ArrayBuffer(44 + numSamples * 2);
-      const view = new DataView(buffer);
-      const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
-
-      writeStr(0, 'RIFF');
-      view.setUint32(4, 36 + numSamples * 2, true);
-      writeStr(8, 'WAVE');
-      writeStr(12, 'fmt ');
-      view.setUint32(16, 16, true);
-      view.setUint16(20, 1, true);
-      view.setUint16(22, 1, true);
-      view.setUint32(24, sampleRate, true);
-      view.setUint32(28, sampleRate * 2, true);
-      view.setUint16(32, 2, true);
-      view.setUint16(34, 16, true);
-      writeStr(36, 'data');
-      view.setUint32(40, numSamples * 2, true);
-
-      for (let i = 0; i < numSamples; i++) {
-        const t = i / sampleRate;
-        const attack = Math.min(1, t / (isChord ? 0.08 : 0.01));
-        const decay = Math.exp(-t * (isChord ? 1.15 : 28));
-        const env = attack * decay * volume;
-        let sample = 0;
-        if (isChord) {
-          // Warm felt-piano fundamental + soft octave harmonic
-          sample = Math.sin(2 * Math.PI * freq * t) * 0.78 + Math.sin(2 * Math.PI * (freq * 2) * t) * 0.16;
-        } else {
-          // Crisp water-droplet upward pitch sweep
-          const sweepFreq = freq + (660 * Math.min(1, t / 0.09));
-          sample = Math.sin(2 * Math.PI * sweepFreq * t);
-        }
-        const s = Math.max(-1, Math.min(1, sample * env));
-        view.setInt16(44 + i * 2, s * 0x7FFF, true);
+    function toggleSoundSetting() {
+      unlockIosAudio();
+      soundEnabled = !soundEnabled;
+      applySettingsUI();
+      savePrefs();
+      if (soundEnabled) {
+        playWaterDropSound();
       }
-      return URL.createObjectURL(new Blob([buffer], { type: 'audio/wav' }));
     }
 
-    // Create a seamless looping solo felt-piano WAV track inspired by "Linger" (The Cranberries)
-    function createJazzLoopWavUrl() {
-      const sampleRate = 22050;
-      const loopSeconds = 19.2; // 8 relaxed bars at ~50 BPM so the melody breathes clearly
-      const numSamples = Math.floor(sampleRate * loopSeconds);
-      const buffer = new ArrayBuffer(44 + numSamples * 2);
-      const view = new DataView(buffer);
-      const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
-
-      writeStr(0, 'RIFF');
-      view.setUint32(4, 36 + numSamples * 2, true);
-      writeStr(8, 'WAVE');
-      writeStr(12, 'fmt ');
-      view.setUint32(16, 16, true);
-      view.setUint16(20, 1, true);
-      view.setUint16(22, 1, true);
-      view.setUint32(24, sampleRate, true);
-      view.setUint32(28, sampleRate * 2, true);
-      view.setUint16(32, 2, true);
-      view.setUint16(34, 16, true);
-      writeStr(36, 'data');
-      view.setUint32(40, numSamples * 2, true);
-
-      // Slow, dreamy D - A - C - G chord progression with unhurried left-hand arpeggios (4.8s per chord)
-      const bars = [
-        { root: 146.83, arp: [220.00, 293.66, 369.99, 293.66] }, // D major (D3, A3, D4, F#4)
-        { root: 110.00, arp: [220.00, 277.18, 329.63, 277.18] }, // A major (A2, A3, C#4, E4)
-        { root: 130.81, arp: [196.00, 261.63, 329.63, 261.63] }, // C major (C3, G3, C4, E4)
-        { root: 98.00,  arp: [196.00, 246.94, 293.66, 246.94] }  // G major (G2, G3, B3, D4)
-      ];
-
-      // Right-hand "Linger" vocal melody adapted to solo piano at an unhurried ballad tempo
-      const melody = [
-        // Bar 1-2 (D -> A): "If you, if you could return..."
-        { s: 0.6,  d: 1.0, f: 440.00 }, // A4 ("If")
-        { s: 1.5,  d: 1.3, f: 369.99 }, // F#4 ("you,")
-        { s: 2.7,  d: 1.0, f: 440.00 }, // A4 ("if")
-        { s: 3.6,  d: 1.2, f: 369.99 }, // F#4 ("you")
-        { s: 4.8,  d: 1.1, f: 329.63 }, // E4 ("could")
-        { s: 5.8,  d: 1.1, f: 293.66 }, // D4 ("re-")
-        { s: 6.8,  d: 2.6, f: 329.63 }, // E4 ("-turn...")
-        // Bar 3-4 (C -> G): "...don't let it burn, don't let it fade"
-        { s: 10.2, d: 1.0, f: 392.00 }, // G4 ("don't")
-        { s: 11.1, d: 1.3, f: 329.63 }, // E4 ("let")
-        { s: 12.3, d: 1.0, f: 392.00 }, // G4 ("it")
-        { s: 13.2, d: 1.3, f: 329.63 }, // E4 ("burn,")
-        { s: 14.4, d: 1.1, f: 293.66 }, // D4 ("don't")
-        { s: 15.4, d: 1.1, f: 261.63 }, // C4 ("let it")
-        { s: 16.4, d: 2.6, f: 293.66 }  // D4 ("fade...")
-      ];
-
-      const pianoTone = (freq, localT, vol) => {
-        if (localT < 0) return 0;
-        const env = Math.min(1, localT / 0.025) * Math.exp(-localT * 1.15);
-        const wave =
-          Math.sin(2 * Math.PI * freq * localT) * 0.78 +
-          Math.sin(2 * Math.PI * freq * 2 * localT) * 0.16 * Math.exp(-localT * 2.6) +
-          Math.sin(2 * Math.PI * freq * 3 * localT) * 0.04 * Math.exp(-localT * 4.8);
-        return wave * env * vol;
-      };
-
-      for (let i = 0; i < numSamples; i++) {
-        const t = i / sampleRate;
-        const barIdx = Math.min(3, Math.floor(t / 4.8));
-        const barT = t - barIdx * 4.8;
-        const bar = bars[barIdx];
-
-        // Warm left-hand bass root + gentle slow arpeggio (0.6s per step)
-        let mixed = pianoTone(bar.root, barT, 0.08);
-        const stepIdx = Math.floor(barT / 0.6);
-        const stepT = barT - stepIdx * 0.6;
-        const arpFreq = bar.arp[stepIdx % bar.arp.length];
-        mixed += pianoTone(arpFreq, stepT, 0.05);
-
-        // Right-hand melody
-        for (let m = 0; m < melody.length; m++) {
-          const note = melody[m];
-          if (t >= note.s && t <= note.s + note.d + 1.2) {
-            mixed += pianoTone(note.f, t - note.s, 0.14);
-          }
-        }
-
-        const clamped = Math.max(-1, Math.min(1, mixed));
-        view.setInt16(44 + i * 2, clamped * 0x7FFF, true);
+    function toggleFilterCard(scope) {
+      const st = FILTER_STATE[scope];
+      st.cardOpen = !st.cardOpen;
+      const box = document.getElementById(scope === 'comm' ? 'comm-filter-card' : 'match-filters');
+      if (box) {
+        box.classList.toggle('hidden', !st.cardOpen);
+        if (st.cardOpen) triggerUploadMotion(box, false);
       }
-
-      return URL.createObjectURL(new Blob([buffer], { type: 'audio/wav' }));
+      updateFilterPillBadge(scope);
     }
 
-    let tapDropWavUrl = null;
-    let pianoNoteWavUrls = [];
-    let jazzLoopWavUrl = null;
-
-    function initIosMediaAudio() {
-      if (!tapDropWavUrl) {
-        try {
-          tapDropWavUrl = createWavBlobUrl(520, 0.13, 0.34, false);
-          const melodyNotes = [261.63, 329.63, 392.00, 493.88, 440.00, 349.23, 329.63, 293.66];
-          pianoNoteWavUrls = melodyNotes.map((f) => createWavBlobUrl(f, 3.4, 0.22, true));
-        } catch (e) {}
+    function updateFilterPillBadge(scope) {
+      const st = FILTER_STATE[scope];
+      const count = st.gender.size + st.year.size + st.college.size + st.program.size + (st.exact ? 1 : 0);
+      const pill = document.getElementById(`${scope}-filter-pill`);
+      const label = document.getElementById(`${scope}-filter-pill-label`);
+      if (label) {
+        label.innerText = count > 0 ? `Filter (${count})` : 'Filter';
       }
-      if (!jazzLoopWavUrl) {
-        try {
-          jazzLoopWavUrl = createJazzLoopWavUrl();
-        } catch (e) {}
+      if (pill) {
+        const active = st.cardOpen || count > 0;
+        pill.classList.toggle('bg-slate-900', active);
+        pill.classList.toggle('text-white', active);
+        pill.classList.toggle('bg-white/85', !active);
+        pill.classList.toggle('text-slate-900', !active);
       }
     }
 
@@ -2472,6 +2436,9 @@
         if (el) el.classList.toggle('hidden', s !== tabName);
       });
 
+      const scroller = document.getElementById('screen-container');
+      if (scroller) scroller.scrollTop = 0;
+
       document.querySelectorAll('.nav-tab').forEach((btn) => {
         const isActive = btn.dataset.tab === tabName;
         btn.classList.toggle('bg-slate-900', isActive);
@@ -2685,6 +2652,7 @@
       });
       const panel = document.getElementById(scope + '-others');
       if (panel) panel.classList.toggle('hidden', !st.othersOpen);
+      updateFilterPillBadge(scope);
     }
 
     document.addEventListener('click', (e) => {
