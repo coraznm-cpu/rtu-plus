@@ -109,7 +109,7 @@
       }
     }
 
-    /* Frosted Glass Surfaces — Tighter, cleaner lapat inspired by reference */
+    /* Frosted Glass Surfaces — Tighter, cleaner lapat */
     .glass-card {
       background: var(--glass-bg);
       backdrop-filter: blur(18px);
@@ -130,7 +130,7 @@
       transition: background-color 0.28s ease, border-color 0.28s ease, opacity 0.28s ease;
     }
 
-    /* Smooth Slides & Fades Only (No Jumpy Scale/Bounce Motions) */
+    /* Smooth Slides & Fades Only */
     .pill-btn {
       border-radius: 9999px;
       transition: opacity 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
@@ -138,6 +138,30 @@
 
     .pill-btn:active {
       opacity: 0.78;
+    }
+
+    /* Smooth GPU-composited Filter Drawer Accordion (zero flicker/disappearance) */
+    .filter-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transform: translate3d(0, -4px, 0);
+      transition:
+        grid-template-rows 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.2s ease,
+        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .filter-drawer.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      pointer-events: auto;
+    }
+
+    .filter-drawer-inner {
+      overflow: hidden;
     }
 
     @keyframes calmSlideFade {
@@ -162,6 +186,76 @@
 
     .fade-in {
       animation: gentleFade 0.24s ease both;
+    }
+
+    /* Intro Splash Logo & RTu+ Wordmark Entrance Animations */
+    @keyframes splashLogoEntrance {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 18px, 0) scale(0.84) rotate(-6deg);
+      }
+      65% {
+        opacity: 1;
+        transform: translate3d(0, -3px, 0) scale(1.03) rotate(1.5deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+      }
+    }
+
+    @keyframes splashLogoFloat {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      50% {
+        transform: translate3d(0, -5px, 0) scale(1.02);
+      }
+    }
+
+    @keyframes splashPlusPulse {
+      0% {
+        opacity: 0;
+        transform: scale(0.5) rotate(-45deg);
+      }
+      70% {
+        opacity: 1;
+        transform: scale(1.12) rotate(0deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+    @keyframes splashTextReveal {
+      0% {
+        opacity: 0;
+        letter-spacing: 0.14em;
+        transform: translate3d(0, 12px, 0);
+      }
+      100% {
+        opacity: 1;
+        letter-spacing: -0.025em;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    .splash-logo-anim {
+      animation:
+        splashLogoEntrance 0.75s cubic-bezier(0.22, 1, 0.36, 1) both,
+        splashLogoFloat 2.8s ease-in-out 0.75s infinite;
+      will-change: transform, opacity;
+    }
+
+    .splash-plus-anim {
+      animation: splashPlusPulse 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+      will-change: transform, opacity;
+    }
+
+    .splash-text-anim {
+      animation: splashTextReveal 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+      will-change: transform, opacity, letter-spacing;
     }
 
     /* Scattered, Slow Multi-Directional Mesh Gradient Flow for Intro Splash Screen */
@@ -270,22 +364,28 @@
       animation: radarRotate 3s linear infinite;
     }
 
-    /* Smooth Upload Motion Animation */
+    /* Smooth, Zero-Glitch GPU-Composited Upload & Card Motion */
     @keyframes uploadPulseMotion {
-      0% { transform: scale(0.94) translateY(6px); opacity: 0.45; }
-      55% { transform: scale(1.02) translateY(0); opacity: 1; }
-      100% { transform: scale(1) translateY(0); opacity: 1; }
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 6px, 0);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
     }
     .upload-motion {
-      animation: uploadPulseMotion 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: uploadPulseMotion 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+      will-change: opacity, transform;
     }
 
     @keyframes uploadRippleRing {
-      0% { transform: scale(0.92); opacity: 0.85; }
-      100% { transform: scale(1.18); opacity: 0; }
+      0% { opacity: 0.7; }
+      100% { opacity: 0; }
     }
     .upload-ripple {
-      animation: uploadRippleRing 0.65s ease-out forwards;
+      animation: uploadRippleRing 0.45s ease-out forwards;
     }
 
     .upload-flash {
@@ -297,9 +397,9 @@
       position: absolute;
       inset: 0;
       border-radius: inherit;
-      border: 2px solid #83AAD5;
+      border: 1.5px solid #83AAD5;
       pointer-events: none;
-      animation: uploadRippleRing 0.65s ease-out forwards;
+      animation: uploadRippleRing 0.45s ease-out forwards;
     }
 
     /* ==================== DARK MODE (Same #83AAD5 & #FEFFB9, Inverted Black & White) ==================== */
@@ -365,7 +465,6 @@
       border-color: rgba(255, 255, 255, 0.16) !important;
     }
 
-    /* Fix dark-on-dark status pills & chips in Dark Mode */
     body.dark-mode #map-status-pills span,
     body.dark-mode .pin-chip:not(.bg-slate-900) {
       color: #F8FAFC !important;
@@ -430,16 +529,16 @@
       <div class="mesh-orb mesh-orb-2"></div>
       <div class="mesh-orb mesh-orb-3"></div>
       <div class="mesh-orb mesh-orb-4"></div>
-      <div class="relative z-10 flex flex-col items-center text-center slide-fade-in">
-        <div class="w-24 h-24 rounded-[28px] shadow-lg mb-4 flex items-center justify-center"
+      <div class="relative z-10 flex flex-col items-center text-center">
+        <div class="splash-logo-anim w-24 h-24 rounded-[28px] shadow-lg mb-4 flex items-center justify-center"
              style="background: linear-gradient(155deg, #FEFFB9 0%, #DFECCB 45%, #83AAD5 100%); border: 2px solid rgba(255, 255, 255, 0.95); box-shadow: 0 16px 32px rgba(20, 24, 31, 0.12), inset 0 2px 5px rgba(255, 255, 255, 0.85);">
           <div class="w-[62px] h-[38px] rounded-full bg-white/40 backdrop-blur-md border-2 border-white flex items-center justify-center">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <svg class="splash-plus-anim" width="20" height="20" viewBox="0 0 24 24" fill="none">
               <path d="M12 5V19M5 12H19" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
             </svg>
           </div>
         </div>
-        <div class="text-4xl font-extrabold tracking-tight text-[#14181F] leading-none flex items-center">
+        <div class="splash-text-anim text-4xl font-extrabold tracking-tight text-[#14181F] leading-none flex items-center">
           RTu<span class="text-[#83AAD5] ml-0.5">+</span>
         </div>
       </div>
@@ -455,16 +554,16 @@
               BONI
             </span>
           </div>
-          <p class="text-[10px] font-semibold text-slate-600 mt-0.5 flex items-center gap-1 leading-none">
+          <p class="text-[10px] font-normal text-slate-600 mt-0.5 flex items-center gap-1 leading-none">
             <span class="w-1.5 h-1.5 rounded-full bg-[#83AAD5] inline-block shrink-0"></span>
-            <span>158 students active</span>
+            <span class="font-normal">158 students active</span>
           </p>
         </div>
       </div>
       <!-- Clean Top Utility Pills: Home · About · Goals · App · ⚙ -->
       <div class="flex items-center gap-0.5 bg-white/75 backdrop-blur-md px-1.5 py-1 rounded-full border border-white/90 shadow-2xs shrink-0">
-        <button onclick="switchTab('map')" aria-label="Home" title="Home (Map)"
-                class="pill-btn px-2.5 py-1 text-[10px] font-bold text-[#14181F] flex items-center gap-1 border border-white shadow-2xs hover:opacity-90"
+        <button onclick="setTopUtilityActive('home'); switchTab('map')" data-top-util="home" aria-label="Home" title="Home (Map)"
+                class="top-util-btn pill-btn px-2.5 py-1 text-[10px] font-bold text-[#14181F] flex items-center gap-1 border border-white shadow-2xs hover:opacity-90"
                 style="background: linear-gradient(135deg, #FEFFB9 0%, #83AAD5 100%);">
           <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 10.5L12 3l9 7.5"></path>
@@ -472,11 +571,11 @@
           </svg>
           <span>Home</span>
         </button>
-        <button onclick="openTeamModal()" class="pill-btn px-2 py-1 text-[10px] font-semibold text-slate-800 hover:bg-white/90">About</button>
-        <button onclick="openInfoModal('goals')" class="pill-btn px-2 py-1 text-[10px] font-semibold text-slate-800 hover:bg-white/90">Goals</button>
-        <button onclick="openInstallModal()" class="pill-btn px-2 py-1 text-[10px] font-semibold text-slate-800 hover:bg-white/90">App</button>
-        <button onclick="openModal('modal-settings')" aria-label="Settings" title="Settings"
-                class="pill-btn w-6 h-6 flex items-center justify-center text-slate-800 hover:bg-white/90">
+        <button onclick="setTopUtilityActive('about'); openTeamModal()" data-top-util="about" class="top-util-btn pill-btn px-2 py-1 text-[10px] font-semibold text-slate-800 hover:bg-white/90">About</button>
+        <button onclick="setTopUtilityActive('goals'); openInfoModal('goals')" data-top-util="goals" class="top-util-btn pill-btn px-2 py-1 text-[10px] font-semibold text-slate-800 hover:bg-white/90">Goals</button>
+        <button onclick="setTopUtilityActive('app'); openInstallModal()" data-top-util="app" class="top-util-btn pill-btn px-2 py-1 text-[10px] font-semibold text-slate-800 hover:bg-white/90">App</button>
+        <button onclick="setTopUtilityActive('settings'); openModal('modal-settings')" data-top-util="settings" aria-label="Settings" title="Settings"
+                class="top-util-btn pill-btn w-6 h-6 flex items-center justify-center text-slate-800 hover:bg-white/90">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3"></circle>
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
@@ -749,7 +848,12 @@
             </div>
           </div>
 
-          <div id="match-filters" class="hidden space-y-2.5 bg-white/45 rounded-2xl p-3 border border-white/80 slide-fade-in"></div>
+          <!-- Smooth Zero-Flicker Accordion Filter Drawer -->
+          <div id="match-filter-drawer" class="filter-drawer">
+            <div class="filter-drawer-inner">
+              <div id="match-filters" class="space-y-2.5 bg-white/45 rounded-2xl p-3 border border-white/80"></div>
+            </div>
+          </div>
 
           <div>
             <p class="text-[11px] font-bold text-slate-700 mb-1.5">Vacant Block Intent</p>
@@ -813,6 +917,15 @@
               </form>
             </div>
           </div>
+
+          <!-- Active Campus Peers Feed with Wave Feature -->
+          <div class="space-y-2 pt-1">
+            <div class="flex items-center justify-between px-0.5">
+              <p class="text-[11px] font-bold text-slate-700">Active Nearby Peers</p>
+              <span class="text-[10px] font-semibold text-slate-500">Tap Wave to connect</span>
+            </div>
+            <div id="match-wave-list" class="space-y-2"></div>
+          </div>
         </div>
       </section>
 
@@ -855,8 +968,34 @@
           </button>
         </div>
 
-        <div id="comm-filter-card" class="hidden glass-card p-3.5 slide-fade-in">
-          <div id="comm-filters" class="space-y-2.5"></div>
+        <!-- Main Campus Open Chatbox (Always Visible · Open To All) -->
+        <div class="glass-strong p-3.5 space-y-2.5 border-2 border-white"
+             style="background: linear-gradient(155deg, rgba(254, 255, 185, 0.72) 0%, rgba(255, 255, 255, 0.88) 52%, rgba(131, 170, 213, 0.45) 100%);">
+          <div>
+            <span class="inline-block text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-900 text-[#FEFFB9]">
+              Live · Open To All
+            </span>
+            <h3 class="text-xs font-extrabold text-slate-900 mt-1">Main Campus Chatbox</h3>
+          </div>
+
+          <div id="comm-main-chat-log" class="bg-white/85 rounded-2xl p-2.5 max-h-36 overflow-y-auto no-scrollbar space-y-2 text-xs border border-white"></div>
+
+          <form onsubmit="sendCommMainChat(event)" class="flex gap-1.5">
+            <input id="comm-main-chat-input" type="text" placeholder="Drop a quick campus message for everyone..."
+                   class="flex-1 rounded-full bg-white border border-white px-3.5 py-2 text-xs focus:outline-none" />
+            <button type="submit" class="pill-btn px-4 py-2 bg-slate-900 text-white text-xs font-bold shrink-0">
+              Send
+            </button>
+          </form>
+        </div>
+
+        <!-- Smooth Zero-Flicker Accordion Filter Drawer -->
+        <div id="comm-filter-card" class="filter-drawer">
+          <div class="filter-drawer-inner">
+            <div class="glass-card p-3.5">
+              <div id="comm-filters" class="space-y-2.5"></div>
+            </div>
+          </div>
         </div>
         <div id="comm-permits" class="space-y-2.5"></div>
       </section>
@@ -876,10 +1015,27 @@
 
         <div class="grid grid-cols-2 gap-1.5 bg-white/75 p-1 rounded-full border border-white">
           <button onclick="switchMentalSection('vent', this)" class="mental-sec pill-btn py-1.5 px-2 text-[11px] font-bold bg-slate-900 text-white">Vent Wall</button>
-          <button onclick="switchMentalSection('bigay', this)" class="mental-sec pill-btn py-1.5 px-2 text-[11px] font-semibold text-slate-900">Bigay-daan</button>
+          <button onclick="switchMentalSection('bigay', this)" class="mental-sec pill-btn py-1.5 px-2 text-[11px] font-semibold text-slate-900">Donate</button>
         </div>
 
-        <div id="vent-feed" class="space-y-3 slide-fade-in"></div>
+        <div id="vent-section-wrap" class="space-y-3 slide-fade-in">
+          <div id="vent-feed" class="space-y-3"></div>
+
+          <!-- CASU Always Open Reminder Card at Bottom of Vent Wall -->
+          <div class="glass-strong p-3.5 space-y-1.5 border border-white"
+               style="background: linear-gradient(135deg, rgba(131, 170, 213, 0.32), rgba(254, 255, 185, 0.72));">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[9.5px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-900 text-[#FEFFB9]">
+                RTU Guidance &amp; Care
+              </span>
+              <span class="text-[10px] font-bold text-slate-800">B1 · Ground Floor</span>
+            </div>
+            <h3 class="text-xs font-extrabold text-slate-900">CASU is always open for you.</h3>
+            <p class="text-[11px] text-slate-700 leading-snug">
+              Need someone to talk to or academic/mental health support? Walk into <strong>B1 CASU (Center for Assistance and Student Welfare)</strong> anytime during campus hours or reach out via <span class="font-bold">casu_counseling@rtu.edu.ph</span>.
+            </p>
+          </div>
+        </div>
 
         <div id="mental-bigay" class="hidden space-y-2.5 slide-fade-in">
           <div id="comm-donations" class="space-y-2.5"></div>
@@ -908,7 +1064,7 @@
           <div class="space-y-1.5 text-xs">
             <div class="flex items-center justify-between bg-white/85 rounded-xl px-3 py-2 border border-white">
               <span class="text-slate-600 font-medium">Email</span>
-              <span class="font-bold text-slate-900">mabiniheart@gmail.com</span>
+              <span class="font-bold text-slate-900">mabiniheartn@gmail.com</span>
             </div>
             <div class="flex items-center justify-between bg-white/85 rounded-xl px-3 py-2 border border-white">
               <span class="text-slate-600 font-medium">Facebook</span>
@@ -1175,13 +1331,13 @@
       </div>
     </div>
 
-    <!-- ==================== MODAL: ABOUT / GROUP 5 TEAM (LOCKED PFPS) ==================== -->
+    <!-- ==================== MODAL: ABOUT / GROUP 5 TEAM ==================== -->
     <div id="modal-team" class="hidden absolute inset-0 z-40 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4 fade-in">
       <div class="glass-strong w-full max-h-[84dvh] overflow-y-auto no-scrollbar p-5 space-y-3.5 slide-fade-in">
         <div class="flex items-start justify-between gap-2">
           <div>
             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-600">GE07 · STS GROUP 5</span>
-            <h3 class="text-xl font-extrabold tracking-tight text-slate-900 mt-0.5">Get to know RTU+</h3>
+            <h3 class="text-xl font-extrabold tracking-tight text-slate-900 mt-0.5">Get to know RTu+</h3>
           </div>
           <button onclick="closeModal('modal-team')" class="pill-btn w-8 h-8 bg-white/90 font-bold text-slate-700 shrink-0 shadow-2xs">×</button>
         </div>
@@ -1240,7 +1396,7 @@
       </div>
     </div>
 
-    <!-- ==================== MODAL: SETTINGS (SOUND, BACKGROUND MUSIC, DARK MODE & SUGGEST) ==================== -->
+    <!-- ==================== MODAL: SETTINGS ==================== -->
     <div id="modal-settings" class="hidden absolute inset-0 z-40 bg-slate-900/40 backdrop-blur-xs flex items-start justify-center pt-16 p-4 fade-in">
       <div class="glass-strong w-full p-5 space-y-3.5 slide-fade-in">
         <div class="flex items-center justify-between">
@@ -1251,7 +1407,34 @@
         </div>
 
         <div class="space-y-2.5 text-xs">
-          <!-- Font Size / App Zoom Selector -->
+          <!-- 1. Sound Toggle -->
+          <div class="bg-white/85 rounded-2xl p-3.5 border border-white flex items-center justify-between gap-3">
+            <p class="font-bold text-slate-900">Sound</p>
+            <button type="button" id="toggle-sound-btn" onclick="toggleSoundSetting()"
+                    class="pill-btn px-3.5 py-1.5 text-[11px] font-bold bg-slate-900 text-white shrink-0">
+              On
+            </button>
+          </div>
+
+          <!-- 2. Background Music Toggle -->
+          <div class="bg-white/85 rounded-2xl p-3.5 border border-white flex items-center justify-between gap-3">
+            <p class="font-bold text-slate-900">Background Music</p>
+            <button type="button" id="toggle-bgm-btn" onclick="toggleBgmSetting()"
+                    class="pill-btn px-3.5 py-1.5 text-[11px] font-bold bg-white border border-white text-slate-900 shrink-0">
+              Off
+            </button>
+          </div>
+
+          <!-- 3. Dark Mode Toggle -->
+          <div class="bg-white/85 rounded-2xl p-3.5 border border-white flex items-center justify-between gap-3">
+            <p class="font-bold text-slate-900">Dark Mode</p>
+            <button type="button" id="toggle-dark-btn" onclick="toggleDarkModeSetting()"
+                    class="pill-btn px-3.5 py-1.5 text-[11px] font-bold bg-white border border-white text-slate-900 shrink-0">
+              Off
+            </button>
+          </div>
+
+          <!-- 4. Text Size / Zoom Selector -->
           <div class="bg-white/85 rounded-2xl p-3.5 border border-white space-y-2">
             <div class="flex items-center justify-between">
               <p class="font-bold text-slate-900">Text Size / Zoom</p>
@@ -1277,47 +1460,97 @@
             </div>
           </div>
 
-          <!-- Background Music Toggle -->
-          <div class="bg-white/85 rounded-2xl p-3.5 border border-white flex items-center justify-between gap-3">
-            <p class="font-bold text-slate-900">Background Music</p>
-            <button type="button" id="toggle-bgm-btn" onclick="toggleBgmSetting()"
-                    class="pill-btn px-3.5 py-1.5 text-[11px] font-bold bg-white border border-white text-slate-900 shrink-0">
-              Off
-            </button>
-          </div>
-
-          <!-- Sound Toggle -->
-          <div class="bg-white/85 rounded-2xl p-3.5 border border-white flex items-center justify-between gap-3">
-            <p class="font-bold text-slate-900">Sound</p>
-            <button type="button" id="toggle-sound-btn" onclick="toggleSoundSetting()"
-                    class="pill-btn px-3.5 py-1.5 text-[11px] font-bold bg-slate-900 text-white shrink-0">
-              On
-            </button>
-          </div>
-
-          <!-- Dark Mode Toggle -->
-          <div class="bg-white/85 rounded-2xl p-3.5 border border-white flex items-center justify-between gap-3">
-            <p class="font-bold text-slate-900">Dark Mode</p>
-            <button type="button" id="toggle-dark-btn" onclick="toggleDarkModeSetting()"
-                    class="pill-btn px-3.5 py-1.5 text-[11px] font-bold bg-white border border-white text-slate-900 shrink-0">
-              Off
-            </button>
-          </div>
-
-          <!-- Suggest / Page Feedback Shortcut -->
-          <div class="bg-white/85 rounded-2xl p-3.5 border border-white flex items-center justify-between gap-3">
-            <p class="font-bold text-slate-900">Suggest / Page Feedback</p>
+          <!-- Suggest / Page Feedback Card (Distinct Highlighted Styling) -->
+          <div class="rounded-2xl p-3.5 border-2 border-white flex items-center justify-between gap-3 shadow-2xs"
+               style="background: linear-gradient(135deg, rgba(254, 255, 185, 0.88) 0%, rgba(131, 170, 213, 0.42) 100%);">
+            <div>
+              <p class="font-extrabold text-slate-900">Suggest / Page Feedback</p>
+              <p class="text-[10px] font-medium text-slate-700 mt-0.5">Share ideas or report campus bugs</p>
+            </div>
             <button type="button" onclick="openSuggestFromSettings()"
-                    class="pill-btn px-3.5 py-1.5 text-[11px] font-bold text-slate-900 shrink-0"
-                    style="background:#FEFFB9;">
+                    class="pill-btn px-3.5 py-1.5 text-[11px] font-bold bg-slate-900 text-[#FEFFB9] shrink-0 shadow-2xs">
               Open
             </button>
+          </div>
+
+          <!-- Terms & Conditions (Collapsed Read Pill -> Opens Dedicated Card/Modal) -->
+          <div class="bg-white/85 rounded-2xl p-3.5 border border-white flex items-center justify-between gap-3">
+            <p class="font-bold text-slate-900">Terms &amp; Conditions</p>
+            <button type="button" onclick="openTermsModal()"
+                    class="pill-btn px-3.5 py-1.5 text-[11px] font-bold bg-slate-900 text-white shrink-0">
+              Read
+            </button>
+          </div>
+
+          <!-- Origin Stamp -->
+          <div class="bg-white/85 rounded-2xl p-3.5 border border-white flex items-center justify-between gap-3">
+            <div>
+              <p class="font-bold text-slate-900">Origin</p>
+              <p class="text-[10.5px] text-slate-600 mt-0.5 leading-snug">Conceptualized and developed in November 2026 as our GE07 (Science, Technology, and Society) project.</p>
+            </div>
+            <span class="text-[10.5px] font-bold px-3 py-1 rounded-full text-slate-900 shrink-0" style="background:#FEFFB9;">
+              November 2026
+            </span>
           </div>
         </div>
 
         <button onclick="closeModal('modal-settings')" class="pill-btn w-full py-2.5 font-bold text-xs text-slate-900 border border-white"
                 style="background: linear-gradient(135deg, #FEFFB9, #83AAD5);">
           Done
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: TERMS & CONDITIONS ==================== -->
+    <div id="modal-terms" class="hidden absolute inset-0 z-50 bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4 fade-in">
+      <div class="glass-strong w-full max-h-[84dvh] flex flex-col p-5 space-y-3.5 slide-fade-in">
+        <div class="flex items-start justify-between gap-2 shrink-0">
+          <div>
+            <span class="text-[9.5px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full text-slate-900" style="background:#FEFFB9;">
+              RTu+ Guidelines
+            </span>
+            <h3 class="text-base font-extrabold text-slate-900 mt-1">Terms &amp; Conditions</h3>
+          </div>
+          <button onclick="closeModal('modal-terms')" class="pill-btn w-8 h-8 bg-white/90 font-bold text-slate-700 shrink-0">×</button>
+        </div>
+
+        <div class="overflow-y-auto no-scrollbar space-y-3 text-xs text-slate-700 leading-relaxed pr-0.5">
+          <div class="bg-white/85 rounded-2xl p-3 border border-white space-y-1">
+            <h4 class="font-bold text-slate-900">1. Campus Purpose &amp; Scope</h4>
+            <p>RTu+ is a student-built Progressive Web App (PWA) created for Rizal Technological University – BONI Campus students to streamline wayfinding, crowdsourced facility updates, vacant-block peer matching, circular student trade, civic announcements, and wellness check-ins. It is an independent academic prototype developed under GE07 (Science, Technology, and Society) and is not an official administrative portal of RTU.</p>
+          </div>
+
+          <div class="bg-white/85 rounded-2xl p-3 border border-white space-y-1">
+            <h4 class="font-bold text-slate-900">2. Safe &amp; Respectful Campus Conduct</h4>
+            <p>All peer meetups arranged via Match or Trade must take place exclusively in well-lit, public campus zones (such as B2 Main Lobby, B3 Promenade, B6 Library, or the Quadrangle). Harassment, hate speech, doxxing, scamming, or sharing non-consensual personal details is strictly prohibited.</p>
+          </div>
+
+          <div class="bg-white/85 rounded-2xl p-3 border border-white space-y-1">
+            <h4 class="font-bold text-slate-900">3. Circular Trade &amp; Donations</h4>
+            <p>Listings in Buy &amp; Sell, Barter, Free-Box, and Donate are peer-to-peer exchanges. Users are responsible for inspecting items in person prior to swapping or purchasing. Prohibited, hazardous, or contraband campus items are not allowed.</p>
+          </div>
+
+          <div class="bg-white/85 rounded-2xl p-3 border border-white space-y-1">
+            <h4 class="font-bold text-slate-900">4. Privacy, Local Storage &amp; Anonymity</h4>
+            <p>Your private Schedule &amp; Task Organizer, preferences, and local posts stay stored directly on your device browser storage. Vent Wall posts are anonymous by design, though RTu+ is a peer-support space and not a substitute for clinical emergency care—please visit B1 CASU for professional counseling.</p>
+          </div>
+
+          <div class="bg-white/85 rounded-2xl p-3 border border-white space-y-1">
+            <h4 class="font-bold text-slate-900">5. Crowdsourced Accuracy &amp; Updates</h4>
+            <p>Live queue times, room statuses, signal indicators, and weather tips rely on real-time student submissions and may change rapidly. Always verify official registrar deadlines and class announcements with your respective college or office.</p>
+          </div>
+
+          <div class="rounded-2xl p-4 border border-white text-center space-y-1.5"
+               style="background: linear-gradient(135deg, rgba(254, 255, 185, 0.88), rgba(131, 170, 213, 0.48));">
+            <p class="text-[11px] text-slate-800 leading-relaxed">
+              May your vacant blocks feel lighter, your iced coffee stay cold, and your BONI days a little softer and brighter. ✨
+            </p>
+            <p class="text-xs font-extrabold text-slate-900 pt-0.5">With love, Heart and GROUP 5 :)</p>
+          </div>
+        </div>
+
+        <button onclick="closeModal('modal-terms')" class="pill-btn w-full py-2.5 bg-slate-900 text-white text-xs font-bold shrink-0">
+          I Agree &amp; Close
         </button>
       </div>
     </div>
@@ -1507,53 +1740,59 @@
       { tag: 'Allowance / Commute', text: 'Petsa de peligro na naman pero salamat sa ₱0 free-box reviewers dito, nakatipid ako sa printing!', hugs: 15, time: '1h ago' }
     ];
 
+    const COMM_MAIN_MESSAGES = [
+      { sender: '2nd Yr BS Psych · CAS', text: 'Open pa ba B6 Library 2F ngayon? Magre-review sana kami for finals.', time: '4m ago', mine: false },
+      { sender: '1st Yr Civil Eng · CEA', text: 'Yep! Kakalabas ko lang, may mga bakanteng upuan pa malapit sa outlets.', time: '2m ago', mine: false },
+      { sender: '3rd Yr BSIT · ICS', text: 'Ingat sa mga uuwi via Boni MRT, medyo mahaba na pila sa northbound.', time: '1m ago', mine: false }
+    ];
+
     const SUGGESTIONS = [
       { text: 'Add live socket availability counter for B6 Library 2nd floor!', time: 'Today' },
       { text: 'Include Boni MRT / Jeepney commute traffic ping around 6 PM.', time: 'Yesterday' }
     ];
 
-    const TEAM_MEMBERS = [
-      {
-        name: 'Heart Mabini',
-        role: 'Group Leader · Lead Architect, UI/UX & Full-Stack Builder',
-        socials: 'IG: @hea.nvmb · FB: Heart Mabini · mabiniheart@gmail.com',
+    const GROUP_5_ROSTER = {
+      leader: {
         initials: 'HM',
-        gradient: 'linear-gradient(135deg, #FEFFB9 0%, #83AAD5 100%)',
-        expanded: true
+        name: 'Heart N. Mabini',
+        badge: 'Project Lead',
+        role: 'Lead Architect, Researcher & UI/UX Director',
+        contact: 'mabiniheartn@gmail.com · IG @hea.nvmb · FB Heart Mabini',
+        bio: '1st Yr BS Psychology · CAS-06-101A. Leading campus research, brand & UI/UX design, full-stack PWA build, and demo integration at RTU – Boni.'
       },
-      {
-        name: 'Ariahnne Liday',
-        role: 'Researcher · Campus Data & Student Validation',
-        socials: 'GE07 · STS Group 5 · RTU – Boni Campus',
-        initials: 'AL',
-        gradient: 'linear-gradient(135deg, #FEFFB9 0%, #83AAD5 100%)',
-        expanded: false
-      },
-      {
-        name: 'Feona Hallares',
-        role: 'Researcher · Market Survey & Student Discovery',
-        socials: 'GE07 · STS Group 5 · RTU – Boni Campus',
-        initials: 'FH',
-        gradient: 'linear-gradient(135deg, #FEFFB9 0%, #83AAD5 100%)',
-        expanded: false
-      },
-      {
-        name: 'Shane Gurrobat',
-        role: 'Operations · Rollout & Campus Promotion',
-        socials: 'GE07 · STS Group 5 · RTU – Boni Campus',
-        initials: 'SG',
-        gradient: 'linear-gradient(135deg, #FEFFB9 0%, #83AAD5 100%)',
-        expanded: false
-      },
-      {
-        name: 'Trixie Macarilay',
-        role: 'Product Researcher · Feature Documentation & QA',
-        socials: 'GE07 · STS Group 5 · RTU – Boni Campus',
-        initials: 'TM',
-        gradient: 'linear-gradient(135deg, #FEFFB9 0%, #83AAD5 100%)',
-        expanded: false
+      members: [
+        {
+          initials: 'AL',
+          name: 'Ariahnne Liday',
+          role: 'Usability Testing & Field Insights',
+          bio: '1st Yr BS Psychology · CAS-06-101A. Supporting campus usability testing, peer feedback collection, and prototype documentation at RTU – Boni.'
+        },
+        {
+          initials: 'FH',
+          name: 'Feona Hallares',
+          role: 'Peer-Matching & STS Synthesis',
+          bio: '1st Yr BS Psychology · CAS-06-101A. Collaborating on peer-matching framing, Human Flourishing synthesis, and live campus demo preparation.'
+        },
+        {
+          initials: 'SG',
+          name: 'Shane Gurrobat',
+          role: 'Field Feedback & Demo Logistics',
+          bio: '1st Yr BS Psychology · CAS-06-101A. Contributing to student field feedback collection, feature refinement, and presentation logistics.'
+        },
+        {
+          initials: 'TM',
+          name: 'Trixie Macarilay',
+          role: 'Student Outreach & Paper Compilation',
+          bio: '1st Yr BS Psychology · CAS-06-101A. Assisting with student survey outreach, testing coordination, and final manuscript compilation.'
+        }
+      ],
+      instructor: {
+        initials: 'JB',
+        name: 'Prof. Janice D. Balcoba',
+        role: 'Course Instructor · GE07: Science, Technology, and Society',
+        bio: 'Faculty adviser and evaluator guiding GE07 (Science, Technology, and Society) at Rizal Technological University – Boni Campus.'
       }
-    ];
+    };
 
     const GENDER_OPTS = ['Female', 'Male', 'WLW', 'MLM'];
     const YEAR_OPTS = ['1st', '2nd', '3rd', '4th'];
@@ -1582,21 +1821,21 @@
     PROGRAM_GROUPS.forEach((g) => g.programs.forEach((p) => { PROGRAM_TO_COLLEGE[p] = g.college; }));
 
     const PEERS_POOL = [
-      { year: '1st', college: 'CAS', program: 'BS Psychology', pref: 'Female', spot: 'B6 Library 2F · Vacant until 3:00 PM' },
-      { year: '2nd', college: 'CEA', program: 'BS Civil Engineering', pref: 'Male', spot: 'B3 Promenade · Vacant 1:30–4:00 PM' },
-      { year: '1st', college: 'CAS', program: 'BA Political Science', pref: 'WLW', spot: 'B6 Library 1F · Vacant now' },
-      { year: '1st', college: 'ICS', program: 'BS Information Technology', pref: 'MLM', spot: 'B2 Main Lobby · Vacant now' },
-      { year: '1st', college: 'CAS', program: 'BS Psychology', pref: 'Male', spot: 'Quadrangle Bleachers · Vacant now' },
-      { year: '2nd', college: 'ICS', program: 'BS Information Technology', pref: 'Female', spot: 'B6 Library 2F · Vacant now' },
-      { year: '3rd', college: 'IA', program: 'BS Architecture', pref: 'Male', spot: 'B4 Lab Corridor · Vacant until 4:30 PM' },
-      { year: '2nd', college: 'CBEA', program: 'BSBA Marketing Management', pref: 'Female', spot: 'Promenade Kiosk · Vacant now' },
-      { year: '3rd', college: 'ICS', program: 'BS Information Technology', pref: 'MLM', spot: 'B6 Library 1F · Vacant now' },
-      { year: '4th', college: 'CED', program: 'BSEd Science', pref: 'Female', spot: 'B6 Library 2F · Vacant now' },
-      { year: '4th', college: 'CEA', program: 'BS Civil Engineering', pref: 'Male', spot: 'B2 Main Lobby · Vacant 2:00–3:30 PM' },
-      { year: '2nd', college: 'CEA', program: 'BS Computer Engineering', pref: 'MLM', spot: 'B2 Main Lobby · Vacant now' },
-      { year: '3rd', college: 'CAS', program: 'BS Biology', pref: 'WLW', spot: 'B6 Library 1F · Vacant until 3:30 PM' },
-      { year: '1st', college: 'IHK', program: 'BS Physical Education', pref: 'Male', spot: 'University Gym · Vacant now' },
-      { year: '4th', college: 'CBEA', program: 'BS Accountancy', pref: 'Female', spot: 'B6 Library 2F · Vacant now' }
+      { year: '1st', college: 'CAS', program: 'BS Psychology', pref: 'Female', spot: 'B6 Library 2F · Vacant until 3:00 PM', waved: false },
+      { year: '2nd', college: 'CEA', program: 'BS Civil Engineering', pref: 'Male', spot: 'B3 Promenade · Vacant 1:30–4:00 PM', waved: false },
+      { year: '1st', college: 'CAS', program: 'BA Political Science', pref: 'WLW', spot: 'B6 Library 1F · Vacant now', waved: false },
+      { year: '1st', college: 'ICS', program: 'BS Information Technology', pref: 'MLM', spot: 'B2 Main Lobby · Vacant now', waved: false },
+      { year: '1st', college: 'CAS', program: 'BS Psychology', pref: 'Male', spot: 'Quadrangle Bleachers · Vacant now', waved: false },
+      { year: '2nd', college: 'ICS', program: 'BS Information Technology', pref: 'Female', spot: 'B6 Library 2F · Vacant now', waved: false },
+      { year: '3rd', college: 'IA', program: 'BS Architecture', pref: 'Male', spot: 'B4 Lab Corridor · Vacant until 4:30 PM', waved: false },
+      { year: '2nd', college: 'CBEA', program: 'BSBA Marketing Management', pref: 'Female', spot: 'Promenade Kiosk · Vacant now', waved: false },
+      { year: '3rd', college: 'ICS', program: 'BS Information Technology', pref: 'MLM', spot: 'B6 Library 1F · Vacant now', waved: false },
+      { year: '4th', college: 'CED', program: 'BSEd Science', pref: 'Female', spot: 'B6 Library 2F · Vacant now', waved: false },
+      { year: '4th', college: 'CEA', program: 'BS Civil Engineering', pref: 'Male', spot: 'B2 Main Lobby · Vacant 2:00–3:30 PM', waved: false },
+      { year: '2nd', college: 'CEA', program: 'BS Computer Engineering', pref: 'MLM', spot: 'B2 Main Lobby · Vacant now', waved: false },
+      { year: '3rd', college: 'CAS', program: 'BS Biology', pref: 'WLW', spot: 'B6 Library 1F · Vacant until 3:30 PM', waved: false },
+      { year: '1st', college: 'IHK', program: 'BS Physical Education', pref: 'Male', spot: 'University Gym · Vacant now', waved: false },
+      { year: '4th', college: 'CBEA', program: 'BS Accountancy', pref: 'Female', spot: 'B6 Library 2F · Vacant now', waved: false }
     ].map((p) => ({ ...p, name: `${p.year} Yr ${p.program} · ${p.college}` }));
 
     const makeFilterState = () => ({
@@ -1752,13 +1991,13 @@
       }
     }
 
+    /* Smooth Zero-Flicker Accordion Toggle */
     function toggleFilterCard(scope) {
       const st = FILTER_STATE[scope];
       st.cardOpen = !st.cardOpen;
-      const box = document.getElementById(scope === 'comm' ? 'comm-filter-card' : 'match-filters');
-      if (box) {
-        box.classList.toggle('hidden', !st.cardOpen);
-        if (st.cardOpen) triggerUploadMotion(box, false);
+      const drawer = document.getElementById(scope === 'comm' ? 'comm-filter-card' : 'match-filter-drawer');
+      if (drawer) {
+        drawer.classList.toggle('open', st.cardOpen);
       }
       updateFilterPillBadge(scope);
     }
@@ -1841,7 +2080,6 @@
       return unlockIosAudio();
     }
 
-    // Play a crisp water-drop sound whenever the user clicks or taps any interactive control
     document.addEventListener('pointerdown', (e) => {
       unlockIosAudio();
       if (bgmEnabled && !bgmTimer && !bgmLoopAudio && !ytPlayerReady) {
@@ -1852,7 +2090,7 @@
       }
     }, { passive: true });
 
-    document.addEventListener('click', (e) => {
+    document.addEventListener('click', () => {
       unlockIosAudio();
       if (bgmEnabled && !bgmTimer && !bgmLoopAudio && !ytPlayerReady) {
         startCozyNatureBgm();
@@ -1866,7 +2104,6 @@
       }
     }, { passive: true });
 
-    // Soft, intimate felt-piano note voice (hammer warmth + gentle sustain)
     function playFeltPianoNote(freq, duration = 2.6, volume = 0.12) {
       const ctx = ensureAudioContext();
       if (!ctx || !bgmMasterGain) return;
@@ -1888,7 +2125,6 @@
       overtoneOsc.frequency.setValueAtTime(freq * 2, now);
       thirdOsc.frequency.setValueAtTime(freq * 3, now);
 
-      // Gentle upper-harmonic decay like felt piano hammers
       overtoneGain.gain.setValueAtTime(0.22, now);
       overtoneGain.gain.exponentialRampToValueAtTime(0.015, now + 0.65);
 
@@ -1899,7 +2135,6 @@
       feltFilter.frequency.setValueAtTime(1150, now);
       feltFilter.frequency.exponentialRampToValueAtTime(520, now + duration);
 
-      // Crisp soft hammer attack + natural piano string decay
       env.gain.setValueAtTime(0.0001, now);
       env.gain.linearRampToValueAtTime(volume, now + 0.022);
       env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
@@ -1923,7 +2158,6 @@
       thirdOsc.stop(stopAt);
     }
 
-    // Gentle left-hand piano arpeggio for "Linger" (D - A - C - G)
     function playLingerLeftHandBar(rootFreq, arpNotes) {
       playFeltPianoNote(rootFreq, 4.6, 0.075);
       arpNotes.forEach((f, idx) => {
@@ -1966,7 +2200,6 @@
       bgmMasterGain.gain.linearRampToValueAtTime(0.35, ctx.currentTime + 0.5);
       bgmMasterGain.connect(ctx.destination);
 
-      // Subtle warm room tone (felt-piano ambiance)
       const bufferSize = ctx.sampleRate * 3;
       const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
       const data = noiseBuffer.getChannelData(0);
@@ -1995,32 +2228,30 @@
       breezeGain.connect(bgmMasterGain);
       breezeNode.start();
 
-      // The Cranberries — "Linger" (D -> A -> C -> G) at slow ballad tempo
       const lingerBars = [
-        { root: 146.83, arp: [220.00, 293.66, 369.99, 293.66, 220.00, 293.66, 369.99, 293.66] }, // D
-        { root: 110.00, arp: [220.00, 277.18, 329.63, 277.18, 220.00, 277.18, 329.63, 277.18] }, // A
-        { root: 130.81, arp: [196.00, 261.63, 329.63, 261.63, 196.00, 261.63, 329.63, 261.63] }, // C
-        { root: 98.00,  arp: [196.00, 246.94, 293.66, 246.94, 196.00, 246.94, 293.66, 246.94] }  // G
+        { root: 146.83, arp: [220.00, 293.66, 369.99, 293.66, 220.00, 293.66, 369.99, 293.66] },
+        { root: 110.00, arp: [220.00, 277.18, 329.63, 277.18, 220.00, 277.18, 329.63, 277.18] },
+        { root: 130.81, arp: [196.00, 261.63, 329.63, 261.63, 196.00, 261.63, 329.63, 261.63] },
+        { root: 98.00,  arp: [196.00, 246.94, 293.66, 246.94, 196.00, 246.94, 293.66, 246.94] }
       ];
 
-      // Right-hand "Linger" vocal melody line (16 half-bar steps, 19.2s relaxed loop)
       const lingerLead = [
-        { freq: 440.00, dur: 2.0 }, // A4 ("If...")
-        { freq: 369.99, dur: 2.0 }, // F#4 ("...you,")
-        { freq: 440.00, dur: 2.0 }, // A4 ("if...")
-        { freq: 369.99, dur: 2.0 }, // F#4 ("...you")
-        { freq: 329.63, dur: 2.0 }, // E4 ("could")
-        { freq: 293.66, dur: 2.0 }, // D4 ("re-")
-        { freq: 329.63, dur: 3.4 }, // E4 ("-turn...")
-        { freq: null,   dur: 1.2 }, // breath
-        { freq: 392.00, dur: 2.0 }, // G4 ("don't...")
-        { freq: 329.63, dur: 2.0 }, // E4 ("...let")
-        { freq: 392.00, dur: 2.0 }, // G4 ("it")
-        { freq: 329.63, dur: 2.0 }, // E4 ("burn,")
-        { freq: 293.66, dur: 2.0 }, // D4 ("don't")
-        { freq: 261.63, dur: 2.0 }, // C4 ("let it")
-        { freq: 293.66, dur: 3.6 }, // D4 ("fade...")
-        { freq: null,   dur: 1.2 }  // breath
+        { freq: 440.00, dur: 2.0 },
+        { freq: 369.99, dur: 2.0 },
+        { freq: 440.00, dur: 2.0 },
+        { freq: 369.99, dur: 2.0 },
+        { freq: 329.63, dur: 2.0 },
+        { freq: 293.66, dur: 2.0 },
+        { freq: 329.63, dur: 3.4 },
+        { freq: null,   dur: 1.2 },
+        { freq: 392.00, dur: 2.0 },
+        { freq: 329.63, dur: 2.0 },
+        { freq: 392.00, dur: 2.0 },
+        { freq: 329.63, dur: 2.0 },
+        { freq: 293.66, dur: 2.0 },
+        { freq: 261.63, dur: 2.0 },
+        { freq: 293.66, dur: 3.6 },
+        { freq: null,   dur: 1.2 }
       ];
 
       jazzBar = 0;
@@ -2201,7 +2432,9 @@
       renderAskFeed();
       renderFilters('match');
       renderFilters('comm');
+      renderMatchWaveFeed();
       renderTrade();
+      renderCommMainChat();
       renderCommunity();
       renderTasks();
       renderVents();
@@ -2352,6 +2585,11 @@
       playWaterDropSound();
     }
 
+    function openTermsModal() {
+      openModal('modal-terms');
+      playWaterDropSound();
+    }
+
     function acknowledgeHomeModal() {
       closeModal('modal-info');
       switchTab('map');
@@ -2395,7 +2633,8 @@
           crowdUpdates: CROWD_UPDATES,
           tradeItems: TRADE_ITEMS,
           vents: VENTS,
-          suggestions: SUGGESTIONS
+          suggestions: SUGGESTIONS,
+          commMainMessages: COMM_MAIN_MESSAGES
         }));
       } catch (e) {}
       savePrivateTasks();
@@ -2425,6 +2664,9 @@
         }
         if (Array.isArray(data.suggestions) && data.suggestions.length) {
           SUGGESTIONS.splice(0, SUGGESTIONS.length, ...data.suggestions);
+        }
+        if (Array.isArray(data.commMainMessages) && data.commMainMessages.length) {
+          COMM_MAIN_MESSAGES.splice(0, COMM_MAIN_MESSAGES.length, ...data.commMainMessages);
         }
       } catch (e) {}
     }
@@ -2680,6 +2922,7 @@
         st[group].add(val);
       }
       paintFilters(scope);
+      if (scope === 'match') renderMatchWaveFeed();
       if (scope === 'comm') renderCommunity();
     });
 
@@ -2693,6 +2936,47 @@
       btn.classList.remove('bg-white/80', 'font-semibold');
       btn.classList.add('font-bold');
       btn.style.background = '#83AAD5';
+    }
+
+    function renderMatchWaveFeed() {
+      const wrap = document.getElementById('match-wave-list');
+      if (!wrap) return;
+      const st = FILTER_STATE.match;
+      const okGender = (p) => st.gender.size === 0 || st.gender.has(p.pref);
+      const okYear = (p) => st.year.size === 0 || st.year.has(p.year);
+      const okProg = (p) => (st.college.size === 0 && st.program.size === 0) || st.college.has(p.college) || st.program.has(p.program);
+      const list = PEERS_POOL.filter((p) => okGender(p) && okYear(p) && okProg(p)).slice(0, 6);
+
+      wrap.innerHTML = list.length ? list.map((p) => {
+        const idx = PEERS_POOL.indexOf(p);
+        return `<div class="bg-white/85 rounded-2xl p-3 border border-white flex items-center justify-between gap-2.5">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <h4 class="text-xs font-bold text-slate-900 truncate">${escapeHtml(p.name)}</h4>
+              <span class="text-[9.5px] font-bold px-2 py-0.5 rounded-full text-slate-900 shrink-0" style="background:#FEFFB9;">${escapeHtml(p.pref)}</span>
+            </div>
+            <p class="text-[10.5px] text-slate-600 truncate mt-0.5">${escapeHtml(p.spot)}</p>
+          </div>
+          <button type="button" onclick="waveAtPeer(${idx}, this)"
+                  class="pill-btn px-3 py-1.5 text-[11px] font-bold shrink-0 ${p.waved ? 'text-slate-900 border border-white' : 'bg-slate-900 text-white'}"
+                  style="${p.waved ? 'background:#83AAD5;' : ''}">
+            ${p.waved ? 'Waved ✓' : 'Wave 👋'}
+          </button>
+        </div>`;
+      }).join('') : '<div class="bg-white/80 rounded-2xl p-3 text-xs text-slate-600 text-center">No nearby peers match those filters right now.</div>';
+    }
+
+    function waveAtPeer(idx, btn) {
+      const peer = PEERS_POOL[idx];
+      if (!peer) return;
+      peer.waved = !peer.waved;
+      if (btn) {
+        btn.innerText = peer.waved ? 'Waved ✓' : 'Wave 👋';
+        btn.style.background = peer.waved ? '#83AAD5' : '';
+        btn.classList.toggle('bg-slate-900', !peer.waved);
+        btn.classList.toggle('text-white', !peer.waved);
+        btn.classList.toggle('text-slate-900', peer.waved);
+      }
     }
 
     function startFindMatch() {
@@ -2830,8 +3114,44 @@
     }
 
     // ==================== COMMUNITY & MENTAL FUNCTIONS ====================
+    function renderCommMainChat(animateLast = false) {
+      const log = document.getElementById('comm-main-chat-log');
+      if (!log) return;
+      log.innerHTML = COMM_MAIN_MESSAGES.map((m) =>
+        m.mine
+          ? `<div class="text-right">
+              <div class="rounded-2xl rounded-tr-sm px-3 py-1.5 inline-block max-w-[85%] bg-slate-900 text-white text-left">
+                <span class="font-bold block text-[9.5px] text-[#FEFFB9]">You · ${escapeHtml(m.time)}</span>
+                <p class="text-[11px] leading-snug">${escapeHtml(m.text)}</p>
+              </div>
+            </div>`
+          : `<div>
+              <div class="rounded-2xl rounded-tl-sm px-3 py-1.5 inline-block max-w-[88%] border border-white text-left" style="background: rgba(131, 170, 213, 0.24);">
+                <span class="font-bold block text-[9.5px] text-slate-800">${escapeHtml(m.sender)} · <span class="font-normal text-slate-500">${escapeHtml(m.time)}</span></span>
+                <p class="text-[11px] text-slate-800 leading-snug">${escapeHtml(m.text)}</p>
+              </div>
+            </div>`
+      ).join('');
+      log.scrollTop = log.scrollHeight;
+      if (animateLast && log.lastElementChild) {
+        triggerUploadMotion(log.lastElementChild, false);
+      }
+    }
+
+    function sendCommMainChat(event) {
+      event.preventDefault();
+      const input = document.getElementById('comm-main-chat-input');
+      if (!input) return;
+      const msg = input.value.trim();
+      if (!msg) return;
+      COMM_MAIN_MESSAGES.push({ sender: 'You', text: msg, time: 'Just now', mine: true });
+      input.value = '';
+      saveState();
+      renderCommMainChat(true);
+    }
+
     function switchMentalSection(sec, btn) {
-      document.getElementById('vent-feed').classList.toggle('hidden', sec !== 'vent');
+      document.getElementById('vent-section-wrap').classList.toggle('hidden', sec !== 'vent');
       document.getElementById('mental-bigay').classList.toggle('hidden', sec !== 'bigay');
       document.querySelectorAll('.mental-sec').forEach((b) => {
         b.classList.remove('bg-slate-900', 'text-white', 'font-bold');
@@ -3017,42 +3337,107 @@
       pill.innerText = spinning ? 'Playing' : 'On Repeat';
     }
 
-    // ==================== LOCKED TEAM ROSTER (ABOUT MODAL) ====================
-    function renderTeamMembers() {
-      const list = document.getElementById('team-member-list');
-      list.innerHTML = TEAM_MEMBERS.map(
-        (m, idx) => {
-          const isLeader = idx === 0;
-          return `<div onclick="toggleTeamMember(${idx})" class="cursor-pointer bg-white/88 rounded-2xl ${isLeader ? 'p-4 border-2 shadow-sm' : 'p-3.5 border shadow-2xs'} border-white transition">
-          <div class="flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="${isLeader ? 'w-14 h-14' : 'w-12 h-12'} rounded-full shrink-0 flex items-center justify-center border-2 border-white shadow-xs select-none pointer-events-none"
-                   style="background:${m.gradient};">
-                <span class="${isLeader ? 'text-sm' : 'text-xs'} font-extrabold text-slate-900">${m.initials}</span>
-              </div>
-              <div class="min-w-0">
-                <h4 class="${isLeader ? 'text-sm' : 'text-xs'} font-bold text-slate-900 truncate">${m.name}</h4>
-                <p class="${isLeader ? 'text-xs' : 'text-[11px]'} text-slate-600 truncate">${m.role}</p>
-              </div>
-            </div>
-            <span class="text-[10px] text-slate-500 shrink-0">${m.expanded ? '▲' : '▼'}</span>
-          </div>
-          ${m.expanded ? `<div class="mt-2.5 pt-2.5 border-t border-slate-200/70 ${isLeader ? 'text-xs' : 'text-[11px]'} text-slate-700 leading-relaxed">
-            ${m.socials}
-          </div>` : ''}
-        </div>`;
+    // ==================== UNBOLDED TWO-LINE TEAM ROSTER (ABOUT MODAL) ====================
+    function setTopUtilityActive(key) {
+      document.querySelectorAll('.top-util-btn').forEach((btn) => {
+        const active = btn.dataset.topUtil === key;
+        if (key === 'home' && active) {
+          btn.style.background = 'linear-gradient(135deg, #FEFFB9 0%, #83AAD5 100%)';
+          btn.classList.add('font-bold', 'text-[#14181F]', 'border', 'border-white');
+          btn.classList.remove('font-semibold', 'text-slate-800', 'bg-slate-900', 'text-white');
+        } else {
+          btn.style.background = active ? '#14181F' : '';
+          btn.classList.toggle('bg-slate-900', active);
+          btn.classList.toggle('text-white', active);
+          btn.classList.toggle('font-bold', active);
+          btn.classList.toggle('text-slate-800', !active);
+          btn.classList.toggle('font-semibold', !active);
         }
-      ).join('');
-    }
-
-    function toggleTeamMember(idx) {
-      TEAM_MEMBERS[idx].expanded = !TEAM_MEMBERS[idx].expanded;
-      renderTeamMembers();
+      });
     }
 
     function openTeamModal() {
-      renderTeamMembers();
+      const wrap = document.getElementById('team-member-list');
+      const leader = GROUP_5_ROSTER.leader;
+      const members = GROUP_5_ROSTER.members;
+      const instructor = GROUP_5_ROSTER.instructor;
+
+      const leaderCard = `
+        <div onclick="toggleTeamBio('leader')" class="cursor-pointer rounded-[24px] p-4 border-2 border-white shadow-sm transition space-y-2"
+             style="background: linear-gradient(135deg, rgba(254, 255, 185, 0.90) 0%, rgba(255, 255, 255, 0.95) 55%, rgba(131, 170, 213, 0.50) 100%);">
+          <div class="flex items-start gap-3">
+            <div class="w-12 h-12 rounded-full shrink-0 flex items-center justify-center font-extrabold text-sm text-slate-900 border-2 border-white shadow-2xs"
+                 style="background: linear-gradient(135deg, #FEFFB9 0%, #83AAD5 100%);">
+              ${escapeHtml(leader.initials)}
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-1.5">
+                <p class="text-sm font-bold text-slate-900 truncate">${escapeHtml(leader.name)}</p>
+                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-900 text-[#FEFFB9] shrink-0">${escapeHtml(leader.badge)}</span>
+              </div>
+              <p class="text-[11px] font-semibold text-slate-800 mt-0.5">Leader</p>
+              <p class="text-[11px] text-slate-700 leading-snug mt-0.5">${escapeHtml(leader.role)}</p>
+              <p class="text-[10px] font-medium text-slate-600 mt-1.5 break-all">${escapeHtml(leader.contact)}</p>
+            </div>
+          </div>
+          <div id="team-bio-leader" class="hidden pt-2 border-t border-slate-300/60 text-[11px] text-slate-700 leading-relaxed">
+            <p>${escapeHtml(leader.bio)}</p>
+          </div>
+        </div>
+      `;
+
+      const memberCards = members.map((m, i) => `
+        <div onclick="toggleTeamBio('member-${i}')" class="cursor-pointer bg-white/85 hover:bg-white rounded-2xl p-3 border border-white transition">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full shrink-0 flex items-center justify-center font-bold text-xs text-slate-900 border border-white shadow-2xs"
+                 style="background: #FEFFB9;">
+              ${escapeHtml(m.initials)}
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(m.name)}</p>
+                <span class="text-[9.5px] font-semibold px-2 py-0.5 rounded-full text-slate-900 shrink-0" style="background:#FEFFB9;">Member</span>
+              </div>
+              <p class="text-[11px] text-slate-600 truncate mt-0.5">${escapeHtml(m.role)}</p>
+            </div>
+          </div>
+          <div id="team-bio-member-${i}" class="hidden mt-2.5 pt-2 border-t border-slate-200/70 text-[11px] text-slate-700 leading-relaxed">
+            <p>${escapeHtml(m.bio)}</p>
+          </div>
+        </div>
+      `).join('');
+
+      const instructorCard = `
+        <div onclick="toggleTeamBio('instructor')" class="cursor-pointer rounded-2xl p-3.5 border border-dashed border-slate-400/60 transition"
+             style="background: linear-gradient(135deg, rgba(131, 170, 213, 0.34) 0%, rgba(255, 255, 255, 0.85) 100%);">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full shrink-0 flex items-center justify-center font-bold text-xs text-white border border-white shadow-2xs"
+                 style="background: #14181F;">
+              ${escapeHtml(instructor.initials)}
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(instructor.name)}</p>
+                <span class="text-[9.5px] font-bold px-2.5 py-0.5 rounded-full bg-slate-900 text-white shrink-0">Adviser</span>
+              </div>
+              <p class="text-[11px] text-slate-700 truncate mt-0.5">${escapeHtml(instructor.role)}</p>
+            </div>
+          </div>
+          <div id="team-bio-instructor" class="hidden mt-2.5 pt-2 border-t border-white/80 text-[11px] text-slate-700 leading-relaxed">
+            <p>${escapeHtml(instructor.bio)}</p>
+          </div>
+        </div>
+      `;
+
+      wrap.innerHTML = leaderCard + memberCards + instructorCard;
       openModal('modal-team');
+    }
+
+    function toggleTeamBio(key) {
+      const el = document.getElementById('team-bio-' + key);
+      if (el) {
+        el.classList.toggle('hidden');
+      }
     }
 
     function openInfoModal(type) {
@@ -3079,6 +3464,7 @@
 
     function closeModal(id) {
       document.getElementById(id).classList.add('hidden');
+      setTopUtilityActive('home');
     }
 
     function openInstallModal() {
