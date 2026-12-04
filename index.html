@@ -44,6 +44,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
 
     /* Mobile App Shell */
@@ -62,6 +63,7 @@
         rgba(255, 255, 255, 0.65) 48%,
         rgba(131, 170, 213, 0.44) 100%
       );
+      transition: background 0.3s ease, border-color 0.3s ease;
     }
 
     @media (min-width: 480px) {
@@ -87,6 +89,7 @@
       border: 1px solid var(--glass-border);
       border-radius: 26px;
       box-shadow: 0 10px 28px rgba(26, 29, 36, 0.045);
+      transition: background-color 0.28s ease, border-color 0.28s ease, opacity 0.28s ease;
     }
 
     .glass-strong {
@@ -96,15 +99,67 @@
       border: 1px solid rgba(255, 255, 255, 0.95);
       border-radius: 28px;
       box-shadow: 0 14px 36px rgba(26, 29, 36, 0.08);
+      transition: background-color 0.28s ease, border-color 0.28s ease, opacity 0.28s ease;
     }
 
+    /* Smooth Slides & Fades Only (No Jumpy Scale/Bounce Motions) */
     .pill-btn {
       border-radius: 9999px;
-      transition: transform 0.16s ease, background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+      transition: opacity 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
     }
 
     .pill-btn:active {
-      transform: scale(0.96);
+      opacity: 0.78;
+    }
+
+    @keyframes calmSlideFade {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .slide-fade-in {
+      animation: calmSlideFade 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes gentleFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .fade-in {
+      animation: gentleFade 0.24s ease both;
+    }
+
+    /* Slow Waterflowing Gradient Animation for Intro Splash Screen */
+    @keyframes waterFlowGradient {
+      0% {
+        background-position: 0% 25%;
+      }
+      50% {
+        background-position: 100% 75%;
+      }
+      100% {
+        background-position: 0% 25%;
+      }
+    }
+
+    .water-flow-bg {
+      background: linear-gradient(
+        135deg,
+        #FEFFB9 0%,
+        #F7FBFF 28%,
+        #83AAD5 55%,
+        #FEFFB9 82%,
+        #83AAD5 100%
+      );
+      background-size: 320% 320%;
+      animation: waterFlowGradient 6s ease-in-out infinite;
     }
 
     /* Custom Scrollbar Hidden */
@@ -126,35 +181,161 @@
       margin-bottom: 12px;
     }
 
-    /* Pulsing User Marker on Map */
-    @keyframes pulseRing {
-      0% { transform: scale(0.85); opacity: 0.85; }
-      70% { transform: scale(2.2); opacity: 0; }
-      100% { transform: scale(2.2); opacity: 0; }
-    }
-    .pulse-ring {
-      transform-origin: center;
-      transform-box: fill-box;
-      animation: pulseRing 2.2s infinite ease-out;
-    }
-
-    /* Route Dash Animation */
-    @keyframes dashMove {
-      to { stroke-dashoffset: -24; }
-    }
-    .route-animated {
-      stroke-dasharray: 6 6;
-      animation: dashMove 0.85s linear infinite;
-    }
-
-    /* Gentle Scan Pulse for Match */
-    @keyframes radarSpin {
-      0% { transform: rotate(0deg) scale(0.95); }
-      50% { transform: rotate(180deg) scale(1.04); }
-      100% { transform: rotate(360deg) scale(0.95); }
+    /* Calm Radar Rotation for Match */
+    @keyframes radarRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
     .radar-ring {
-      animation: radarSpin 2.4s linear infinite;
+      animation: radarRotate 3s linear infinite;
+    }
+
+    /* Smooth Upload Motion Animation */
+    @keyframes uploadPulseMotion {
+      0% { transform: scale(0.94) translateY(6px); opacity: 0.45; }
+      55% { transform: scale(1.02) translateY(0); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .upload-motion {
+      animation: uploadPulseMotion 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes uploadRippleRing {
+      0% { transform: scale(0.92); opacity: 0.85; }
+      100% { transform: scale(1.18); opacity: 0; }
+    }
+    .upload-ripple {
+      animation: uploadRippleRing 0.65s ease-out forwards;
+    }
+
+    .upload-flash {
+      position: relative;
+      overflow: hidden;
+    }
+    .upload-flash::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      border: 2px solid #83AAD5;
+      pointer-events: none;
+      animation: uploadRippleRing 0.65s ease-out forwards;
+    }
+
+    /* ==================== DARK MODE (Same #83AAD5 & #FEFFB9, Inverted Black & White) ==================== */
+    body.dark-mode {
+      --ink: #F8FAFC;
+      --ink-muted: #CBD5E1;
+      --glass-bg: rgba(18, 22, 30, 0.76);
+      --glass-strong: rgba(15, 19, 26, 0.90);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      background-color: #0B0E14;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(254, 255, 185, 0.16) 0%, transparent 48%),
+        radial-gradient(circle at 88% 16%, rgba(131, 170, 213, 0.24) 0%, transparent 52%),
+        radial-gradient(circle at 82% 88%, rgba(254, 255, 185, 0.14) 0%, transparent 48%),
+        radial-gradient(circle at 18% 85%, rgba(131, 170, 213, 0.18) 0%, transparent 45%);
+      color: #F8FAFC;
+    }
+
+    body.dark-mode .app-frame {
+      background: linear-gradient(
+        165deg,
+        rgba(20, 24, 31, 0.94) 0%,
+        rgba(12, 15, 21, 0.96) 52%,
+        rgba(22, 30, 44, 0.94) 100%
+      );
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    body.dark-mode .text-slate-900,
+    body.dark-mode .text-\[\#14181F\] {
+      color: #F8FAFC !important;
+    }
+    body.dark-mode .text-slate-800 {
+      color: #E2E8F0 !important;
+    }
+    body.dark-mode .text-slate-700,
+    body.dark-mode .text-slate-600 {
+      color: #CBD5E1 !important;
+    }
+    body.dark-mode .text-slate-500,
+    body.dark-mode .text-slate-400 {
+      color: #94A3B8 !important;
+    }
+
+    body.dark-mode .bg-white,
+    body.dark-mode .bg-white\/95,
+    body.dark-mode .bg-white\/90,
+    body.dark-mode .bg-white\/88,
+    body.dark-mode .bg-white\/85,
+    body.dark-mode .bg-white\/80,
+    body.dark-mode .bg-white\/75,
+    body.dark-mode .bg-white\/70,
+    body.dark-mode .bg-white\/65,
+    body.dark-mode .bg-white\/60 {
+      background-color: rgba(24, 29, 39, 0.88) !important;
+      color: #F8FAFC !important;
+    }
+
+    body.dark-mode .border-white,
+    body.dark-mode .border-white\/95,
+    body.dark-mode .border-white\/90,
+    body.dark-mode .border-white\/85 {
+      border-color: rgba(255, 255, 255, 0.16) !important;
+    }
+
+    /* Fix dark-on-dark status pills & chips in Dark Mode */
+    body.dark-mode #map-status-pills span,
+    body.dark-mode .pin-chip:not(.bg-slate-900) {
+      color: #F8FAFC !important;
+    }
+    body.dark-mode #map-status-pills span.pill-highlight,
+    body.dark-mode #map-status-pills span.pill-highlight *,
+    body.dark-mode #map-status-pills span[style*="#FEFFB9"],
+    body.dark-mode #map-status-pills span[style*="#feffb9"] {
+      background-color: #FEFFB9 !important;
+      color: #14181F !important;
+    }
+    body.dark-mode #map-status-pills span.pill-highlight .status-dot {
+      background-color: #14181F !important;
+    }
+
+    body.dark-mode .bg-slate-900 {
+      background-color: #F8FAFC !important;
+      color: #14181F !important;
+    }
+    body.dark-mode .bg-slate-900 .text-white,
+    body.dark-mode .bg-slate-900 span,
+    body.dark-mode .bg-slate-900 svg,
+    body.dark-mode button.bg-slate-900 {
+      color: #14181F !important;
+    }
+    body.dark-mode .bg-slate-900 .text-\[\#FEFFB9\] {
+      color: #14181F !important;
+    }
+
+    body.dark-mode [style*="#FEFFB9"],
+    body.dark-mode [style*="#feffb9"],
+    body.dark-mode [style*="background:#FEFFB9"],
+    body.dark-mode [style*="background: #FEFFB9"],
+    body.dark-mode [style*="linear-gradient(135deg, #FEFFB9"] {
+      color: #14181F !important;
+    }
+    body.dark-mode [style*="#FEFFB9"] *,
+    body.dark-mode [style*="#feffb9"] *,
+    body.dark-mode [style*="background:#FEFFB9"] *,
+    body.dark-mode [style*="background: #FEFFB9"] *,
+    body.dark-mode [style*="linear-gradient(135deg, #FEFFB9"] * {
+      color: #14181F !important;
+    }
+
+    body.dark-mode input,
+    body.dark-mode textarea,
+    body.dark-mode select {
+      background-color: rgba(24, 29, 39, 0.92) !important;
+      color: #F8FAFC !important;
+      border-color: rgba(255, 255, 255, 0.16) !important;
     }
   </style>
 </head>
@@ -163,45 +344,66 @@
   <!-- Main Mobile Container -->
   <div class="app-frame" id="app">
 
-    <!-- Top Editorial Header -->
-    <header class="px-5 pt-5 pb-3 flex items-center justify-between z-20 shrink-0">
-      <div class="flex items-center gap-2">
-        <div>
-          <div class="flex items-center gap-1.5">
-            <h1 class="text-2xl font-bold tracking-tight leading-none text-[#14181F] flex items-center">RTu<span class="text-[26px] font-extrabold leading-none ml-0.5 text-[#83AAD5]">+</span></h1>
-            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/75 border border-white text-[#14181F]">
-              BONI
-            </span>
+    <!-- ==================== SPLASH INTRO OVERLAY (5S SLOW WATERFLOWING GRADIENT) ==================== -->
+    <div id="intro-splash" class="water-flow-bg absolute inset-0 z-50 flex flex-col items-center justify-center p-8 transition-opacity duration-700">
+      <div class="flex flex-col items-center text-center slide-fade-in">
+        <div class="w-24 h-24 rounded-[28px] shadow-lg mb-4 flex items-center justify-center"
+             style="background: linear-gradient(155deg, #FEFFB9 0%, #DFECCB 45%, #83AAD5 100%); border: 2px solid rgba(255, 255, 255, 0.95); box-shadow: 0 16px 32px rgba(20, 24, 31, 0.12), inset 0 2px 5px rgba(255, 255, 255, 0.85);">
+          <div class="w-[62px] h-[38px] rounded-full bg-white/40 backdrop-blur-md border-2 border-white flex items-center justify-center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M12 5V19M5 12H19" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
           </div>
-          <p class="text-[11px] text-slate-700 mt-0.5 flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-sky-600 inline-block"></span>
-            <span id="header-pulse-text">142 students active on campus</span>
-          </p>
+        </div>
+        <div class="text-4xl font-extrabold tracking-tight text-[#14181F] leading-none flex items-center">
+          RTu<span class="text-[#83AAD5] ml-0.5">+</span>
         </div>
       </div>
+    </div>
 
-      <!-- Editorial Nav Pills: Home · About · Goals · Start -->
-      <div class="flex items-center gap-0.5 bg-white/65 backdrop-blur-md px-1.5 py-1 rounded-full border border-white/85 shadow-sm">
-        <button onclick="openInfoModal('home')" class="pill-btn px-2 py-1 text-[10.5px] font-medium text-slate-800 hover:bg-white/80">Home</button>
-        <button onclick="openTeamModal()" class="pill-btn px-2 py-1 text-[10.5px] font-medium text-slate-800 hover:bg-white/80">About</button>
-        <button onclick="openInfoModal('goals')" class="pill-btn px-2 py-1 text-[10.5px] font-medium text-slate-800 hover:bg-white/80">Goals</button>
-        <button onclick="openInstallModal(true)" class="pill-btn px-2.5 py-1 text-[10.5px] font-bold text-slate-900 shadow-xs"
-                style="background: linear-gradient(135deg, #FEFFB9 0%, #83AAD5 100%);">Start</button>
+    <!-- Top Editorial Header -->
+    <header class="px-4 pt-4 pb-2 flex items-center justify-between gap-2 z-20 shrink-0">
+      <div class="min-w-0 flex-1">
+        <div class="flex items-center gap-1.5">
+          <h1 class="text-xl font-bold tracking-tight leading-none text-[#14181F] flex items-center shrink-0">RTu<span class="text-[22px] font-extrabold leading-none ml-0.5 text-[#83AAD5]">+</span></h1>
+          <span class="text-[9.5px] font-semibold px-2 py-0.5 rounded-full bg-white/75 border border-white text-[#14181F] shrink-0">
+            BONI
+          </span>
+        </div>
+        <p class="text-[10px] text-slate-700 mt-1 flex items-center gap-1.5 truncate">
+          <span class="w-1.5 h-1.5 rounded-full bg-sky-500 inline-block shrink-0"></span>
+          <span id="header-pulse-text" class="truncate">158 students active</span>
+        </p>
+      </div>
+
+      <!-- Editorial Nav Pills + Top-Right Settings Gear: Home · About · Goals · App · ⚙ -->
+      <div class="flex items-center gap-0.5 bg-white/65 backdrop-blur-md px-1.5 py-1 rounded-full border border-white/85 shadow-sm shrink-0">
+        <button onclick="openInfoModal('home')" class="pill-btn px-2 py-1 text-[9.5px] font-bold text-slate-900 shadow-xs"
+                style="background: linear-gradient(135deg, #FEFFB9 0%, #83AAD5 100%);">Home</button>
+        <button onclick="openTeamModal()" class="pill-btn px-1.5 py-1 text-[9.5px] font-medium text-slate-800 hover:bg-white/80">About</button>
+        <button onclick="openInfoModal('goals')" class="pill-btn px-1.5 py-1 text-[9.5px] font-medium text-slate-800 hover:bg-white/80">Goals</button>
+        <button onclick="openInstallModal()" class="pill-btn px-1.5 py-1 text-[9.5px] font-medium text-slate-800 hover:bg-white/80">App</button>
+        <button onclick="openModal('modal-settings')" aria-label="Settings" title="Settings"
+                class="pill-btn w-6 h-6 flex items-center justify-center text-slate-800 hover:bg-white/80 ml-0.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
       </div>
     </header>
-    <div class="px-5 pb-1 text-[10px] text-slate-600 shrink-0 z-20">Prototype · sample data · <button type="button" onclick="resetDemoData()" class="underline font-semibold">reset demo</button></div>
 
     <!-- Scrollable Screen Viewport -->
     <main id="screen-container" class="flex-1 overflow-y-auto no-scrollbar px-4 pb-28 pt-1 space-y-3.5">
 
       <!-- ==================== TAB 1: MAP ==================== -->
-      <section id="tab-map" class="space-y-3.5">
+      <section id="tab-map" class="space-y-3.5 slide-fade-in">
         <!-- Live Campus Status Ticker -->
         <div class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5" id="map-status-pills">
           <!-- Populated by JS -->
         </div>
 
-        <!-- Interactive RTU - Boni Campus Map Card (Sky Blue #83AAD5 + Butter Yellow #FEFFB9 Theme) -->
+        <!-- Interactive RTU - Boni Campus Map Card -->
         <div class="glass-card p-3.5 relative overflow-hidden">
           <div class="flex items-center justify-between mb-2 px-1 gap-2">
             <div class="min-w-0">
@@ -214,7 +416,6 @@
           <div class="relative w-full h-64 rounded-[22px] overflow-hidden border border-white/90 shadow-inner"
                style="background: linear-gradient(155deg, rgba(131,170,213,0.34) 0%, rgba(255,255,255,0.82) 52%, rgba(254,255,185,0.52) 100%);">
 
-            <!-- Architectural RTU - Boni Vector Map (Strictly #83AAD5 Sky Blue & #FEFFB9 Butter Yellow) -->
             <svg id="campus-svg" viewBox="0 0 360 250" class="w-full h-full relative z-0">
               <defs>
                 <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
@@ -223,7 +424,7 @@
               </defs>
               <rect width="360" height="250" fill="url(#grid)" />
 
-              <!-- Campus Perimeter Fence (Sky Blue) -->
+              <!-- Campus Perimeter Fence -->
               <rect x="18" y="16" width="324" height="200" rx="18" fill="rgba(255,255,255,0.45)" stroke="#83AAD5" stroke-width="2" stroke-dasharray="10 4"/>
 
               <!-- Gate Labels -->
@@ -240,7 +441,7 @@
               <rect x="122" y="208" width="116" height="15" rx="7.5" fill="#14181F"/>
               <text x="180" y="218" text-anchor="middle" font-size="7" font-weight="700" fill="#FEFFB9" letter-spacing="0.8">MAIN ENTRANCE · BONI AVE</text>
 
-              <!-- Foliage / Campus Trees (Soft Sky-Tinted Circles) -->
+              <!-- Foliage / Campus Trees -->
               <g fill="rgba(131,170,213,0.48)" stroke="#FFFFFF" stroke-width="1">
                 <circle cx="34" cy="34" r="7"/><circle cx="34" cy="52" r="7"/>
                 <circle cx="158" cy="84" r="6.5"/><circle cx="176" cy="84" r="6.5"/>
@@ -250,7 +451,7 @@
                 <circle cx="222" cy="196" r="7"/><circle cx="242" cy="196" r="7"/>
               </g>
 
-              <!-- DORMITORY (Top Left) -->
+              <!-- DORMITORY -->
               <rect x="74" y="26" width="30" height="28" rx="8" fill="#83AAD5" stroke="#FFFFFF" stroke-width="1.3"/>
               <text x="89" y="42" text-anchor="middle" font-size="5.5" font-weight="700" fill="#FFFFFF">DORM</text>
 
@@ -278,13 +479,12 @@
                 <text x="89" y="85" text-anchor="middle" font-size="7.5" font-weight="700" fill="#14181F">B5</text>
               </g>
 
-              <!-- UNIVERSITY QUADRANGLE & STAGE (Sky Blue Court) -->
+              <!-- UNIVERSITY QUADRANGLE & STAGE -->
               <g class="cursor-pointer" onclick="selectPin('quad')">
                 <rect id="bldg-quad" x="132" y="93" width="76" height="40" rx="10" fill="#83AAD5" stroke="#FFFFFF" stroke-width="1.6"/>
                 <line x1="170" y1="93" x2="170" y2="133" stroke="#FEFFB9" stroke-width="1"/>
                 <circle cx="170" cy="113" r="8" fill="none" stroke="#FEFFB9" stroke-width="1"/>
                 <text x="170" y="115" text-anchor="middle" font-size="6.2" font-weight="700" fill="#FFFFFF">QUADRANGLE</text>
-                <!-- Stage -->
                 <rect x="155" y="135" width="30" height="8" rx="4" fill="#14181F"/>
                 <text x="170" y="141" text-anchor="middle" font-size="5" font-weight="700" fill="#FEFFB9">STAGE</text>
               </g>
@@ -331,12 +531,12 @@
                 <text x="160" y="198.5" text-anchor="middle" font-size="6.8" font-weight="700" fill="#14181F">B1 · WELLNESS</text>
               </g>
 
-              <!-- Animated Navigation Path -->
-              <path id="nav-route-line" d="M 170 163 L 184 176" stroke="#14181F" stroke-width="3" stroke-linecap="round" fill="none" class="route-animated hidden" />
+              <!-- Navigation Path -->
+              <path id="nav-route-line" d="M 170 163 L 184 176" stroke="#14181F" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 6" fill="none" class="hidden" />
 
               <!-- YOU Marker on Promenade -->
               <g>
-                <circle cx="170" cy="163" r="10" fill="#83AAD5" class="pulse-ring"/>
+                <circle cx="170" cy="163" r="8" fill="rgba(131,170,213,0.35)" />
                 <circle cx="170" cy="163" r="5.5" fill="#14181F" stroke="#FEFFB9" stroke-width="2"/>
                 <rect x="155" y="146" width="30" height="12" rx="6" fill="#14181F"/>
                 <text x="170" y="154" text-anchor="middle" font-size="6.5" font-weight="700" fill="#FEFFB9">YOU</text>
@@ -344,7 +544,7 @@
             </svg>
           </div>
 
-          <!-- Quick Building Legend Chips (B1–B8, SNAGAH, Quad, Gym) -->
+          <!-- Quick Building Legend Chips -->
           <div class="flex gap-1.5 overflow-x-auto no-scrollbar mt-2.5">
             <button onclick="selectPin('b2')" class="pin-chip pill-btn px-3 py-1.5 text-xs font-semibold bg-slate-900 text-white shrink-0" data-pin="b2">B2 · MAB</button>
             <button onclick="selectPin('b1')" class="pin-chip pill-btn px-3 py-1.5 text-xs font-medium bg-white/75 text-slate-800 shrink-0" data-pin="b1">B1 · Wellness</button>
@@ -377,7 +577,7 @@
             </div>
           </div>
 
-          <div id="navigation-steps" class="hidden rounded-2xl bg-white/75 p-3 border border-white text-xs text-slate-700 space-y-1.5">
+          <div id="navigation-steps" class="hidden rounded-2xl bg-white/75 p-3 border border-white text-xs text-slate-700 space-y-1.5 slide-fade-in">
             <div class="font-bold text-slate-900 flex items-center justify-between">
               <span>Live Route Active</span>
               <button onclick="stopNavigation()" class="text-[11px] underline text-slate-500">End</button>
@@ -395,10 +595,37 @@
             </button>
           </div>
         </div>
+
+        <!-- Campus Weather Update Card -->
+        <div class="glass-card p-4 space-y-2.5" id="weather-card">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Boni Campus Weather</span>
+              <h3 class="text-sm font-bold text-slate-900 mt-0.5" id="weather-condition">Partly Cloudy · 31°C</h3>
+            </div>
+            <button type="button" onclick="cycleCampusWeather()" class="pill-btn px-3 py-1 text-[10.5px] font-bold text-slate-900 border border-white shrink-0" style="background:#FEFFB9;">
+              Refresh
+            </button>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5 text-center text-[10.5px]">
+            <div class="bg-white/80 rounded-2xl py-2 px-2 border border-white">
+              <span class="text-slate-500 block text-[9.5px]">Feels Like</span>
+              <strong class="text-slate-900 font-bold" id="weather-feels">34°C</strong>
+            </div>
+            <div class="bg-white/80 rounded-2xl py-2 px-2 border border-white">
+              <span class="text-slate-500 block text-[9.5px]">Rain Chance</span>
+              <strong class="text-slate-900 font-bold" id="weather-rain">20%</strong>
+            </div>
+            <div class="bg-white/80 rounded-2xl py-2 px-2 border border-white">
+              <span class="text-slate-500 block text-[9.5px]">Campus Tip</span>
+              <strong class="text-slate-900 font-bold" id="weather-tip">B3 Shade</strong>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- ==================== TAB 2: MATCH ==================== -->
-      <section id="tab-match" class="hidden space-y-3.5">
+      <section id="tab-match" class="hidden space-y-3.5 slide-fade-in">
         <div class="glass-card p-4 space-y-3.5">
           <div class="flex items-center justify-between">
             <div>
@@ -410,10 +637,8 @@
             </span>
           </div>
 
-          <!-- Filters (built by renderFilters) -->
           <div id="match-filters" class="space-y-2.5"></div>
 
-          <!-- Campus Intent Mode -->
           <div>
             <p class="text-[11px] font-bold text-slate-700 mb-1.5">Vacant Block Intent</p>
             <div class="grid grid-cols-3 gap-1.5" id="match-mode-chips">
@@ -423,11 +648,9 @@
             </div>
           </div>
 
-          <!-- Omegle-style Radar / Connection Stage -->
           <div id="match-stage" class="rounded-[24px] p-5 text-center border border-white relative overflow-hidden"
                style="background: linear-gradient(155deg, rgba(254, 255, 185, 0.65), rgba(131, 170, 213, 0.45));">
-            <!-- Idle State -->
-            <div id="match-idle" class="space-y-3 py-2">
+            <div id="match-idle" class="space-y-3 py-2 fade-in">
               <div class="w-16 h-16 mx-auto rounded-full flex items-center justify-center shadow-sm text-xl font-bold text-slate-900"
                    style="background: linear-gradient(135deg, #FEFFB9, #83AAD5); border: 2px solid #FFFFFF;">
                 +
@@ -444,8 +667,7 @@
               </button>
             </div>
 
-            <!-- Scanning State -->
-            <div id="match-scanning" class="hidden space-y-3 py-4">
+            <div id="match-scanning" class="hidden space-y-3 py-4 fade-in">
               <div class="w-16 h-16 mx-auto rounded-full border-2 border-dashed border-slate-900 flex items-center justify-center radar-ring">
                 <div class="w-8 h-8 rounded-full" style="background-color: #FEFFB9;"></div>
               </div>
@@ -453,8 +675,7 @@
               <p class="text-xs text-slate-700" id="match-scan-sub">Filtering: All · Study Sprint</p>
             </div>
 
-            <!-- Connected Peer State -->
-            <div id="match-connected" class="hidden text-left space-y-3">
+            <div id="match-connected" class="hidden text-left space-y-3 slide-fade-in">
               <div class="flex items-center justify-between bg-white/90 rounded-2xl p-3 border border-white">
                 <div>
                   <span class="text-[10px] font-bold uppercase tracking-wider text-slate-900 px-2 py-0.5 rounded-full" style="background-color: #FEFFB9;">Connected</span>
@@ -466,7 +687,6 @@
                 </button>
               </div>
 
-              <!-- Quick Chat Box -->
               <div id="match-chat-log" class="bg-white/85 rounded-2xl p-3 h-32 overflow-y-auto no-scrollbar space-y-2 text-xs">
                 <div class="rounded-2xl rounded-tl-sm px-3 py-2 inline-block max-w-[85%] border border-white" style="background: rgba(131,170,213,0.28);">
                   <span class="font-bold block text-[10px] text-slate-800">Peer</span>
@@ -485,7 +705,7 @@
       </section>
 
       <!-- ==================== TAB 3: TRADE ==================== -->
-      <section id="tab-trade" class="hidden space-y-3">
+      <section id="tab-trade" class="hidden space-y-3 slide-fade-in">
         <div class="flex items-center justify-between px-1">
           <div>
             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Circular Campus Exchange</span>
@@ -496,7 +716,6 @@
           </button>
         </div>
 
-        <!-- Trade Category Filter Pills -->
         <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
           <button onclick="filterTrade('All', this)" class="trade-filter pill-btn px-3.5 py-1.5 text-xs font-bold bg-slate-900 text-white shrink-0">All</button>
           <button onclick="filterTrade('Yes Sign', this)" class="trade-filter pill-btn px-3.5 py-1.5 text-xs font-semibold bg-white/80 text-slate-900 border border-white shrink-0">Yes Sign</button>
@@ -505,73 +724,53 @@
           <button onclick="filterTrade('Free-Box', this)" class="trade-filter pill-btn px-3.5 py-1.5 text-xs font-semibold bg-white/80 text-slate-900 border border-white shrink-0">Free-Box</button>
         </div>
 
-        <!-- Pinterest-Style 2-Column Masonry Grid -->
-        <div class="masonry-grid" id="trade-masonry">
-          <!-- Populated by JS -->
-        </div>
+        <div class="masonry-grid" id="trade-masonry"></div>
       </section>
 
       <!-- ==================== TAB 4: COMMUNITY ==================== -->
-      <section id="tab-community" class="hidden space-y-3">
+      <section id="tab-community" class="hidden space-y-3 slide-fade-in">
         <div class="px-1">
           <span class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Digital Civic Commons</span>
           <h2 class="text-lg font-bold tracking-tight text-slate-900">Campus Community</h2>
-          <p class="text-[11px] text-slate-600">Permits &amp; campus announcements</p>
         </div>
 
-        <!-- Filters (built by renderFilters) -->
         <div id="comm-filters" class="space-y-2.5"></div>
-
-        <!-- Sub-section 1: Permit Announcements -->
         <div id="comm-permits" class="space-y-2.5"></div>
-
       </section>
 
       <!-- ==================== TAB 5: MENTAL HELP ==================== -->
-      <section id="tab-mental" class="hidden space-y-3">
-        <!-- Anonymous Only Safe Space Header Card -->
+      <section id="tab-mental" class="hidden space-y-3 slide-fade-in">
         <div class="glass-strong p-4 flex items-center justify-between gap-3"
              style="background: linear-gradient(135deg, rgba(254, 255, 185, 0.72), rgba(131, 170, 213, 0.35));">
           <div>
             <div class="flex items-center gap-1.5">
               <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-900 text-white">Anonymous Only</span>
-              <span class="text-[11px] text-slate-700">No names · Safe space</span>
             </div>
             <h2 class="text-base font-bold text-slate-900 mt-1">Mental Help &amp; Vent Wall</h2>
-            <p class="text-[11px] text-slate-700">Breathe easy. RTU CASU Counseling is also here for you.</p>
           </div>
           <button onclick="openModal('modal-vent')" class="pill-btn px-3.5 py-2.5 bg-slate-900 text-white text-xs font-bold shrink-0 shadow-xs">
             Add Vent +
           </button>
         </div>
 
-        <!-- Switcher: Vent Wall · Bigay-daan -->
         <div class="grid grid-cols-2 gap-1.5 bg-white/70 p-1.5 rounded-full border border-white">
           <button onclick="switchMentalSection('vent', this)" class="mental-sec pill-btn py-1.5 px-2 text-[11px] font-bold bg-slate-900 text-white">Vent Wall</button>
           <button onclick="switchMentalSection('bigay', this)" class="mental-sec pill-btn py-1.5 px-2 text-[11px] font-semibold text-slate-900">Bigay-daan</button>
         </div>
 
-        <!-- Vent Cards Feed -->
-        <div id="vent-feed" class="space-y-3">
-          <!-- Populated by JS -->
-        </div>
+        <div id="vent-feed" class="space-y-3 slide-fade-in"></div>
 
-        <!-- Bigay-daan: Mutual-Aid Drives -->
-        <div id="mental-bigay" class="hidden space-y-2.5">
-          <p class="text-[11px] text-slate-700 px-1">Small acts help too. Pledge supplies, share what you can spare, and look out for each other this finals week.</p>
+        <div id="mental-bigay" class="hidden space-y-2.5 slide-fade-in">
           <div id="comm-donations" class="space-y-2.5"></div>
         </div>
       </section>
 
       <!-- ==================== TAB 6: SUGGEST ==================== -->
-      <section id="tab-suggest" class="hidden space-y-3.5">
+      <section id="tab-suggest" class="hidden space-y-3.5 slide-fade-in">
         <div class="glass-strong p-4 space-y-3">
           <div>
             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Participatory Co-Design</span>
             <h2 class="text-lg font-bold tracking-tight text-slate-900">Suggestion / Page Feedback</h2>
-            <p class="text-xs text-slate-600 mt-0.5">
-              Missing a room code, CR status, or campus feature? Drop it here so Group 5 can build it next.
-            </p>
           </div>
 
           <form onsubmit="submitSuggestion(event)" class="space-y-2.5">
@@ -583,7 +782,6 @@
           </form>
         </div>
 
-        <!-- Creator & Project Contact Card -->
         <div class="glass-card p-4 space-y-2.5">
           <span class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Direct Contact</span>
           <div class="space-y-2 text-xs">
@@ -602,17 +800,14 @@
           </div>
         </div>
 
-        <!-- Recent Student Suggestions -->
         <div class="glass-card p-4 space-y-2">
           <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600">Recent Campus Inputs</h3>
-          <div id="suggestion-list" class="space-y-2 text-xs">
-            <!-- Populated by JS -->
-          </div>
+          <div id="suggestion-list" class="space-y-2 text-xs"></div>
         </div>
       </section>
 
-      <!-- ==================== TAB 7: PROFILE (VERTICAL CARD + MUSIC) ==================== -->
-      <section id="tab-profile" class="hidden space-y-3.5">
+      <!-- ==================== TAB 7: PROFILE (VERTICAL CARD + MUSIC + PRIVATE ORGANIZER) ==================== -->
+      <section id="tab-profile" class="hidden space-y-3.5 slide-fade-in">
         <div class="glass-strong p-5 flex flex-col items-center text-center space-y-3.5 relative overflow-hidden">
           <div class="w-full flex items-center justify-between">
             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Student Card</span>
@@ -621,22 +816,24 @@
             </button>
           </div>
 
-          <!-- Large Circular PFP Uploader -->
           <div class="relative group">
             <label for="profile-pfp-upload" class="cursor-pointer block">
-              <div id="profile-pfp-circle" class="w-28 h-28 rounded-full flex items-center justify-center overflow-hidden border-2 border-white shadow-md"
+              <div id="profile-pfp-circle" class="relative w-28 h-28 rounded-full flex items-center justify-center overflow-hidden border-2 border-white shadow-md"
                    style="background: linear-gradient(135deg, #FEFFB9 0%, #83AAD5 100%);">
                 <img id="profile-pfp-img" src="" alt="Profile Photo" class="hidden w-full h-full object-cover" />
                 <span id="profile-pfp-initials" class="text-2xl font-bold text-slate-900">HM</span>
+                <div id="profile-upload-overlay" class="hidden absolute inset-0 bg-slate-900/45 backdrop-blur-[2px] flex flex-col items-center justify-center text-white">
+                  <div class="w-6 h-6 rounded-full border-2 border-white border-t-transparent radar-ring"></div>
+                  <span class="text-[9px] font-bold mt-1">Uploading</span>
+                </div>
               </div>
-              <span class="mt-1.5 inline-block text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-white/85 border border-white text-slate-700">
+              <span id="profile-pfp-status" class="mt-1.5 inline-block text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-white/85 border border-white text-slate-700">
                 Change PFP
               </span>
             </label>
             <input id="profile-pfp-upload" type="file" accept="image/*" class="hidden" onchange="handleProfilePfp(event)" />
           </div>
 
-          <!-- Display View -->
           <div id="profile-display-view" class="w-full space-y-1.5">
             <h2 class="text-lg font-bold text-slate-900 leading-tight" id="prof-display-name">Heart Mabini</h2>
             <p class="text-xs font-semibold text-slate-600" id="prof-display-handle">@hea.nvmb · BS Psychology (CAS-06-101A)</p>
@@ -645,8 +842,7 @@
             </p>
           </div>
 
-          <!-- Edit Form View (Hidden by default) -->
-          <form id="profile-edit-form" onsubmit="saveProfile(event)" class="hidden w-full space-y-2 text-left text-xs">
+          <form id="profile-edit-form" onsubmit="saveProfile(event)" class="hidden w-full space-y-2 text-left text-xs slide-fade-in">
             <input id="prof-input-name" type="text" value="Heart Mabini" placeholder="Display Name"
                    class="w-full rounded-full bg-white/90 border border-white px-3.5 py-2 focus:outline-none" />
             <input id="prof-input-handle" type="text" value="@hea.nvmb · BS Psychology (CAS-06-101A)" placeholder="@username · Program"
@@ -662,7 +858,6 @@
             </button>
           </form>
 
-          <!-- Circular Music Badge (Matches Sketch) -->
           <div class="w-full rounded-[22px] bg-white/80 border border-white p-3 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0 text-left">
               <button onclick="toggleMusicSpin()" id="music-disc-btn"
@@ -682,31 +877,29 @@
           </div>
         </div>
 
-        <!-- Schedule / Task Organizer (moved to Profile) -->
+        <!-- Private Schedule & Task Organizer (User Only on This Device) -->
         <div id="profile-organizer" class="glass-card p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <div>
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
               <h3 class="text-sm font-bold text-slate-900">Schedule &amp; Task Organizer</h3>
-              <p class="text-[11px] text-slate-600">Campus Deadlines &amp; Deliverables</p>
+              <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-white/85 border border-white text-slate-700">Private</span>
             </div>
-            <span id="task-counter" class="text-[11px] font-bold px-2.5 py-1 rounded-full text-slate-900" style="background-color: #FEFFB9;">2/4 Done</span>
+            <span id="task-counter" class="text-[11px] font-bold px-2.5 py-1 rounded-full text-slate-900 shrink-0" style="background-color: #FEFFB9;">2/4 Done</span>
           </div>
 
           <form onsubmit="addTask(event)" class="flex gap-1.5">
-            <input id="new-task-input" type="text" placeholder="Add class room, permit, or task..."
+            <input id="new-task-input" type="text" placeholder="Add private class room, permit, or task..."
                    class="flex-1 rounded-full bg-white border border-white px-3.5 py-2 text-xs focus:outline-none" />
             <button type="submit" class="pill-btn px-3.5 py-2 bg-slate-900 text-white text-xs font-bold">+</button>
           </form>
 
-          <div id="task-list" class="space-y-2">
-            <!-- Populated by JS -->
-          </div>
+          <div id="task-list" class="space-y-2"></div>
         </div>
       </section>
 
     </main>
 
-    <!-- Floating Bottom 7-Tab Navigation Bar -->
+    <!-- Floating Bottom 6-Tab Navigation Bar -->
     <nav class="absolute bottom-3 left-3 right-3 z-30 glass-strong px-2 py-2 flex items-center justify-between shadow-lg">
       <button onclick="switchTab('map')" class="nav-tab flex-1 flex flex-col items-center justify-center py-1 rounded-full bg-slate-900 text-white transition" data-tab="map">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -733,11 +926,6 @@
         <span class="text-[9.5px] font-semibold mt-0.5">Mental</span>
       </button>
 
-      <button onclick="switchTab('suggest')" class="nav-tab flex-1 flex flex-col items-center justify-center py-1 rounded-full text-slate-700 transition" data-tab="suggest">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="text-[9.5px] font-semibold mt-0.5">Suggest</span>
-      </button>
-
       <button onclick="switchTab('profile')" class="nav-tab flex-1 flex flex-col items-center justify-center py-1 rounded-full text-slate-700 transition" data-tab="profile">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="7" r="4"/></svg>
         <span class="text-[9.5px] font-semibold mt-0.5">Profile</span>
@@ -745,8 +933,8 @@
     </nav>
 
     <!-- ==================== MODAL: STATUS ==================== -->
-    <div id="modal-ask" class="hidden absolute inset-0 z-40 bg-slate-900/35 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
-      <div class="glass-strong w-full p-5 space-y-3.5 animate-fade-in">
+    <div id="modal-ask" class="hidden absolute inset-0 z-40 bg-slate-900/35 backdrop-blur-xs flex items-end sm:items-center justify-center p-4 fade-in">
+      <div class="glass-strong w-full p-5 space-y-3.5 slide-fade-in">
         <div class="flex items-center justify-between">
           <div>
             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Live Crowdsourced Pulse</span>
@@ -755,15 +943,12 @@
           <button onclick="closeModal('modal-ask')" class="pill-btn w-8 h-8 bg-white/90 font-bold text-slate-700">×</button>
         </div>
 
-        <!-- Signal status: auto-detects low connection on this phone, and lets students report weak signal for the building -->
         <div id="signal-banner" class="rounded-2xl px-3 py-2 text-[11px] font-semibold flex items-center justify-between gap-2 border border-white">
           <span id="signal-banner-text">Checking connection…</span>
           <button type="button" id="signal-report-btn" onclick="reportSignal()" class="pill-btn px-2.5 py-1 text-[10px] font-bold bg-slate-900 text-white shrink-0">Report weak signal</button>
         </div>
 
-        <div id="ask-feed-list" class="max-h-40 overflow-y-auto no-scrollbar space-y-2 text-xs">
-          <!-- Populated by JS -->
-        </div>
+        <div id="ask-feed-list" class="max-h-40 overflow-y-auto no-scrollbar space-y-2 text-xs"></div>
 
         <form onsubmit="postCrowdUpdate(event)" class="space-y-2">
           <div class="flex gap-1.5">
@@ -787,8 +972,8 @@
     </div>
 
     <!-- ==================== MODAL: POST TRADE LISTING ==================== -->
-    <div id="modal-trade" class="hidden absolute inset-0 z-40 bg-slate-900/35 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
-      <div class="glass-strong w-full p-5 space-y-3">
+    <div id="modal-trade" class="hidden absolute inset-0 z-40 bg-slate-900/35 backdrop-blur-xs flex items-end sm:items-center justify-center p-4 fade-in">
+      <div class="glass-strong w-full p-5 space-y-3 slide-fade-in">
         <div class="flex items-center justify-between">
           <h3 class="text-base font-bold text-slate-900">Post to RTu+ Trade</h3>
           <button onclick="closeModal('modal-trade')" class="pill-btn w-8 h-8 bg-white/90 font-bold text-slate-700">×</button>
@@ -816,8 +1001,8 @@
     </div>
 
     <!-- ==================== MODAL: ADD ANONYMOUS VENT ==================== -->
-    <div id="modal-vent" class="hidden absolute inset-0 z-40 bg-slate-900/35 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
-      <div class="glass-strong w-full p-5 space-y-3">
+    <div id="modal-vent" class="hidden absolute inset-0 z-40 bg-slate-900/35 backdrop-blur-xs flex items-end sm:items-center justify-center p-4 fade-in">
+      <div class="glass-strong w-full p-5 space-y-3 slide-fade-in">
         <div class="flex items-center justify-between">
           <div>
             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-600">100% Anonymous</span>
@@ -842,8 +1027,8 @@
     </div>
 
     <!-- ==================== MODAL: ABOUT / GROUP 5 TEAM (LOCKED PFPS) ==================== -->
-    <div id="modal-team" class="hidden absolute inset-0 z-40 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-      <div class="glass-strong w-full max-h-[84dvh] overflow-y-auto no-scrollbar p-5 space-y-3.5">
+    <div id="modal-team" class="hidden absolute inset-0 z-40 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4 fade-in">
+      <div class="glass-strong w-full max-h-[84dvh] overflow-y-auto no-scrollbar p-5 space-y-3.5 slide-fade-in">
         <div class="flex items-start justify-between gap-2">
           <div>
             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-600">GE07 · STS GROUP 5</span>
@@ -856,48 +1041,108 @@
           Tap any member card to view their role &amp; socials.
         </p>
 
-        <div id="team-member-list" class="space-y-2.5">
-          <!-- Populated by JS with expandable member cards & locked read-only PFPs -->
-        </div>
+        <div id="team-member-list" class="space-y-2.5"></div>
       </div>
     </div>
 
     <!-- ==================== MODAL: HOME / GOALS INFO ==================== -->
-    <div id="modal-info" class="hidden absolute inset-0 z-40 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-      <div class="glass-strong w-full p-5 space-y-3">
+    <div id="modal-info" class="hidden absolute inset-0 z-40 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4 fade-in">
+      <div class="glass-strong w-full p-5 space-y-3 slide-fade-in">
         <div class="flex items-center justify-between">
           <h3 class="text-base font-bold text-slate-900" id="info-modal-title">RTu+ Overview</h3>
           <button onclick="closeModal('modal-info')" class="pill-btn w-8 h-8 bg-white/90 font-bold text-slate-700">×</button>
         </div>
-        <div id="info-modal-body" class="text-xs text-slate-700 space-y-2 leading-relaxed">
-          <!-- Populated by JS -->
-        </div>
-        <button onclick="closeModal('modal-info')" class="pill-btn w-full py-2.5 bg-slate-900 text-white text-xs font-bold">
+        <div id="info-modal-body" class="text-xs text-slate-700 space-y-2 leading-relaxed"></div>
+        <button onclick="acknowledgeHomeModal()" class="pill-btn w-full py-2.5 bg-slate-900 text-white text-xs font-bold">
           Got it
         </button>
       </div>
     </div>
 
-    <!-- ==================== MODAL: ADD TO HOME SCREEN (START) ==================== -->
-    <div id="modal-install" class="hidden absolute inset-0 z-40 bg-slate-900/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
-      <div class="glass-strong w-full p-5 space-y-3.5">
+    <!-- ==================== MODAL: ADD TO HOME SCREEN (APP) ==================== -->
+    <div id="modal-install" class="hidden absolute inset-0 z-40 bg-slate-900/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-4 fade-in">
+      <div class="glass-strong w-full p-5 space-y-3.5 slide-fade-in">
         <div class="flex items-center justify-between">
           <div>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Zero App-Store Fees</span>
-            <h3 class="text-base font-bold text-slate-900">Add RTu+ to Home Screen</h3>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Zero App-Store Fees · ₱0 Storage</span>
+            <h3 class="text-base font-bold text-slate-900">Install RTu+ on Your Phone</h3>
           </div>
           <button onclick="closeModal('modal-install')" class="pill-btn w-8 h-8 bg-white/90 font-bold text-slate-700">×</button>
         </div>
-        <div class="bg-white/85 rounded-2xl p-3.5 border border-white space-y-2 text-xs text-slate-700">
-          <p><strong>iPhone (Safari):</strong> Tap the <strong>Share</strong> icon at the bottom → scroll down and tap <strong>Add to Home Screen</strong>.</p>
-          <p><strong>Android (Chrome):</strong> Tap the <strong>⋮ Menu</strong> at the top-right → tap <strong>Add to Home screen</strong> or <strong>Install app</strong>.</p>
-        </div>
-        <button id="native-install-btn" onclick="triggerNativeInstall()" class="hidden pill-btn w-full py-3 bg-slate-900 text-white text-xs font-bold">
+
+        <button id="native-install-btn" onclick="triggerNativeInstall()" class="hidden pill-btn w-full py-3 bg-slate-900 text-white text-xs font-bold shadow-xs">
           Install App Now
         </button>
-        <button onclick="closeModal('modal-install')" class="pill-btn w-full py-2.5 font-bold text-xs text-slate-900 border border-white"
+
+        <div class="space-y-2 text-xs">
+          <div class="bg-white/85 rounded-2xl p-3 border border-white space-y-1">
+            <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full text-slate-900" style="background:#FEFFB9;">iPhone / Safari</span>
+            <p class="text-slate-700">1. Tap the <strong>Share</strong> icon (<span class="font-bold">⎋</span>) at the bottom bar.<br>2. Scroll down and tap <strong>Add to Home Screen</strong> → <strong>Add</strong>.</p>
+          </div>
+          <div class="bg-white/85 rounded-2xl p-3 border border-white space-y-1">
+            <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full text-white" style="background:#83AAD5;">Android / Chrome</span>
+            <p class="text-slate-700">1. Tap the <strong>⋮ Menu</strong> in the top-right corner.<br>2. Tap <strong>Add to Home screen</strong> or <strong>Install app</strong>.</p>
+          </div>
+        </div>
+
+        <button onclick="closeModal('modal-install')" class="pill-btn w-full py-2.5 bg-slate-900 text-white text-xs font-bold">
+          Got it
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: SETTINGS (SOUND, BACKGROUND MUSIC, DARK MODE & SUGGEST) ==================== -->
+    <div id="modal-settings" class="hidden absolute inset-0 z-40 bg-slate-900/40 backdrop-blur-xs flex items-start justify-center pt-16 p-4 fade-in">
+      <div class="glass-strong w-full p-5 space-y-3.5 slide-fade-in">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">RTu+ Settings</h3>
+          </div>
+          <button onclick="closeModal('modal-settings')" class="pill-btn w-8 h-8 bg-white/90 font-bold text-slate-700">×</button>
+        </div>
+
+        <div class="space-y-2.5 text-xs">
+          <!-- Background Music Toggle -->
+          <div class="bg-white/85 rounded-2xl p-3.5 border border-white flex items-center justify-between gap-3">
+            <p class="font-bold text-slate-900">Background Music</p>
+            <button type="button" id="toggle-bgm-btn" onclick="toggleBgmSetting()"
+                    class="pill-btn px-3.5 py-1.5 text-[11px] font-bold bg-white border border-white text-slate-900 shrink-0">
+              Off
+            </button>
+          </div>
+
+          <!-- Sound Toggle -->
+          <div class="bg-white/85 rounded-2xl p-3.5 border border-white flex items-center justify-between gap-3">
+            <p class="font-bold text-slate-900">Sound</p>
+            <button type="button" id="toggle-sound-btn" onclick="toggleSoundSetting()"
+                    class="pill-btn px-3.5 py-1.5 text-[11px] font-bold bg-slate-900 text-white shrink-0">
+              On
+            </button>
+          </div>
+
+          <!-- Dark Mode Toggle -->
+          <div class="bg-white/85 rounded-2xl p-3.5 border border-white flex items-center justify-between gap-3">
+            <p class="font-bold text-slate-900">Dark Mode</p>
+            <button type="button" id="toggle-dark-btn" onclick="toggleDarkModeSetting()"
+                    class="pill-btn px-3.5 py-1.5 text-[11px] font-bold bg-white border border-white text-slate-900 shrink-0">
+              Off
+            </button>
+          </div>
+
+          <!-- Suggest / Page Feedback Shortcut -->
+          <div class="bg-white/85 rounded-2xl p-3.5 border border-white flex items-center justify-between gap-3">
+            <p class="font-bold text-slate-900">Suggest / Page Feedback</p>
+            <button type="button" onclick="openSuggestFromSettings()"
+                    class="pill-btn px-3.5 py-1.5 text-[11px] font-bold text-slate-900 shrink-0"
+                    style="background:#FEFFB9;">
+              Open
+            </button>
+          </div>
+        </div>
+
+        <button onclick="closeModal('modal-settings')" class="pill-btn w-full py-2.5 font-bold text-xs text-slate-900 border border-white"
                 style="background: linear-gradient(135deg, #FEFFB9, #83AAD5);">
-          Continue to RTu+
+          Done
         </button>
       </div>
     </div>
@@ -1009,10 +1254,8 @@
     };
 
     let selectedPinKey = 'b2';
-    
     let matchMode = 'Study Sprint';
     let tradeFilter = 'All';
-    
 
     const STATUS_PILLS = [
       'B2 Registrar: Moderate · ~10m',
@@ -1068,7 +1311,6 @@
       { text: 'Include Boni MRT / Jeepney commute traffic ping around 6 PM.', time: 'Yesterday' }
     ];
 
-    // Locked Group 5 Team Roster (Read-only PFPs — viewers cannot edit or upload)
     const TEAM_MEMBERS = [
       {
         name: 'Heart Mabini',
@@ -1112,7 +1354,6 @@
       }
     ];
 
-    // ---------- Filter data (shared by Match + Community) ----------
     const GENDER_OPTS = ['Female', 'Male', 'WLW', 'MLM'];
     const YEAR_OPTS = ['1st', '2nd', '3rd', '4th'];
     const COLLEGES = [
@@ -1139,7 +1380,6 @@
     const PROGRAM_TO_COLLEGE = {};
     PROGRAM_GROUPS.forEach((g) => g.programs.forEach((p) => { PROGRAM_TO_COLLEGE[p] = g.college; }));
 
-    // Sample peers (demo data)
     const PEERS_POOL = [
       { year: '1st', college: 'CAS', program: 'BS Psychology', pref: 'Female', spot: 'B6 Library 2F · Vacant until 3:00 PM' },
       { year: '2nd', college: 'CEA', program: 'BS Civil Engineering', pref: 'Male', spot: 'B3 Promenade · Vacant 1:30–4:00 PM' },
@@ -1158,7 +1398,6 @@
       { year: '4th', college: 'CBEA', program: 'BS Accountancy', pref: 'Female', spot: 'B6 Library 2F · Vacant now' }
     ].map((p) => ({ ...p, name: `${p.year} Yr ${p.program} · ${p.college}` }));
 
-    // Filter selections (one set per tab). Empty set = "All".
     const makeFilterState = () => ({
       gender: new Set(), year: new Set(), college: new Set(), program: new Set(), othersOpen: false, exact: false
     });
@@ -1166,30 +1405,329 @@
 
     // ==================== SAVE / LOAD (this phone only) ====================
     const STORE_KEY = 'rtuplus-demo-v1';
+    const PRIVATE_TASKS_KEY = 'rtuplus-private-tasks-v1';
+    const PREFS_KEY = 'rtuplus-prefs-v1';
+
+    let soundEnabled = true;
+    let bgmEnabled = false;
+    let darkModeEnabled = false;
+    let audioCtx = null;
+
+    // Cozy Minecraft/C418-inspired Procedural Felt Piano & Nature Breeze Engine
+    let bgmTimer = null;
+    let bgmStep = 0;
+    let bgmMasterGain = null;
+    let breezeNode = null;
+
+    function ensureAudioContext() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return null;
+      if (!audioCtx) audioCtx = new AudioContextClass();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playFeltPianoNote(freq, duration = 4.2, volume = 0.055) {
+      const ctx = ensureAudioContext();
+      if (!ctx || !bgmMasterGain) return;
+      const now = ctx.currentTime;
+
+      const osc = ctx.createOscillator();
+      const subOsc = ctx.createOscillator();
+      const filter = ctx.createBiquadFilter();
+      const env = ctx.createGain();
+
+      // Warm sine + gentle octave harmonic passed through lowpass filter for felt-piano warmth
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      subOsc.type = 'triangle';
+      subOsc.frequency.setValueAtTime(freq * 2, now);
+
+      const subGain = ctx.createGain();
+      subGain.gain.setValueAtTime(0.08, now);
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(920, now);
+      filter.frequency.exponentialRampToValueAtTime(340, now + duration);
+
+      // Slow cozy attack & long ambient release
+      env.gain.setValueAtTime(0.0001, now);
+      env.gain.linearRampToValueAtTime(volume, now + 0.14);
+      env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc.connect(filter);
+      subOsc.connect(subGain);
+      subGain.connect(filter);
+      filter.connect(env);
+      env.connect(bgmMasterGain);
+
+      osc.start(now);
+      subOsc.start(now);
+      osc.stop(now + duration + 0.1);
+      subOsc.stop(now + duration + 0.1);
+    }
+
+    function startCozyNatureBgm() {
+      const ctx = ensureAudioContext();
+      if (!ctx) return;
+      if (bgmTimer) return;
+
+      bgmMasterGain = ctx.createGain();
+      bgmMasterGain.gain.setValueAtTime(0.001, ctx.currentTime);
+      bgmMasterGain.gain.linearRampToValueAtTime(0.85, ctx.currentTime + 1.5);
+      bgmMasterGain.connect(ctx.destination);
+
+      // Soft filtered pink-ish breeze layer
+      const bufferSize = ctx.sampleRate * 3;
+      const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = noiseBuffer.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        b0 = 0.99765 * b0 + white * 0.0990460;
+        b1 = 0.96300 * b1 + white * 0.2965164;
+        b2 = 0.57000 * b2 + white * 1.0526913;
+        data[i] = (b0 + b1 + b2 + white * 0.1848) * 0.04;
+      }
+
+      breezeNode = ctx.createBufferSource();
+      breezeNode.buffer = noiseBuffer;
+      breezeNode.loop = true;
+
+      const breezeFilter = ctx.createBiquadFilter();
+      breezeFilter.type = 'bandpass';
+      breezeFilter.frequency.setValueAtTime(380, ctx.currentTime);
+      breezeFilter.Q.setValueAtTime(0.7, ctx.currentTime);
+
+      const breezeGain = ctx.createGain();
+      breezeGain.gain.setValueAtTime(0.045, ctx.currentTime);
+
+      breezeNode.connect(breezeFilter);
+      breezeFilter.connect(breezeGain);
+      breezeGain.connect(bgmMasterGain);
+      breezeNode.start();
+
+      // C Major 9 / F Major 7 peaceful Minecraft-style sparse motifs (frequencies in Hz)
+      const motifs = [
+        [261.63, 329.63, 392.00, 493.88], // Cmaj7
+        [349.23, 440.00, 523.25, 659.25], // Fmaj7
+        [220.00, 261.63, 329.63, 392.00], // Am7
+        [196.00, 293.66, 392.00, 493.88]  // G6
+      ];
+
+      const triggerPhrase = () => {
+        if (!bgmEnabled) return;
+        const chord = motifs[bgmStep % motifs.length];
+        bgmStep += 1;
+
+        // Play warm root + gentle staggered melody notes
+        playFeltPianoNote(chord[0], 5.2, 0.055);
+        setTimeout(() => { if (bgmEnabled) playFeltPianoNote(chord[2], 4.4, 0.045); }, 950);
+        setTimeout(() => { if (bgmEnabled) playFeltPianoNote(chord[3], 4.8, 0.042); }, 2100);
+        if (Math.random() > 0.35) {
+          setTimeout(() => { if (bgmEnabled) playFeltPianoNote(chord[1] * 2, 3.8, 0.028); }, 3200);
+        }
+      };
+
+      triggerPhrase();
+      bgmTimer = setInterval(triggerPhrase, 4800);
+    }
+
+    function stopCozyNatureBgm() {
+      if (bgmTimer) {
+        clearInterval(bgmTimer);
+        bgmTimer = null;
+      }
+      if (audioCtx && bgmMasterGain) {
+        try {
+          bgmMasterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.35);
+        } catch (e) {}
+      }
+      if (breezeNode) {
+        try { breezeNode.stop(); } catch (e) {}
+        breezeNode = null;
+      }
+    }
+
+    function playWaterDropSound() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(1180, now + 0.085);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.08, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.12);
+      } catch (e) {}
+    }
+
+    // Reusable upload motion trigger for cards, feeds, and badges
+    function triggerUploadMotion(el, withFlash = true) {
+      if (!el) return;
+      el.classList.remove('upload-motion', 'upload-flash');
+      void el.offsetWidth;
+      el.classList.add('upload-motion');
+      if (withFlash) el.classList.add('upload-flash');
+      setTimeout(() => {
+        el.classList.remove('upload-motion', 'upload-flash');
+      }, 680);
+    }
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('button, label[for]')) {
+        playWaterDropSound();
+        // Resume BGM automatically on first user gesture if user previously left BGM On
+        if (bgmEnabled && !bgmTimer) {
+          startCozyNatureBgm();
+        }
+      }
+    }, true);
+
+    function loadPrefs() {
+      try {
+        const p = JSON.parse(localStorage.getItem(PREFS_KEY) || 'null');
+        if (p) {
+          if (typeof p.soundEnabled === 'boolean') soundEnabled = p.soundEnabled;
+          if (typeof p.bgmEnabled === 'boolean') bgmEnabled = p.bgmEnabled;
+          if (typeof p.darkModeEnabled === 'boolean') darkModeEnabled = p.darkModeEnabled;
+        }
+      } catch (e) {}
+      applyPrefsUI();
+    }
+
+    function savePrefs() {
+      try {
+        localStorage.setItem(PREFS_KEY, JSON.stringify({ soundEnabled, bgmEnabled, darkModeEnabled }));
+      } catch (e) {}
+    }
+
+    function applyPrefsUI() {
+      document.body.classList.toggle('dark-mode', darkModeEnabled);
+      const soundBtn = document.getElementById('toggle-sound-btn');
+      const bgmBtn = document.getElementById('toggle-bgm-btn');
+      const darkBtn = document.getElementById('toggle-dark-btn');
+      if (soundBtn) {
+        soundBtn.innerText = soundEnabled ? 'On' : 'Off';
+        soundBtn.className = `pill-btn px-3.5 py-1.5 text-[11px] font-bold shrink-0 ${soundEnabled ? 'bg-slate-900 text-white' : 'bg-white border border-white text-slate-900'}`;
+      }
+      if (bgmBtn) {
+        bgmBtn.innerText = bgmEnabled ? 'On' : 'Off';
+        bgmBtn.className = `pill-btn px-3.5 py-1.5 text-[11px] font-bold shrink-0 ${bgmEnabled ? 'bg-slate-900 text-white' : 'bg-white border border-white text-slate-900'}`;
+      }
+      if (darkBtn) {
+        darkBtn.innerText = darkModeEnabled ? 'On' : 'Off';
+        darkBtn.className = `pill-btn px-3.5 py-1.5 text-[11px] font-bold shrink-0 ${darkModeEnabled ? 'bg-slate-900 text-white' : 'bg-white border border-white text-slate-900'}`;
+      }
+    }
+
+    const CAMPUS_WEATHER = [
+      { condition: 'Partly Cloudy · 31°C', feels: '34°C', rain: '20%', tip: 'B3 Shade' },
+      { condition: 'Light Afternoon Shower · 27°C', feels: '29°C', rain: '65%', tip: 'B2 Covered Walk' },
+      { condition: 'Breezy & Clear · 29°C', feels: '31°C', rain: '10%', tip: 'Promenade OK' }
+    ];
+    let weatherIndex = 0;
+
+    function cycleCampusWeather() {
+      weatherIndex = (weatherIndex + 1) % CAMPUS_WEATHER.length;
+      const w = CAMPUS_WEATHER[weatherIndex];
+      document.getElementById('weather-condition').innerText = w.condition;
+      document.getElementById('weather-feels').innerText = w.feels;
+      document.getElementById('weather-rain').innerText = w.rain;
+      document.getElementById('weather-tip').innerText = w.tip;
+      triggerUploadMotion(document.getElementById('weather-card'), false);
+    }
+
+    function toggleSoundSetting() {
+      soundEnabled = !soundEnabled;
+      savePrefs();
+      applyPrefsUI();
+      if (soundEnabled) playWaterDropSound();
+    }
+
+    function toggleBgmSetting() {
+      bgmEnabled = !bgmEnabled;
+      savePrefs();
+      applyPrefsUI();
+      if (bgmEnabled) {
+        startCozyNatureBgm();
+      } else {
+        stopCozyNatureBgm();
+      }
+    }
+
+    function toggleDarkModeSetting() {
+      darkModeEnabled = !darkModeEnabled;
+      savePrefs();
+      applyPrefsUI();
+    }
+
+    function openSuggestFromSettings() {
+      closeModal('modal-settings');
+      switchTab('suggest');
+    }
+
+    function acknowledgeHomeModal() {
+      closeModal('modal-info');
+      switchTab('map');
+    }
+
+    function dismissIntroSplash() {
+      const splash = document.getElementById('intro-splash');
+      if (!splash) return;
+      setTimeout(() => {
+        splash.style.opacity = '0';
+        splash.style.pointerEvents = 'none';
+        setTimeout(() => splash.classList.add('hidden'), 700);
+      }, 3000);
+    }
+
     function saveState() {
       try {
-        localStorage.setItem(STORE_KEY, JSON.stringify({ CROWD_UPDATES, TRADE_ITEMS, TASKS, VENTS, SUGGESTIONS }));
-      } catch (e) { /* storage unavailable: app still works, just won't remember */ }
+        localStorage.setItem(STORE_KEY, JSON.stringify({ CROWD_UPDATES, TRADE_ITEMS, VENTS, SUGGESTIONS }));
+      } catch (e) {}
     }
+
+    function savePrivateTasks() {
+      try {
+        localStorage.setItem(PRIVATE_TASKS_KEY, JSON.stringify(TASKS));
+      } catch (e) {}
+    }
+
     function loadState() {
       try {
         const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
-        if (!saved) return;
-        const targets = { CROWD_UPDATES, TRADE_ITEMS, TASKS, VENTS, SUGGESTIONS };
-        Object.keys(targets).forEach((k) => {
-          if (!Array.isArray(saved[k])) return;
-          targets[k].splice(0, targets[k].length, ...saved[k]);
-          targets[k].forEach((item) => { if (item && item.time === 'Just now') item.time = 'Earlier'; });
-        });
-      } catch (e) { /* ignore corrupted saved data */ }
+        if (saved) {
+          const targets = { CROWD_UPDATES, TRADE_ITEMS, VENTS, SUGGESTIONS };
+          Object.keys(targets).forEach((k) => {
+            if (!Array.isArray(saved[k])) return;
+            targets[k].splice(0, targets[k].length, ...saved[k]);
+            targets[k].forEach((item) => { if (item && item.time === 'Just now') item.time = 'Earlier'; });
+          });
+        }
+        const privateTasks = JSON.parse(localStorage.getItem(PRIVATE_TASKS_KEY) || 'null');
+        if (Array.isArray(privateTasks)) {
+          TASKS = privateTasks;
+        }
+      } catch (e) {}
     }
+
     function resetDemoData() {
       try { localStorage.removeItem(STORE_KEY); } catch (e) {}
       location.reload();
     }
 
-    // ==================== INITIALIZATION ====================
     function initApp() {
+      loadPrefs();
       loadState();
       renderFilters('match');
       renderFilters('comm');
@@ -1202,9 +1740,9 @@
       renderVents();
       renderSuggestions();
       renderTeamMembers();
+      dismissIntroSplash();
     }
 
-    // ==================== NAVIGATION & TABS ====================
     function switchTab(tabName) {
       const sections = ['map', 'match', 'trade', 'community', 'mental', 'suggest', 'profile'];
       sections.forEach((s) => {
@@ -1220,8 +1758,6 @@
       });
     }
 
-    // ==================== MAP FUNCTIONS ====================
-    // ---------- Signal / connection status ----------
     function getConnectionLevel() {
       if (navigator.onLine === false) return 'offline';
       const c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
@@ -1263,8 +1799,8 @@
       const tag = getConnectionLevel() === 'offline' ? 'No Signal' : 'Weak Signal';
       CROWD_UPDATES.unshift({ spot, tag, text: `${tag === 'No Signal' ? 'No signal' : 'Weak signal'} around ${spot}.`, time: 'Just now' });
       saveState();
-      renderAskFeed();
-      renderStatusPills();
+      renderAskFeed(true);
+      renderStatusPills(true);
       const btn = document.getElementById('signal-report-btn');
       btn.innerText = 'Reported ✓';
       setTimeout(() => { btn.innerText = 'Report weak signal'; }, 2500);
@@ -1274,26 +1810,27 @@
     window.addEventListener('offline', refreshSignal);
     (navigator.connection || {}).onchange = refreshSignal;
 
-    function renderStatusPills() {
+    function renderStatusPills(animateFirst = false) {
       const wrap = document.getElementById('map-status-pills');
-      const pills = STATUS_PILLS.map((txt) => ({ txt, dot: '#83AAD5', bg: '' }));
-      // This phone's own signal, only shown when it is low or offline
+      const pills = STATUS_PILLS.map((txt) => ({ txt, dot: '#83AAD5', highlight: false }));
       const level = getConnectionLevel();
       if (level !== 'good') {
-        pills.unshift({ txt: level === 'offline' ? 'You: No connection' : 'You: Low connection', dot: '#14181F', bg: '#FEFFB9' });
+        pills.unshift({ txt: level === 'offline' ? 'You: No connection' : 'You: Low connection', dot: '#14181F', highlight: true });
       }
-      // Latest signal report from other students
       const report = CROWD_UPDATES.find((u) => u.tag === 'Weak Signal' || u.tag === 'No Signal');
       if (report) {
         pills.splice(level !== 'good' ? 1 : 0, 0, {
-          txt: `${report.spot}: ${report.tag === 'No Signal' ? 'No signal' : 'Weak signal'}`, dot: '#14181F', bg: '#FEFFB9'
+          txt: `${report.spot}: ${report.tag === 'No Signal' ? 'No signal' : 'Weak signal'}`, dot: '#14181F', highlight: true
         });
       }
       wrap.innerHTML = pills.map(
-        (p) => `<span class="shrink-0 px-3 py-1 rounded-full bg-white/85 border border-white text-[11px] font-semibold text-slate-800 shadow-2xs flex items-center gap-1.5"${p.bg ? ` style="background:${p.bg};"` : ''}>
-          <span class="w-1.5 h-1.5 rounded-full" style="background:${p.dot};"></span>${escapeHtml(p.txt)}
+        (p) => `<span class="${p.highlight ? 'pill-highlight ' : ''}shrink-0 px-3 py-1 rounded-full bg-white/85 border border-white text-[11px] font-semibold text-slate-800 shadow-2xs flex items-center gap-1.5"${p.highlight ? ' style="background:#FEFFB9;color:#14181F;"' : ''}>
+          <span class="status-dot w-1.5 h-1.5 rounded-full" style="background:${p.dot};"></span>${escapeHtml(p.txt)}
         </span>`
       ).join('');
+      if (animateFirst && wrap.firstElementChild) {
+        triggerUploadMotion(wrap.firstElementChild, false);
+      }
     }
 
     function selectPin(pinKey) {
@@ -1322,7 +1859,9 @@
 
     function triggerNavigation() {
       document.getElementById('nav-route-line').classList.remove('hidden');
-      document.getElementById('navigation-steps').classList.remove('hidden');
+      const steps = document.getElementById('navigation-steps');
+      steps.classList.remove('hidden');
+      triggerUploadMotion(steps, false);
     }
 
     function stopNavigation() {
@@ -1337,7 +1876,7 @@
       openModal('modal-ask');
     }
 
-    function renderAskFeed() {
+    function renderAskFeed(animateFirst = false) {
       const list = document.getElementById('ask-feed-list');
       list.innerHTML = CROWD_UPDATES.map(
         (u) => `<div class="bg-white/85 rounded-2xl p-2.5 border border-white">
@@ -1349,6 +1888,9 @@
           <span class="text-[10px] text-slate-400">${u.time}</span>
         </div>`
       ).join('');
+      if (animateFirst && list.firstElementChild) {
+        triggerUploadMotion(list.firstElementChild);
+      }
     }
 
     function postCrowdUpdate(event) {
@@ -1361,11 +1903,10 @@
       CROWD_UPDATES.unshift({ spot: data.title.split('·')[0].trim(), tag, text: val, time: 'Just now' });
       input.value = '';
       saveState();
-      renderAskFeed();
-      renderStatusPills();
+      renderAskFeed(true);
+      renderStatusPills(true);
     }
 
-    // ==================== MATCH FUNCTIONS ====================
     // ==================== SHARED FILTERS (Match + Community) ====================
     const CHIP_ON = 'bg-slate-900 text-white font-bold';
     const CHIP_OFF = 'bg-white/80 text-slate-900 font-semibold border border-white';
@@ -1424,7 +1965,6 @@
       if (panel) panel.classList.toggle('hidden', !st.othersOpen);
     }
 
-    // One click handler for every filter chip on both tabs
     document.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-f-group]');
       if (!btn) return;
@@ -1474,15 +2014,17 @@
       const emptyMsg = document.getElementById('match-empty-msg');
       emptyMsg.classList.add('hidden');
 
-      // Exact mode: nobody fits, so say so instead of showing someone random
       if (!candidates.length && st.exact) {
         emptyMsg.classList.remove('hidden');
+        triggerUploadMotion(emptyMsg, false);
         return;
       }
 
       document.getElementById('match-idle').classList.add('hidden');
       document.getElementById('match-connected').classList.add('hidden');
-      document.getElementById('match-scanning').classList.remove('hidden');
+      const scanningEl = document.getElementById('match-scanning');
+      scanningEl.classList.remove('hidden');
+      triggerUploadMotion(scanningEl);
       const parts = [];
       if (st.gender.size) parts.push([...st.gender].join('/'));
       parts.push(st.year.size ? `${[...st.year].join('/')} Yr` : 'All years');
@@ -1493,7 +2035,6 @@
       setTimeout(() => {
         let closest = false;
         if (!candidates.length) {
-          // Relax year first, then program, but keep the gender choice as long as possible
           closest = true;
           candidates = PEERS_POOL.filter((p) => okGender(p) && okProg(p));
           if (!candidates.length) candidates = PEERS_POOL.filter(okGender);
@@ -1504,13 +2045,17 @@
         document.getElementById('peer-name').innerText = chosen.name;
         document.getElementById('peer-meta').innerText = `${chosen.spot} · ${matchMode}${closest ? ' · closest match' : ''}`;
         document.getElementById('match-scanning').classList.add('hidden');
-        document.getElementById('match-connected').classList.remove('hidden');
+        const connectedEl = document.getElementById('match-connected');
+        connectedEl.classList.remove('hidden');
+        triggerUploadMotion(connectedEl);
       }, 1100);
     }
 
     function resetMatch() {
       document.getElementById('match-connected').classList.add('hidden');
-      document.getElementById('match-idle').classList.remove('hidden');
+      const idleEl = document.getElementById('match-idle');
+      idleEl.classList.remove('hidden');
+      triggerUploadMotion(idleEl, false);
     }
 
     function sendMatchChat(event) {
@@ -1525,6 +2070,9 @@
           ${escapeHtml(msg)}
         </div>
       </div>`;
+      if (log.lastElementChild) {
+        triggerUploadMotion(log.lastElementChild, false);
+      }
       input.value = '';
       log.scrollTop = log.scrollHeight;
     }
@@ -1541,7 +2089,7 @@
       renderTrade();
     }
 
-    function renderTrade() {
+    function renderTrade(animateFirst = false) {
       const grid = document.getElementById('trade-masonry');
       const list = tradeFilter === 'All' ? TRADE_ITEMS : TRADE_ITEMS.filter((i) => i.cat === tradeFilter);
       grid.innerHTML = list.map((item, idx) => {
@@ -1562,6 +2110,9 @@
           </div>
         </div>`;
       }).join('');
+      if (animateFirst && grid.firstElementChild) {
+        triggerUploadMotion(grid.firstElementChild);
+      }
     }
 
     function claimTradeItem(idx, btn) {
@@ -1569,6 +2120,7 @@
       btn.style.background = '#83AAD5';
       btn.classList.remove('text-white');
       btn.classList.add('text-slate-900');
+      triggerUploadMotion(btn, false);
     }
 
     function submitTradeListing(event) {
@@ -1584,10 +2136,10 @@
       document.getElementById('trade-spot').value = '';
       closeModal('modal-trade');
       saveState();
-      renderTrade();
+      renderTrade(true);
     }
 
-    // ==================== COMMUNITY FUNCTIONS ====================
+    // ==================== COMMUNITY & MENTAL FUNCTIONS ====================
     function switchMentalSection(sec, btn) {
       document.getElementById('vent-feed').classList.toggle('hidden', sec !== 'vent');
       document.getElementById('mental-bigay').classList.toggle('hidden', sec !== 'bigay');
@@ -1601,7 +2153,6 @@
 
     function renderCommunity() {
       const st = FILTER_STATE.comm;
-      // Picking a specific program also counts as picking its college
       const colleges = new Set(st.college);
       st.program.forEach((p) => colleges.add(PROGRAM_TO_COLLEGE[p]));
       const filteredPermits = PERMIT_POSTS.filter((p) =>
@@ -1630,16 +2181,17 @@
           <h4 class="text-xs font-bold text-slate-900">${d.title}</h4>
           <div class="flex items-center justify-between pt-1">
             <span class="text-[10.5px] text-slate-600">Drop-off: ${d.spot}</span>
-            <button onclick="this.innerText='Pledged ✓'" class="pill-btn px-3 py-1 bg-slate-900 text-white text-[10px] font-bold">Pledge</button>
+            <button onclick="this.innerText='Pledged ✓'; triggerUploadMotion(this, false);" class="pill-btn px-3 py-1 bg-slate-900 text-white text-[10px] font-bold">Pledge</button>
           </div>
         </div>`
       ).join('');
     }
 
-    function renderTasks() {
+    function renderTasks(animateFirst = false) {
       const doneCount = TASKS.filter((t) => t.done).length;
       document.getElementById('task-counter').innerText = `${doneCount}/${TASKS.length} Done`;
-      document.getElementById('task-list').innerHTML = TASKS.map(
+      const list = document.getElementById('task-list');
+      list.innerHTML = TASKS.map(
         (t, i) => `<div onclick="toggleTask(${i})" class="cursor-pointer flex items-center gap-2.5 bg-white/85 rounded-2xl px-3.5 py-2.5 border border-white">
           <span class="w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold ${t.done ? 'bg-slate-900 text-white' : 'border border-slate-400'}">
             ${t.done ? '✓' : ''}
@@ -1647,11 +2199,14 @@
           <span class="text-xs ${t.done ? 'line-through text-slate-400' : 'font-semibold text-slate-800'}">${escapeHtml(t.text)}</span>
         </div>`
       ).join('');
+      if (animateFirst && list.firstElementChild) {
+        triggerUploadMotion(list.firstElementChild);
+      }
     }
 
     function toggleTask(index) {
       TASKS[index].done = !TASKS[index].done;
-      saveState();
+      savePrivateTasks();
       renderTasks();
     }
 
@@ -1662,13 +2217,13 @@
       if (!val) return;
       TASKS.unshift({ text: val, done: false });
       input.value = '';
-      saveState();
-      renderTasks();
+      savePrivateTasks();
+      renderTasks(true);
     }
 
-    // ==================== MENTAL HELP FUNCTIONS ====================
-    function renderVents() {
-      document.getElementById('vent-feed').innerHTML = VENTS.map(
+    function renderVents(animateFirst = false) {
+      const feed = document.getElementById('vent-feed');
+      feed.innerHTML = VENTS.map(
         (v, i) => `<div class="glass-card p-4 space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full text-slate-900" style="background:#FEFFB9;">${escapeHtml(v.tag)}</span>
@@ -1683,6 +2238,9 @@
           </div>
         </div>`
       ).join('');
+      if (animateFirst && feed.firstElementChild) {
+        triggerUploadMotion(feed.firstElementChild);
+      }
     }
 
     function sendHug(idx) {
@@ -1700,17 +2258,22 @@
       document.getElementById('vent-text').value = '';
       closeModal('modal-vent');
       saveState();
-      renderVents();
+      switchMentalSection('vent', document.querySelectorAll('.mental-sec')[0]);
+      renderVents(true);
     }
 
     // ==================== SUGGESTIONS FUNCTIONS ====================
-    function renderSuggestions() {
-      document.getElementById('suggestion-list').innerHTML = SUGGESTIONS.map(
+    function renderSuggestions(animateFirst = false) {
+      const list = document.getElementById('suggestion-list');
+      list.innerHTML = SUGGESTIONS.map(
         (s) => `<div class="bg-white/85 rounded-2xl p-3 border border-white flex items-center justify-between gap-2">
           <p class="text-slate-800">${escapeHtml(s.text)}</p>
           <span class="text-[10px] font-semibold text-slate-400 shrink-0">${s.time}</span>
         </div>`
       ).join('');
+      if (animateFirst && list.firstElementChild) {
+        triggerUploadMotion(list.firstElementChild);
+      }
     }
 
     function submitSuggestion(event) {
@@ -1721,19 +2284,42 @@
       SUGGESTIONS.unshift({ text: val, time: 'Just now' });
       input.value = '';
       saveState();
-      renderSuggestions();
+      renderSuggestions(true);
     }
 
-    // ==================== PROFILE FUNCTIONS ====================
+    // ==================== PROFILE FUNCTIONS (WITH UPLOAD MOTION ANIMATION) ====================
     function handleProfilePfp(event) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
+      const circle = document.getElementById('profile-pfp-circle');
+      const overlay = document.getElementById('profile-upload-overlay');
+      const statusBadge = document.getElementById('profile-pfp-status');
+
+      if (overlay) overlay.classList.remove('hidden');
+      if (statusBadge) statusBadge.innerText = 'Uploading...';
+
       const reader = new FileReader();
       reader.onload = function (e) {
-        const img = document.getElementById('profile-pfp-img');
-        img.src = e.target.result;
-        img.classList.remove('hidden');
-        document.getElementById('profile-pfp-initials').classList.add('hidden');
+        setTimeout(() => {
+          const img = document.getElementById('profile-pfp-img');
+          img.src = e.target.result;
+          img.classList.remove('hidden');
+          document.getElementById('profile-pfp-initials').classList.add('hidden');
+
+          if (overlay) overlay.classList.add('hidden');
+          if (statusBadge) {
+            statusBadge.innerText = 'Updated ✓';
+            setTimeout(() => { statusBadge.innerText = 'Change PFP'; }, 1800);
+          }
+
+          if (circle) {
+            triggerUploadMotion(circle);
+            const ripple = document.createElement('span');
+            ripple.className = 'upload-ripple absolute inset-0 rounded-full border-2 border-[#83AAD5] pointer-events-none';
+            circle.parentElement.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 700);
+          }
+        }, 420);
       };
       reader.readAsDataURL(file);
     }
@@ -1756,6 +2342,7 @@
       document.getElementById('prof-display-song').innerText = document.getElementById('prof-input-song').value;
       document.getElementById('prof-display-artist').innerText = document.getElementById('prof-input-artist').value;
       toggleEditProfile();
+      triggerUploadMotion(document.getElementById('profile-display-view'), false);
     }
 
     function toggleMusicSpin() {
@@ -1769,24 +2356,27 @@
     function renderTeamMembers() {
       const list = document.getElementById('team-member-list');
       list.innerHTML = TEAM_MEMBERS.map(
-        (m, idx) => `<div onclick="toggleTeamMember(${idx})" class="cursor-pointer bg-white/88 rounded-2xl p-3.5 border border-white shadow-2xs transition">
+        (m, idx) => {
+          const isLeader = idx === 0;
+          return `<div onclick="toggleTeamMember(${idx})" class="cursor-pointer bg-white/88 rounded-2xl ${isLeader ? 'p-4 border-2 shadow-sm' : 'p-3.5 border shadow-2xs'} border-white transition">
           <div class="flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
-              <div class="w-12 h-12 rounded-full shrink-0 flex items-center justify-center border-2 border-white shadow-xs select-none pointer-events-none"
+              <div class="${isLeader ? 'w-14 h-14' : 'w-12 h-12'} rounded-full shrink-0 flex items-center justify-center border-2 border-white shadow-xs select-none pointer-events-none"
                    style="background:${m.gradient};">
-                <span class="text-xs font-extrabold text-slate-900">${m.initials}</span>
+                <span class="${isLeader ? 'text-sm' : 'text-xs'} font-extrabold text-slate-900">${m.initials}</span>
               </div>
               <div class="min-w-0">
-                <h4 class="text-xs font-bold text-slate-900 truncate">${m.name}</h4>
-                <p class="text-[11px] text-slate-600 truncate">${m.role}</p>
+                <h4 class="${isLeader ? 'text-sm' : 'text-xs'} font-bold text-slate-900 truncate">${m.name}</h4>
+                <p class="${isLeader ? 'text-xs' : 'text-[11px]'} text-slate-600 truncate">${m.role}</p>
               </div>
             </div>
             <span class="text-[10px] text-slate-500 shrink-0">${m.expanded ? '▲' : '▼'}</span>
           </div>
-          ${m.expanded ? `<div class="mt-2.5 pt-2.5 border-t border-slate-200/70 text-[11px] text-slate-700 leading-relaxed">
+          ${m.expanded ? `<div class="mt-2.5 pt-2.5 border-t border-slate-200/70 ${isLeader ? 'text-xs' : 'text-[11px]'} text-slate-700 leading-relaxed">
             ${m.socials}
           </div>` : ''}
-        </div>`
+        </div>`;
+        }
       ).join('');
     }
 
@@ -1806,9 +2396,9 @@
       if (type === 'home') {
         title.innerText = 'Welcome to RTu+ · Boni Campus';
         body.innerHTML = `<p><strong>RTu+</strong> is your lightweight, installable campus companion built for Rizal Technological University – Boni students with zero app-store fees or heavy storage.</p>
-          <p>Switch across <strong>Map, Match, Trade, Community, Mental, Suggest,</strong> and <strong>Profile</strong> at the bottom bar to navigate buildings, pair for vacant-block study sprints, barter supplies, and check campus updates.</p>`;
+          <p>Switch across <strong>Map, Match, Trade, Community, Mental,</strong> and <strong>Profile</strong> at the bottom bar to navigate buildings, pair for vacant-block study sprints, barter supplies, and check campus updates.</p>`;
       } else {
-        title.innerText = 'Project Goals · GE07 STS';
+        title.innerText = 'Goals';
         body.innerHTML = `<p><strong>1. Frictionless Wayfinding:</strong> Help students locate B1–B8, SNAGAH, Quadrangle, and working facilities fast.</p>
           <p><strong>2. Safe Peer Connection:</strong> Verified vacant-block pairing filtered by year level and program.</p>
           <p><strong>3. Circular Campus Economy:</strong> Anti-consumerist barter, buy/sell, and ₱0 free-box sharing to ease student allowance stress.</p>
