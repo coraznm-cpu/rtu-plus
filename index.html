@@ -136,30 +136,82 @@
       animation: gentleFade 0.24s ease both;
     }
 
-    /* Slow Waterflowing Gradient Animation for Intro Splash Screen */
-    @keyframes waterFlowGradient {
-      0% {
-        background-position: 0% 25%;
-      }
-      50% {
-        background-position: 100% 75%;
-      }
-      100% {
-        background-position: 0% 25%;
-      }
+    /* Scattered, Slow Multi-Directional Mesh Gradient Flow for Intro Splash Screen */
+    @keyframes meshOrbDriftOne {
+      0%   { transform: translate(-18%, -14%) scale(1); }
+      33%  { transform: translate(24%, -8%) scale(1.16); }
+      66%  { transform: translate(-8%, 22%) scale(0.94); }
+      100% { transform: translate(-18%, -14%) scale(1); }
+    }
+
+    @keyframes meshOrbDriftTwo {
+      0%   { transform: translate(22%, 18%) scale(1.08); }
+      33%  { transform: translate(-20%, 10%) scale(0.92); }
+      66%  { transform: translate(12%, -22%) scale(1.18); }
+      100% { transform: translate(22%, 18%) scale(1.08); }
+    }
+
+    @keyframes meshOrbDriftThree {
+      0%   { transform: translate(6%, -22%) scale(0.96); }
+      40%  { transform: translate(-24%, 18%) scale(1.14); }
+      75%  { transform: translate(20%, 12%) scale(1.02); }
+      100% { transform: translate(6%, -22%) scale(0.96); }
+    }
+
+    @keyframes meshOrbDriftFour {
+      0%   { transform: translate(-22%, 20%) scale(1.1); }
+      50%  { transform: translate(18%, -16%) scale(0.95); }
+      100% { transform: translate(-22%, 20%) scale(1.1); }
     }
 
     .water-flow-bg {
-      background: linear-gradient(
-        135deg,
-        #FEFFB9 0%,
-        #F7FBFF 28%,
-        #83AAD5 55%,
-        #FEFFB9 82%,
-        #83AAD5 100%
-      );
-      background-size: 320% 320%;
-      animation: waterFlowGradient 6s ease-in-out infinite;
+      background-color: #F4F8FC;
+      overflow: hidden;
+    }
+
+    .mesh-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(54px);
+      pointer-events: none;
+      will-change: transform;
+      opacity: 0.92;
+    }
+
+    .mesh-orb-1 {
+      width: 310px;
+      height: 310px;
+      top: -6%;
+      left: -10%;
+      background: radial-gradient(circle, #FEFFB9 0%, rgba(254, 255, 185, 0) 72%);
+      animation: meshOrbDriftOne 15s ease-in-out infinite;
+    }
+
+    .mesh-orb-2 {
+      width: 330px;
+      height: 330px;
+      bottom: -8%;
+      right: -12%;
+      background: radial-gradient(circle, #83AAD5 0%, rgba(131, 170, 213, 0) 72%);
+      animation: meshOrbDriftTwo 17s ease-in-out infinite;
+    }
+
+    .mesh-orb-3 {
+      width: 280px;
+      height: 280px;
+      top: 18%;
+      right: -14%;
+      background: radial-gradient(circle, #FEFFB9 0%, rgba(254, 255, 185, 0) 70%);
+      animation: meshOrbDriftThree 19s ease-in-out infinite;
+    }
+
+    .mesh-orb-4 {
+      width: 290px;
+      height: 290px;
+      bottom: 14%;
+      left: -12%;
+      background: radial-gradient(circle, rgba(131, 170, 213, 0.85) 0%, rgba(131, 170, 213, 0) 70%);
+      animation: meshOrbDriftFour 16s ease-in-out infinite;
     }
 
     /* Custom Scrollbar Hidden */
@@ -344,9 +396,13 @@
   <!-- Main Mobile Container -->
   <div class="app-frame" id="app">
 
-    <!-- ==================== SPLASH INTRO OVERLAY (5S SLOW WATERFLOWING GRADIENT) ==================== -->
+    <!-- ==================== SPLASH INTRO OVERLAY (SCATTERED SLOW MESH FLOW) ==================== -->
     <div id="intro-splash" class="water-flow-bg absolute inset-0 z-50 flex flex-col items-center justify-center p-8 transition-opacity duration-700">
-      <div class="flex flex-col items-center text-center slide-fade-in">
+      <div class="mesh-orb mesh-orb-1"></div>
+      <div class="mesh-orb mesh-orb-2"></div>
+      <div class="mesh-orb mesh-orb-3"></div>
+      <div class="mesh-orb mesh-orb-4"></div>
+      <div class="relative z-10 flex flex-col items-center text-center slide-fade-in">
         <div class="w-24 h-24 rounded-[28px] shadow-lg mb-4 flex items-center justify-center"
              style="background: linear-gradient(155deg, #FEFFB9 0%, #DFECCB 45%, #83AAD5 100%); border: 2px solid rgba(255, 255, 255, 0.95); box-shadow: 0 16px 32px rgba(20, 24, 31, 0.12), inset 0 2px 5px rgba(255, 255, 255, 0.85);">
           <div class="w-[62px] h-[38px] rounded-full bg-white/40 backdrop-blur-md border-2 border-white flex items-center justify-center">
@@ -378,7 +434,7 @@
 
       <!-- Editorial Nav Pills + Top-Right Settings Gear: Home · About · Goals · App · ⚙ -->
       <div class="flex items-center gap-0.5 bg-white/65 backdrop-blur-md px-1.5 py-1 rounded-full border border-white/85 shadow-sm shrink-0">
-        <button onclick="openInfoModal('home')" class="pill-btn px-2 py-1 text-[9.5px] font-bold text-slate-900 shadow-xs"
+        <button onclick="switchTab('map')" class="pill-btn px-2 py-1 text-[9.5px] font-bold text-slate-900 shadow-xs"
                 style="background: linear-gradient(135deg, #FEFFB9 0%, #83AAD5 100%);">Home</button>
         <button onclick="openTeamModal()" class="pill-btn px-1.5 py-1 text-[9.5px] font-medium text-slate-800 hover:bg-white/80">About</button>
         <button onclick="openInfoModal('goals')" class="pill-btn px-1.5 py-1 text-[9.5px] font-medium text-slate-800 hover:bg-white/80">Goals</button>
@@ -656,15 +712,15 @@
                 +
               </div>
               <div>
-                <h3 class="text-base font-bold text-slate-900">Ready to pair on campus</h3>
-                <p class="text-xs text-slate-700 max-w-[260px] mx-auto mt-1">
-                  Instant vacant-hour pairing for B6 Library study sprints, Promenade food splits, or quiet company.
-                </p>
+                <h3 class="text-sm font-bold text-slate-900">Ready to pair for your vacant block?</h3>
+                <p class="text-xs text-slate-700 mt-1">Safe public campus meetups only.</p>
               </div>
-              <p id="match-empty-msg" class="hidden text-[11px] font-semibold text-slate-800 bg-white/70 rounded-2xl px-3 py-2">Nobody free with those exact filters right now. Try adding more years or programs, or turn off "Exact matches only."</p>
-              <button onclick="startFindMatch()" class="pill-btn w-full py-3.5 font-bold text-sm shadow-sm bg-slate-900 text-white">
+              <button onclick="startFindMatch()" class="pill-btn px-6 py-3 bg-slate-900 text-white text-xs font-bold shadow-sm">
                 Find Match
               </button>
+              <p id="match-empty-msg" class="hidden text-[11px] font-semibold text-slate-800 pt-1">
+                No exact match right now—try turning off “Exact matches only” or tapping Reset filters.
+              </p>
             </div>
 
             <div id="match-scanning" class="hidden space-y-3 py-4 fade-in">
@@ -800,9 +856,39 @@
           </div>
         </div>
 
-        <div class="glass-card p-4 space-y-2">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600">Recent Campus Inputs</h3>
-          <div id="suggestion-list" class="space-y-2 text-xs"></div>
+        <div class="glass-card p-4 space-y-2"
+             style="background: linear-gradient(135deg, rgba(254, 255, 185, 0.72), rgba(131, 170, 213, 0.35));">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full text-slate-900" style="background:#FEFFB9;">
+              Salamat, RTU!
+            </span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900 pt-0.5">Thank you for using RTu+!</h3>
+          <p class="text-xs text-slate-700 leading-relaxed">
+            Every bug report, room tip, and feature idea helps us build a smoother, zero-cost campus companion for RTU – Boni students. Your input goes straight to the developer inbox.
+          </p>
+        </div>
+
+        <!-- Developer-Only Campus Inputs Vault -->
+        <div class="glass-card p-4 space-y-2.5 text-xs">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <p class="font-bold text-slate-900">Developer Inbox</p>
+              <p class="text-[10px] text-slate-500">Private campus inputs</p>
+            </div>
+            <button type="button" onclick="unlockDevInbox()" id="dev-inbox-btn"
+                    class="pill-btn px-3.5 py-1.5 text-[11px] font-bold bg-slate-900 text-white shrink-0">
+              Unlock
+            </button>
+          </div>
+          <form id="dev-pin-form" onsubmit="verifyDevPin(event)" class="hidden flex gap-1.5 pt-1">
+            <input id="dev-pin-input" type="password" placeholder="Enter dev code..."
+                   class="flex-1 rounded-full bg-white border border-white px-3 py-1.5 text-xs focus:outline-none" />
+            <button type="submit" class="pill-btn px-3 py-1.5 text-[11px] font-bold text-slate-900" style="background:#FEFFB9;">
+              View
+            </button>
+          </form>
+          <div id="dev-suggestion-list" class="hidden max-h-36 overflow-y-auto no-scrollbar space-y-1.5 pt-1"></div>
         </div>
       </section>
 
@@ -1488,7 +1574,7 @@
         b0 = 0.99765 * b0 + white * 0.0990460;
         b1 = 0.96300 * b1 + white * 0.2965164;
         b2 = 0.57000 * b2 + white * 1.0526913;
-        data[i] = (b0 + b1 + b2 + white * 0.1848) * 0.04;
+        data[i] = (b0 + b1 + b2 + white * 0.1848) * 0.012;
       }
 
       breezeNode = ctx.createBufferSource();
@@ -1496,42 +1582,36 @@
       breezeNode.loop = true;
 
       const breezeFilter = ctx.createBiquadFilter();
-      breezeFilter.type = 'bandpass';
+      breezeFilter.type = 'lowpass';
       breezeFilter.frequency.setValueAtTime(380, ctx.currentTime);
-      breezeFilter.Q.setValueAtTime(0.7, ctx.currentTime);
 
       const breezeGain = ctx.createGain();
-      breezeGain.gain.setValueAtTime(0.045, ctx.currentTime);
+      breezeGain.gain.setValueAtTime(0.18, ctx.currentTime);
 
       breezeNode.connect(breezeFilter);
       breezeFilter.connect(breezeGain);
       breezeGain.connect(bgmMasterGain);
       breezeNode.start();
 
-      // C Major 9 / F Major 7 peaceful Minecraft-style sparse motifs (frequencies in Hz)
-      const motifs = [
-        [261.63, 329.63, 392.00, 493.88], // Cmaj7
-        [349.23, 440.00, 523.25, 659.25], // Fmaj7
-        [220.00, 261.63, 329.63, 392.00], // Am7
-        [196.00, 293.66, 392.00, 493.88]  // G6
+      // Gentle Fmaj7 / Cmaj9 pentatonic felt-piano motif
+      const melodyNotes = [
+        261.63, // C4
+        329.63, // E4
+        392.00, // G4
+        493.88, // B4
+        440.00, // A4
+        349.23, // F4
+        329.63, // E4
+        293.66  // D4
       ];
 
-      const triggerPhrase = () => {
+      bgmStep = 0;
+      playFeltPianoNote(melodyNotes[0], 4.5, 0.05);
+      bgmTimer = setInterval(() => {
         if (!bgmEnabled) return;
-        const chord = motifs[bgmStep % motifs.length];
-        bgmStep += 1;
-
-        // Play warm root + gentle staggered melody notes
-        playFeltPianoNote(chord[0], 5.2, 0.055);
-        setTimeout(() => { if (bgmEnabled) playFeltPianoNote(chord[2], 4.4, 0.045); }, 950);
-        setTimeout(() => { if (bgmEnabled) playFeltPianoNote(chord[3], 4.8, 0.042); }, 2100);
-        if (Math.random() > 0.35) {
-          setTimeout(() => { if (bgmEnabled) playFeltPianoNote(chord[1] * 2, 3.8, 0.028); }, 3200);
-        }
-      };
-
-      triggerPhrase();
-      bgmTimer = setInterval(triggerPhrase, 4800);
+        bgmStep = (bgmStep + 1) % melodyNotes.length;
+        playFeltPianoNote(melodyNotes[bgmStep], 4.5, 0.05);
+      }, 2800);
     }
 
     function stopCozyNatureBgm() {
@@ -1539,14 +1619,78 @@
         clearInterval(bgmTimer);
         bgmTimer = null;
       }
-      if (audioCtx && bgmMasterGain) {
-        try {
-          bgmMasterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.35);
-        } catch (e) {}
-      }
       if (breezeNode) {
         try { breezeNode.stop(); } catch (e) {}
         breezeNode = null;
+      }
+      if (bgmMasterGain && audioCtx) {
+        try {
+          bgmMasterGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.35);
+        } catch (e) {}
+      }
+    }
+
+    // ==================== SUGGESTIONS FUNCTIONS (DEVELOPER-EXCLUSIVE INBOX) ====================
+    const DEV_PASSCODE = 'rtuplus5';
+    let devUnlocked = false;
+
+    function unlockDevInbox() {
+      const pinForm = document.getElementById('dev-pin-form');
+      const devList = document.getElementById('dev-suggestion-list');
+      if (devUnlocked) {
+        devList.classList.toggle('hidden');
+        return;
+      }
+      pinForm.classList.toggle('hidden');
+      const inp = document.getElementById('dev-pin-input');
+      if (inp && !pinForm.classList.contains('hidden')) inp.focus();
+    }
+
+    function verifyDevPin(event) {
+      event.preventDefault();
+      const inp = document.getElementById('dev-pin-input');
+      if (!inp) return;
+      if (inp.value.trim().toLowerCase() === DEV_PASSCODE) {
+        devUnlocked = true;
+        inp.value = '';
+        document.getElementById('dev-pin-form').classList.add('hidden');
+        document.getElementById('dev-inbox-btn').innerText = 'Unlocked';
+        const devList = document.getElementById('dev-suggestion-list');
+        devList.classList.remove('hidden');
+        renderSuggestions(true);
+      } else {
+        inp.value = '';
+        inp.placeholder = 'Wrong dev code';
+      }
+    }
+
+    function renderSuggestions(animateFirst = false) {
+      const list = document.getElementById('dev-suggestion-list');
+      if (!list) return;
+      list.innerHTML = SUGGESTIONS.map(
+        (s) => `<div class="bg-white/95 rounded-xl p-2.5 border border-white flex items-center justify-between gap-2 text-[11px]">
+          <p class="text-slate-800">${escapeHtml(s.text)}</p>
+          <span class="text-[9.5px] font-semibold text-slate-400 shrink-0">${s.time}</span>
+        </div>`
+      ).join('');
+      if (animateFirst && list.firstElementChild) {
+        triggerUploadMotion(list.firstElementChild, false);
+      }
+    }
+
+    function submitSuggestion(event) {
+      event.preventDefault();
+      const input = document.getElementById('suggestion-input');
+      const val = input.value.trim();
+      if (!val) return;
+      SUGGESTIONS.unshift({ text: val, time: 'Just now' });
+      input.value = '';
+      saveState();
+      renderSuggestions(true);
+      const btn = event.target.querySelector('button[type="submit"]');
+      if (btn) {
+        btn.innerText = 'Sent to Developer ✓';
+        setTimeout(() => { btn.innerText = 'Send'; }, 2000);
       }
     }
 
@@ -1688,7 +1832,7 @@
         splash.style.opacity = '0';
         splash.style.pointerEvents = 'none';
         setTimeout(() => splash.classList.add('hidden'), 700);
-      }, 3000);
+      }, 4200);
     }
 
     function saveState() {
@@ -2260,31 +2404,6 @@
       saveState();
       switchMentalSection('vent', document.querySelectorAll('.mental-sec')[0]);
       renderVents(true);
-    }
-
-    // ==================== SUGGESTIONS FUNCTIONS ====================
-    function renderSuggestions(animateFirst = false) {
-      const list = document.getElementById('suggestion-list');
-      list.innerHTML = SUGGESTIONS.map(
-        (s) => `<div class="bg-white/85 rounded-2xl p-3 border border-white flex items-center justify-between gap-2">
-          <p class="text-slate-800">${escapeHtml(s.text)}</p>
-          <span class="text-[10px] font-semibold text-slate-400 shrink-0">${s.time}</span>
-        </div>`
-      ).join('');
-      if (animateFirst && list.firstElementChild) {
-        triggerUploadMotion(list.firstElementChild);
-      }
-    }
-
-    function submitSuggestion(event) {
-      event.preventDefault();
-      const input = document.getElementById('suggestion-input');
-      const val = input.value.trim();
-      if (!val) return;
-      SUGGESTIONS.unshift({ text: val, time: 'Just now' });
-      input.value = '';
-      saveState();
-      renderSuggestions(true);
     }
 
     // ==================== PROFILE FUNCTIONS (WITH UPLOAD MOTION ANIMATION) ====================
