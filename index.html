@@ -104,14 +104,14 @@
       }
     }
 
-    /* Frosted Glass Surfaces */
+    /* Frosted Glass Surfaces — Tighter, cleaner lapat inspired by reference */
     .glass-card {
       background: var(--glass-bg);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--glass-border);
-      border-radius: 26px;
-      box-shadow: 0 10px 28px rgba(26, 29, 36, 0.045);
+      border-radius: 22px;
+      box-shadow: 0 6px 20px rgba(26, 29, 36, 0.04);
       transition: background-color 0.28s ease, border-color 0.28s ease, opacity 0.28s ease;
     }
 
@@ -120,8 +120,8 @@
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
       border: 1px solid rgba(255, 255, 255, 0.95);
-      border-radius: 28px;
-      box-shadow: 0 14px 36px rgba(26, 29, 36, 0.08);
+      border-radius: 24px;
+      box-shadow: 0 10px 26px rgba(26, 29, 36, 0.065);
       transition: background-color 0.28s ease, border-color 0.28s ease, opacity 0.28s ease;
     }
 
@@ -441,29 +441,37 @@
     </div>
 
     <!-- Top Editorial Header -->
-    <header class="px-4 pt-4 pb-2 flex items-center justify-between gap-2 z-20 shrink-0">
-      <div class="min-w-0 flex-1">
-        <div class="flex items-center gap-1.5">
-          <h1 class="text-xl font-bold tracking-tight leading-none text-[#14181F] flex items-center shrink-0">RTu<span class="text-[22px] font-extrabold leading-none ml-0.5 text-[#83AAD5]">+</span></h1>
-          <span class="text-[9.5px] font-semibold px-2 py-0.5 rounded-full bg-white/75 border border-white text-[#14181F] shrink-0">
-            BONI
-          </span>
+    <header class="px-3.5 pt-3 pb-1.5 flex items-center justify-between gap-2 z-20 shrink-0">
+      <div class="flex items-center gap-1.5 min-w-0">
+        <div>
+          <div class="flex items-center gap-1.5">
+            <h1 class="text-lg font-bold tracking-tight leading-none text-[#14181F] flex items-center shrink-0">RTu<span class="text-[20px] font-extrabold leading-none ml-0.5 text-[#83AAD5]">+</span></h1>
+            <span class="text-[9px] font-semibold px-2 py-0.5 rounded-full bg-white/80 border border-white text-[#14181F] shrink-0">
+              BONI
+            </span>
+          </div>
+          <p class="text-[10px] font-semibold text-slate-600 mt-0.5 flex items-center gap-1 leading-none">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#83AAD5] inline-block shrink-0"></span>
+            <span>158 students active</span>
+          </p>
         </div>
-        <p class="text-[10px] text-slate-700 mt-1 flex items-center gap-1.5 truncate">
-          <span class="w-1.5 h-1.5 rounded-full bg-sky-500 inline-block shrink-0"></span>
-          <span id="header-pulse-text" class="truncate">158 students active</span>
-        </p>
       </div>
-
-      <!-- Editorial Nav Pills + Top-Right Settings Gear: Home · About · Goals · App · ⚙ -->
-      <div class="flex items-center gap-0.5 bg-white/65 backdrop-blur-md px-1.5 py-1 rounded-full border border-white/85 shadow-sm shrink-0">
-        <button onclick="switchTab('map')" class="pill-btn px-2 py-1 text-[9.5px] font-bold text-slate-900 shadow-xs"
-                style="background: linear-gradient(135deg, #FEFFB9 0%, #83AAD5 100%);">Home</button>
-        <button onclick="openTeamModal()" class="pill-btn px-1.5 py-1 text-[9.5px] font-medium text-slate-800 hover:bg-white/80">About</button>
-        <button onclick="openInfoModal('goals')" class="pill-btn px-1.5 py-1 text-[9.5px] font-medium text-slate-800 hover:bg-white/80">Goals</button>
-        <button onclick="openInstallModal()" class="pill-btn px-1.5 py-1 text-[9.5px] font-medium text-slate-800 hover:bg-white/80">App</button>
+      <!-- Clean Top Utility Pills: Home · About · Goals · App · ⚙ -->
+      <div class="flex items-center gap-0.5 bg-white/75 backdrop-blur-md px-1.5 py-1 rounded-full border border-white/90 shadow-2xs shrink-0">
+        <button onclick="switchTab('map')" aria-label="Home" title="Home (Map)"
+                class="pill-btn px-2.5 py-1 text-[10px] font-bold text-[#14181F] flex items-center gap-1 border border-white shadow-2xs hover:opacity-90"
+                style="background: linear-gradient(135deg, #FEFFB9 0%, #83AAD5 100%);">
+          <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5"></path>
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
+          </svg>
+          <span>Home</span>
+        </button>
+        <button onclick="openTeamModal()" class="pill-btn px-2 py-1 text-[10px] font-semibold text-slate-800 hover:bg-white/90">About</button>
+        <button onclick="openInfoModal('goals')" class="pill-btn px-2 py-1 text-[10px] font-semibold text-slate-800 hover:bg-white/90">Goals</button>
+        <button onclick="openInstallModal()" class="pill-btn px-2 py-1 text-[10px] font-semibold text-slate-800 hover:bg-white/90">App</button>
         <button onclick="openModal('modal-settings')" aria-label="Settings" title="Settings"
-                class="pill-btn w-6 h-6 flex items-center justify-center text-slate-800 hover:bg-white/80 ml-0.5">
+                class="pill-btn w-6 h-6 flex items-center justify-center text-slate-800 hover:bg-white/90">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3"></circle>
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
@@ -473,61 +481,60 @@
     </header>
 
     <!-- Scrollable Screen Viewport -->
-    <main id="screen-container" class="flex-1 overflow-y-auto no-scrollbar px-4 pb-28 pt-1 space-y-3.5">
+    <main id="screen-container" class="flex-1 overflow-y-auto no-scrollbar px-3.5 pb-24 pt-1 space-y-2.5">
 
       <!-- ==================== TAB 1: MAP ==================== -->
-      <section id="tab-map" class="space-y-3.5 slide-fade-in">
+      <section id="tab-map" class="space-y-2.5 slide-fade-in">
         <!-- Live Campus Status Ticker -->
-        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5" id="map-status-pills">
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="map-status-pills">
           <!-- Populated by JS -->
         </div>
 
         <!-- Interactive RTU - Boni Campus Map Card -->
-        <div class="glass-card p-3.5 relative overflow-hidden">
-          <div class="flex items-center justify-between mb-2 px-1 gap-2">
+        <div class="glass-card p-3 relative overflow-hidden">
+          <div class="flex items-center justify-between mb-1.5 px-0.5 gap-2">
             <div class="min-w-0">
-              <span class="text-[10px] uppercase tracking-wider font-semibold text-slate-600">Boni Campus Map · B1–B8 &amp; SNAGAH</span>
+              <span class="text-[9.5px] uppercase tracking-wider font-semibold text-slate-600">Boni Campus Map · B1–B8 &amp; SNAGAH</span>
               <h2 class="text-sm font-bold text-slate-900 truncate" id="map-selected-title">B2 · Main Building (MAB)</h2>
             </div>
           </div>
 
           <!-- Cohesive Blue & Yellow RTU Campus Map Canvas -->
-          <div class="relative w-full h-64 rounded-[22px] overflow-hidden border border-white/90 shadow-inner"
+          <div class="relative w-full h-56 rounded-[18px] overflow-hidden border border-white/90 shadow-inner"
                style="background: linear-gradient(155deg, rgba(131,170,213,0.34) 0%, rgba(255,255,255,0.82) 52%, rgba(254,255,185,0.52) 100%);">
 
             <svg id="campus-svg" viewBox="0 0 360 250" class="w-full h-full relative z-0">
               <defs>
                 <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
-                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(131,170,213,0.24)" stroke-width="0.9"/>
+                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(131,170,213,0.20)" stroke-width="0.9"/>
                 </pattern>
               </defs>
               <rect width="360" height="250" fill="url(#grid)" />
 
               <!-- Campus Perimeter Fence -->
-              <rect x="18" y="16" width="324" height="200" rx="18" fill="rgba(255,255,255,0.45)" stroke="#83AAD5" stroke-width="2" stroke-dasharray="10 4"/>
+              <rect x="18" y="16" width="324" height="196" rx="18" fill="rgba(255,255,255,0.52)" stroke="#83AAD5" stroke-width="1.8" stroke-dasharray="9 4"/>
 
               <!-- Gate Labels -->
-              <rect x="6" y="96" width="36" height="22" rx="8" fill="#83AAD5" stroke="#FFFFFF" stroke-width="1"/>
-              <text x="24" y="106" text-anchor="middle" font-size="6" font-weight="700" fill="#FFFFFF">EXIT</text>
-              <text x="24" y="113" text-anchor="middle" font-size="6" font-weight="700" fill="#FEFFB9">GATE 4</text>
+              <rect x="6" y="96" width="34" height="20" rx="8" fill="#83AAD5" stroke="#FFFFFF" stroke-width="1"/>
+              <text x="23" y="105" text-anchor="middle" font-size="5.5" font-weight="700" fill="#FFFFFF">EXIT</text>
+              <text x="23" y="112" text-anchor="middle" font-size="5.8" font-weight="700" fill="#FEFFB9">GATE 4</text>
 
-              <rect x="318" y="42" width="36" height="22" rx="8" fill="#83AAD5" stroke="#FFFFFF" stroke-width="1"/>
-              <text x="336" y="52" text-anchor="middle" font-size="6" font-weight="700" fill="#FFFFFF">EXIT</text>
-              <text x="336" y="59" text-anchor="middle" font-size="6" font-weight="700" fill="#FEFFB9">GATE 5</text>
+              <rect x="320" y="42" width="34" height="20" rx="8" fill="#83AAD5" stroke="#FFFFFF" stroke-width="1"/>
+              <text x="337" y="51" text-anchor="middle" font-size="5.5" font-weight="700" fill="#FFFFFF">EXIT</text>
+              <text x="337" y="58" text-anchor="middle" font-size="5.8" font-weight="700" fill="#FEFFB9">GATE 5</text>
 
               <!-- Boni Avenue & Main Entrance -->
-              <rect x="0" y="224" width="360" height="26" fill="rgba(131,170,213,0.32)"/>
-              <rect x="122" y="208" width="116" height="15" rx="7.5" fill="#14181F"/>
-              <text x="180" y="218" text-anchor="middle" font-size="7" font-weight="700" fill="#FEFFB9" letter-spacing="0.8">MAIN ENTRANCE · BONI AVE</text>
+              <rect x="0" y="225" width="360" height="25" fill="rgba(131,170,213,0.28)"/>
+              <rect x="120" y="208" width="120" height="14" rx="7" fill="#14181F"/>
+              <text x="180" y="217.5" text-anchor="middle" font-size="6.4" font-weight="700" fill="#FEFFB9" letter-spacing="0.6">MAIN ENTRANCE · BONI AVE</text>
 
               <!-- Foliage / Campus Trees -->
-              <g fill="rgba(131,170,213,0.48)" stroke="#FFFFFF" stroke-width="1">
-                <circle cx="34" cy="34" r="7"/><circle cx="34" cy="52" r="7"/>
-                <circle cx="158" cy="84" r="6.5"/><circle cx="176" cy="84" r="6.5"/>
-                <circle cx="234" cy="96" r="6.5"/><circle cx="234" cy="114" r="6.5"/>
-                <circle cx="292" cy="70" r="6.5"/><circle cx="312" cy="70" r="6.5"/>
-                <circle cx="34" cy="196" r="7"/><circle cx="66" cy="196" r="7"/>
-                <circle cx="222" cy="196" r="7"/><circle cx="242" cy="196" r="7"/>
+              <g fill="rgba(131,170,213,0.42)" stroke="#FFFFFF" stroke-width="1">
+                <circle cx="34" cy="34" r="6.5"/><circle cx="34" cy="50" r="6.5"/>
+                <circle cx="158" cy="83" r="6"/><circle cx="175" cy="83" r="6"/>
+                <circle cx="235" cy="96" r="6"/><circle cx="235" cy="113" r="6"/>
+                <circle cx="293" cy="70" r="6"/><circle cx="311" cy="70" r="6"/>
+                <circle cx="34" cy="196" r="6.5"/><circle cx="230" cy="196" r="6.5"/>
               </g>
 
               <!-- DORMITORY -->
@@ -543,7 +550,7 @@
               <!-- B7: Lydia M. Profeta Building -->
               <g class="cursor-pointer" onclick="selectPin('b7')">
                 <rect id="bldg-b7" x="110" y="59" width="124" height="15" rx="7" fill="#FEFFB9" stroke="#83AAD5" stroke-width="1.5"/>
-                <text x="172" y="69" text-anchor="middle" font-size="7" font-weight="700" fill="#14181F">B7 · PROFETA</text>
+                <text x="172" y="69" text-anchor="middle" font-size="6.8" font-weight="700" fill="#14181F">B7 · PROFETA</text>
               </g>
 
               <!-- B4: Laboratory Building -->
@@ -560,12 +567,12 @@
 
               <!-- UNIVERSITY QUADRANGLE & STAGE -->
               <g class="cursor-pointer" onclick="selectPin('quad')">
-                <rect id="bldg-quad" x="132" y="93" width="76" height="40" rx="10" fill="#83AAD5" stroke="#FFFFFF" stroke-width="1.6"/>
-                <line x1="170" y1="93" x2="170" y2="133" stroke="#FEFFB9" stroke-width="1"/>
-                <circle cx="170" cy="113" r="8" fill="none" stroke="#FEFFB9" stroke-width="1"/>
-                <text x="170" y="115" text-anchor="middle" font-size="6.2" font-weight="700" fill="#FFFFFF">QUADRANGLE</text>
-                <rect x="155" y="135" width="30" height="8" rx="4" fill="#14181F"/>
-                <text x="170" y="141" text-anchor="middle" font-size="5" font-weight="700" fill="#FEFFB9">STAGE</text>
+                <rect id="bldg-quad" x="132" y="92" width="76" height="38" rx="10" fill="#83AAD5" stroke="#FFFFFF" stroke-width="1.5"/>
+                <line x1="170" y1="92" x2="170" y2="130" stroke="#FEFFB9" stroke-width="1"/>
+                <circle cx="170" cy="111" r="7.5" fill="none" stroke="#FEFFB9" stroke-width="1"/>
+                <text x="170" y="113" text-anchor="middle" font-size="6" font-weight="700" fill="#FFFFFF">QUADRANGLE</text>
+                <rect x="155" y="132" width="30" height="7.5" rx="3.75" fill="#14181F"/>
+                <text x="170" y="137.5" text-anchor="middle" font-size="4.8" font-weight="700" fill="#FEFFB9">STAGE</text>
               </g>
 
               <!-- B8: Research & Development Building -->
@@ -577,37 +584,37 @@
               <!-- SNAGAH (TED) -->
               <g class="cursor-pointer" onclick="selectPin('snagah')">
                 <rect id="bldg-snagah" x="288" y="26" width="28" height="28" rx="8" fill="#83AAD5" stroke="#FFFFFF" stroke-width="1.5"/>
-                <text x="302" y="40" text-anchor="middle" font-size="5.6" font-weight="700" fill="#FFFFFF">SNAGAH</text>
-                <text x="302" y="47" text-anchor="middle" font-size="5" font-weight="700" fill="#FEFFB9">(TED)</text>
+                <text x="302" y="40" text-anchor="middle" font-size="5.5" font-weight="700" fill="#FFFFFF">SNAGAH</text>
+                <text x="302" y="47" text-anchor="middle" font-size="4.8" font-weight="700" fill="#FEFFB9">(TED)</text>
               </g>
 
               <!-- B3: Old Building (OB) -->
               <g class="cursor-pointer" onclick="selectPin('b3')">
-                <path id="bldg-b3" d="M 244 76 H 258 V 158 H 44 V 145 H 244 Z" fill="#FEFFB9" stroke="#83AAD5" stroke-width="1.5"/>
-                <text x="132" y="154" text-anchor="middle" font-size="7" font-weight="700" fill="#14181F">B3 · OLD BUILDING (OB)</text>
+                <path id="bldg-b3" d="M 244 76 H 258 V 156 H 44 V 144 H 244 Z" fill="#FEFFB9" stroke="#83AAD5" stroke-width="1.5"/>
+                <text x="124" y="152.5" text-anchor="middle" font-size="6.6" font-weight="700" fill="#14181F">B3 · OLD BUILDING (OB)</text>
               </g>
 
               <!-- PROMENADE Strip -->
-              <text x="142" y="166" text-anchor="middle" font-size="6.2" font-weight="700" fill="#475569" letter-spacing="2.2">PROMENADE</text>
-              <text x="48" y="167" text-anchor="middle" font-size="5.5" font-weight="700" fill="#475569">KIOSK</text>
+              <text x="142" y="164" text-anchor="middle" font-size="6" font-weight="700" fill="#475569" letter-spacing="2">PROMENADE</text>
+              <text x="48" y="165" text-anchor="middle" font-size="5.2" font-weight="700" fill="#475569">KIOSK</text>
 
               <!-- UNIVERSITY GYMNASIUM -->
               <g class="cursor-pointer" onclick="selectPin('gym')">
-                <rect id="bldg-gym" x="62" y="168" width="42" height="42" rx="10" fill="#83AAD5" stroke="#FFFFFF" stroke-width="1.5"/>
-                <text x="83" y="188" text-anchor="middle" font-size="6" font-weight="700" fill="#FFFFFF">UNIV.</text>
-                <text x="83" y="196" text-anchor="middle" font-size="6" font-weight="700" fill="#FEFFB9">GYM</text>
+                <rect id="bldg-gym" x="62" y="168" width="42" height="38" rx="10" fill="#83AAD5" stroke="#FFFFFF" stroke-width="1.5"/>
+                <text x="83" y="186" text-anchor="middle" font-size="5.8" font-weight="700" fill="#FFFFFF">UNIV.</text>
+                <text x="83" y="194" text-anchor="middle" font-size="5.8" font-weight="700" fill="#FEFFB9">GYM</text>
               </g>
 
               <!-- B2: Main Building (MAB) -->
               <g class="cursor-pointer" onclick="selectPin('b2')">
-                <path id="bldg-b2" d="M 124 170 H 258 V 210 H 244 V 182 H 124 Z" fill="#FEFFB9" stroke="#14181F" stroke-width="1.6"/>
-                <text x="184" y="178.5" text-anchor="middle" font-size="6.8" font-weight="700" fill="#14181F">B2 · MAIN BUILDING (MAB)</text>
+                <path id="bldg-b2" d="M 124 169 H 258 V 206 H 244 V 180 H 124 Z" fill="#FEFFB9" stroke="#14181F" stroke-width="1.5"/>
+                <text x="192" y="176.5" text-anchor="middle" font-size="6.2" font-weight="700" fill="#14181F">B2 · MAIN BLDG (MAB)</text>
               </g>
 
               <!-- B1: Wellness & Health Bldg -->
               <g class="cursor-pointer" onclick="selectPin('b1')">
-                <rect id="bldg-b1" x="112" y="187" width="96" height="18" rx="7" fill="#FEFFB9" stroke="#83AAD5" stroke-width="1.5"/>
-                <text x="160" y="198.5" text-anchor="middle" font-size="6.8" font-weight="700" fill="#14181F">B1 · WELLNESS</text>
+                <rect id="bldg-b1" x="112" y="185" width="96" height="17" rx="7" fill="#FEFFB9" stroke="#83AAD5" stroke-width="1.5"/>
+                <text x="160" y="196" text-anchor="middle" font-size="6.4" font-weight="700" fill="#14181F">B1 · WELLNESS</text>
               </g>
 
               <!-- Navigation Path -->
@@ -615,48 +622,48 @@
 
               <!-- YOU Marker on Promenade -->
               <g>
-                <circle cx="170" cy="163" r="8" fill="rgba(131,170,213,0.35)" />
-                <circle cx="170" cy="163" r="5.5" fill="#14181F" stroke="#FEFFB9" stroke-width="2"/>
-                <rect x="155" y="146" width="30" height="12" rx="6" fill="#14181F"/>
-                <text x="170" y="154" text-anchor="middle" font-size="6.5" font-weight="700" fill="#FEFFB9">YOU</text>
+                <circle cx="170" cy="163" r="7.5" fill="rgba(131,170,213,0.35)" />
+                <circle cx="170" cy="163" r="5" fill="#14181F" stroke="#FEFFB9" stroke-width="2"/>
+                <rect x="206" y="156" width="28" height="11" rx="5.5" fill="#14181F"/>
+                <text x="220" y="163.8" text-anchor="middle" font-size="6" font-weight="700" fill="#FEFFB9">YOU</text>
               </g>
             </svg>
           </div>
 
           <!-- Quick Building Legend Chips -->
-          <div class="flex gap-1.5 overflow-x-auto no-scrollbar mt-2.5">
-            <button onclick="selectPin('b2')" class="pin-chip pill-btn px-3 py-1.5 text-xs font-semibold bg-slate-900 text-white shrink-0" data-pin="b2">B2 · MAB</button>
-            <button onclick="selectPin('b1')" class="pin-chip pill-btn px-3 py-1.5 text-xs font-medium bg-white/75 text-slate-800 shrink-0" data-pin="b1">B1 · Wellness</button>
-            <button onclick="selectPin('b3')" class="pin-chip pill-btn px-3 py-1.5 text-xs font-medium bg-white/75 text-slate-800 shrink-0" data-pin="b3">B3 · Old Bldg</button>
-            <button onclick="selectPin('b6')" class="pin-chip pill-btn px-3 py-1.5 text-xs font-medium bg-white/75 text-slate-800 shrink-0" data-pin="b6">B6 · Library</button>
-            <button onclick="selectPin('snagah')" class="pin-chip pill-btn px-3 py-1.5 text-xs font-medium bg-white/75 text-slate-800 shrink-0" data-pin="snagah">SNAGAH</button>
-            <button onclick="selectPin('quad')" class="pin-chip pill-btn px-3 py-1.5 text-xs font-medium bg-white/75 text-slate-800 shrink-0" data-pin="quad">Quadrangle</button>
-            <button onclick="selectPin('gym')" class="pin-chip pill-btn px-3 py-1.5 text-xs font-medium bg-white/75 text-slate-800 shrink-0" data-pin="gym">Gymnasium</button>
-            <button onclick="selectPin('b7')" class="pin-chip pill-btn px-3 py-1.5 text-xs font-medium bg-white/75 text-slate-800 shrink-0" data-pin="b7">B7 · Profeta</button>
-            <button onclick="selectPin('b4')" class="pin-chip pill-btn px-3 py-1.5 text-xs font-medium bg-white/75 text-slate-800 shrink-0" data-pin="b4">B4 · Lab</button>
-            <button onclick="selectPin('b5')" class="pin-chip pill-btn px-3 py-1.5 text-xs font-medium bg-white/75 text-slate-800 shrink-0" data-pin="b5">B5 · Estolas</button>
-            <button onclick="selectPin('b8')" class="pin-chip pill-btn px-3 py-1.5 text-xs font-medium bg-white/75 text-slate-800 shrink-0" data-pin="b8">B8 · R&amp;D</button>
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar mt-2">
+            <button onclick="selectPin('b2')" class="pin-chip pill-btn px-2.5 py-1 text-[11px] font-semibold bg-slate-900 text-white shrink-0" data-pin="b2">B2 · MAB</button>
+            <button onclick="selectPin('b1')" class="pin-chip pill-btn px-2.5 py-1 text-[11px] font-medium bg-white/75 text-slate-800 shrink-0" data-pin="b1">B1 · Wellness</button>
+            <button onclick="selectPin('b3')" class="pin-chip pill-btn px-2.5 py-1 text-[11px] font-medium bg-white/75 text-slate-800 shrink-0" data-pin="b3">B3 · Old Bldg</button>
+            <button onclick="selectPin('b6')" class="pin-chip pill-btn px-2.5 py-1 text-[11px] font-medium bg-white/75 text-slate-800 shrink-0" data-pin="b6">B6 · Library</button>
+            <button onclick="selectPin('snagah')" class="pin-chip pill-btn px-2.5 py-1 text-[11px] font-medium bg-white/75 text-slate-800 shrink-0" data-pin="snagah">SNAGAH</button>
+            <button onclick="selectPin('quad')" class="pin-chip pill-btn px-2.5 py-1 text-[11px] font-medium bg-white/75 text-slate-800 shrink-0" data-pin="quad">Quadrangle</button>
+            <button onclick="selectPin('gym')" class="pin-chip pill-btn px-2.5 py-1 text-[11px] font-medium bg-white/75 text-slate-800 shrink-0" data-pin="gym">Gymnasium</button>
+            <button onclick="selectPin('b7')" class="pin-chip pill-btn px-2.5 py-1 text-[11px] font-medium bg-white/75 text-slate-800 shrink-0" data-pin="b7">B7 · Profeta</button>
+            <button onclick="selectPin('b4')" class="pin-chip pill-btn px-2.5 py-1 text-[11px] font-medium bg-white/75 text-slate-800 shrink-0" data-pin="b4">B4 · Lab</button>
+            <button onclick="selectPin('b5')" class="pin-chip pill-btn px-2.5 py-1 text-[11px] font-medium bg-white/75 text-slate-800 shrink-0" data-pin="b5">B5 · Estolas</button>
+            <button onclick="selectPin('b8')" class="pin-chip pill-btn px-2.5 py-1 text-[11px] font-medium bg-white/75 text-slate-800 shrink-0" data-pin="b8">B8 · R&amp;D</button>
           </div>
         </div>
 
         <!-- Upcoming Class / Place on Map Card -->
-        <div class="glass-strong p-4 space-y-3">
+        <div class="glass-strong p-3.5 space-y-2.5">
           <div class="flex items-start justify-between gap-2">
             <div>
-              <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-1 text-slate-900"
+              <span class="inline-block text-[9.5px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full mb-1 text-slate-900"
                     style="background: #FEFFB9; border: 1px solid rgba(20,24,31,0.12);">
                 Place on Map · Upcoming Class
               </span>
-              <h3 class="text-base font-bold text-slate-900" id="place-card-name">B2 · Main Building (MAB) — Rm 402</h3>
-              <p class="text-xs text-slate-600 mt-0.5" id="place-card-meta">4th Floor, Left Wing · Registrar &amp; Admin · 2F CR Bidet OK</p>
+              <h3 class="text-sm font-bold text-slate-900" id="place-card-name">B2 · Main Building (MAB) — Rm 402</h3>
+              <p class="text-[11px] text-slate-600 mt-0.5" id="place-card-meta">4th Floor, Left Wing · Registrar &amp; Admin · 2F CR Bidet OK</p>
             </div>
             <div class="text-right shrink-0">
               <span class="text-xs font-bold text-slate-900" id="place-card-eta">1 min walk</span>
-              <p class="text-[11px] text-slate-500" id="place-card-dist">65 meters</p>
+              <p class="text-[10.5px] text-slate-500" id="place-card-dist">65 meters</p>
             </div>
           </div>
 
-          <div id="navigation-steps" class="hidden rounded-2xl bg-white/75 p-3 border border-white text-xs text-slate-700 space-y-1.5 slide-fade-in">
+          <div id="navigation-steps" class="hidden rounded-2xl bg-white/75 p-2.5 border border-white text-xs text-slate-700 space-y-1 slide-fade-in">
             <div class="font-bold text-slate-900 flex items-center justify-between">
               <span>Live Route Active</span>
               <button onclick="stopNavigation()" class="text-[11px] underline text-slate-500">End</button>
@@ -664,11 +671,11 @@
             <p id="nav-step-text">1. From Promenade, step south into B2 (Main Building / MAB).<br>2. Take West Stairs or Elevator to 4th Floor → Room 402.</p>
           </div>
 
-          <div class="grid grid-cols-2 gap-2.5 pt-0.5">
-            <button onclick="triggerNavigation()" class="pill-btn py-3 px-4 bg-slate-900 text-white font-semibold text-xs flex items-center justify-center gap-1.5 shadow-sm">
+          <div class="grid grid-cols-2 gap-2 pt-0.5">
+            <button onclick="triggerNavigation()" class="pill-btn py-2.5 px-3.5 bg-slate-900 text-white font-semibold text-xs flex items-center justify-center gap-1.5 shadow-2xs">
               <span>Navigate</span>
             </button>
-            <button onclick="openStatusModal()" class="pill-btn py-3 px-4 font-semibold text-xs text-slate-900 flex items-center justify-center gap-1.5 border border-white"
+            <button onclick="openStatusModal()" class="pill-btn py-2.5 px-3.5 font-semibold text-xs text-slate-900 flex items-center justify-center gap-1.5 border border-white"
                     style="background: linear-gradient(135deg, #FEFFB9 0%, #83AAD5 100%);">
               <span>Status</span>
             </button>
@@ -676,27 +683,27 @@
         </div>
 
         <!-- Campus Weather Update Card -->
-        <div class="glass-card p-4 space-y-2.5" id="weather-card">
+        <div class="glass-card p-3.5 space-y-2" id="weather-card">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Boni Campus Weather</span>
-              <h3 class="text-sm font-bold text-slate-900 mt-0.5" id="weather-condition">Partly Cloudy · 31°C</h3>
+              <span class="text-[9.5px] font-bold uppercase tracking-wider text-slate-600">Boni Campus Weather</span>
+              <h3 class="text-xs font-bold text-slate-900 mt-0.5" id="weather-condition">Partly Cloudy · 31°C</h3>
             </div>
-            <button type="button" onclick="cycleCampusWeather()" class="pill-btn px-3 py-1 text-[10.5px] font-bold text-slate-900 border border-white shrink-0" style="background:#FEFFB9;">
+            <button type="button" onclick="cycleCampusWeather()" class="pill-btn px-2.5 py-1 text-[10px] font-bold text-slate-900 border border-white shrink-0" style="background:#FEFFB9;">
               Refresh
             </button>
           </div>
-          <div class="grid grid-cols-3 gap-1.5 text-center text-[10.5px]">
-            <div class="bg-white/80 rounded-2xl py-2 px-2 border border-white">
-              <span class="text-slate-500 block text-[9.5px]">Feels Like</span>
+          <div class="grid grid-cols-3 gap-1.5 text-center text-[10px]">
+            <div class="bg-white/80 rounded-xl py-1.5 px-2 border border-white">
+              <span class="text-slate-500 block text-[9px]">Feels Like</span>
               <strong class="text-slate-900 font-bold" id="weather-feels">34°C</strong>
             </div>
-            <div class="bg-white/80 rounded-2xl py-2 px-2 border border-white">
-              <span class="text-slate-500 block text-[9.5px]">Rain Chance</span>
+            <div class="bg-white/80 rounded-xl py-1.5 px-2 border border-white">
+              <span class="text-slate-500 block text-[9px]">Rain Chance</span>
               <strong class="text-slate-900 font-bold" id="weather-rain">20%</strong>
             </div>
-            <div class="bg-white/80 rounded-2xl py-2 px-2 border border-white">
-              <span class="text-slate-500 block text-[9.5px]">Campus Tip</span>
+            <div class="bg-white/80 rounded-xl py-1.5 px-2 border border-white">
+              <span class="text-slate-500 block text-[9px]">Campus Tip</span>
               <strong class="text-slate-900 font-bold" id="weather-tip">B3 Shade</strong>
             </div>
           </div>
@@ -704,41 +711,41 @@
       </section>
 
       <!-- ==================== TAB 2: MATCH ==================== -->
-      <section id="tab-match" class="hidden space-y-3.5 slide-fade-in">
-        <div class="glass-card p-4 space-y-3.5">
+      <section id="tab-match" class="hidden space-y-4 slide-fade-in">
+        <div class="glass-card p-4 space-y-4">
           <div class="flex items-center justify-between">
             <div>
-              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Peer-to-Peer Campus Discovery</span>
-              <h2 class="text-lg font-bold tracking-tight text-slate-900">RTu+ Match</h2>
+              <span class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">Peer Discovery</span>
+              <h2 class="text-lg font-extrabold tracking-tight text-slate-900 mt-0.5">RTu+ Match</h2>
             </div>
-            <span class="text-[10.5px] font-bold px-2.5 py-1 rounded-full text-slate-900 border border-white" style="background-color: #FEFFB9;">
+            <span class="text-[10px] font-bold px-2.5 py-1 rounded-full text-slate-900 border border-white" style="background-color: #FEFFB9;">
               RTU Verified
             </span>
           </div>
 
-          <div id="match-filters" class="space-y-2.5"></div>
+          <div id="match-filters" class="space-y-3 bg-white/45 rounded-2xl p-3 border border-white/80"></div>
 
           <div>
-            <p class="text-[11px] font-bold text-slate-700 mb-1.5">Vacant Block Intent</p>
-            <div class="grid grid-cols-3 gap-1.5" id="match-mode-chips">
+            <p class="text-[11px] font-bold text-slate-700 mb-2">Vacant Block Intent</p>
+            <div class="grid grid-cols-3 gap-2" id="match-mode-chips">
               <button onclick="setMatchMode('Study Sprint', this)" class="match-mode pill-btn py-2 px-2 text-[11px] font-bold text-slate-900 border border-white text-center" style="background:#83AAD5;">Study Sprint</button>
-              <button onclick="setMatchMode('Pasabay / Split', this)" class="match-mode pill-btn py-2 px-2 text-[11px] font-semibold bg-white/80 text-slate-900 border border-white text-center">Pasabay / Split</button>
-              <button onclick="setMatchMode('₱0 Tambay', this)" class="match-mode pill-btn py-2 px-2 text-[11px] font-semibold bg-white/80 text-slate-900 border border-white text-center">₱0 Tambay</button>
+              <button onclick="setMatchMode('Pasabay / Split', this)" class="match-mode pill-btn py-2 px-2 text-[11px] font-semibold bg-white/85 text-slate-900 border border-white text-center">Pasabay / Split</button>
+              <button onclick="setMatchMode('₱0 Tambay', this)" class="match-mode pill-btn py-2 px-2 text-[11px] font-semibold bg-white/85 text-slate-900 border border-white text-center">₱0 Tambay</button>
             </div>
           </div>
 
           <div id="match-stage" class="rounded-[24px] p-5 text-center border border-white relative overflow-hidden"
-               style="background: linear-gradient(155deg, rgba(254, 255, 185, 0.65), rgba(131, 170, 213, 0.45));">
+               style="background: linear-gradient(155deg, rgba(254, 255, 185, 0.62), rgba(131, 170, 213, 0.40));">
             <div id="match-idle" class="space-y-3 py-2 fade-in">
-              <div class="w-16 h-16 mx-auto rounded-full flex items-center justify-center shadow-sm text-xl font-bold text-slate-900"
+              <div class="w-14 h-14 mx-auto rounded-full flex items-center justify-center shadow-2xs text-xl font-bold text-slate-900"
                    style="background: linear-gradient(135deg, #FEFFB9, #83AAD5); border: 2px solid #FFFFFF;">
                 +
               </div>
               <div>
-                <h3 class="text-sm font-bold text-slate-900">Ready to pair for your vacant block?</h3>
-                <p class="text-xs text-slate-700 mt-1">Safe public campus meetups only.</p>
+                <h3 class="text-sm font-extrabold text-slate-900">Ready to pair for your vacant block?</h3>
+                <p class="text-xs text-slate-600 mt-1">Safe public campus meetups only.</p>
               </div>
-              <button onclick="startFindMatch()" class="pill-btn px-6 py-3 bg-slate-900 text-white text-xs font-bold shadow-sm">
+              <button onclick="startFindMatch()" class="pill-btn px-6 py-2.5 bg-slate-900 text-white text-xs font-bold shadow-2xs">
                 Find Match
               </button>
               <p id="match-empty-msg" class="hidden text-[11px] font-semibold text-slate-800 pt-1">
@@ -747,8 +754,8 @@
             </div>
 
             <div id="match-scanning" class="hidden space-y-3 py-4 fade-in">
-              <div class="w-16 h-16 mx-auto rounded-full border-2 border-dashed border-slate-900 flex items-center justify-center radar-ring">
-                <div class="w-8 h-8 rounded-full" style="background-color: #FEFFB9;"></div>
+              <div class="w-14 h-14 mx-auto rounded-full border-2 border-dashed border-slate-900 flex items-center justify-center radar-ring">
+                <div class="w-7 h-7 rounded-full" style="background-color: #FEFFB9;"></div>
               </div>
               <p class="text-sm font-bold text-slate-900">Scanning Boni Campus...</p>
               <p class="text-xs text-slate-700" id="match-scan-sub">Filtering: All · Study Sprint</p>
@@ -757,7 +764,7 @@
             <div id="match-connected" class="hidden text-left space-y-3 slide-fade-in">
               <div class="flex items-center justify-between bg-white/90 rounded-2xl p-3 border border-white">
                 <div>
-                  <span class="text-[10px] font-bold uppercase tracking-wider text-slate-900 px-2 py-0.5 rounded-full" style="background-color: #FEFFB9;">Connected</span>
+                  <span class="text-[9.5px] font-bold uppercase tracking-wider text-slate-900 px-2 py-0.5 rounded-full" style="background-color: #FEFFB9;">Connected</span>
                   <h4 class="text-sm font-bold text-slate-900 mt-1" id="peer-name">1st Yr BS Psychology · CAS</h4>
                   <p class="text-[11px] text-slate-600" id="peer-meta">Spot: B6 Library 2F · Vacant until 3:00 PM</p>
                 </div>
@@ -784,55 +791,55 @@
       </section>
 
       <!-- ==================== TAB 3: TRADE ==================== -->
-      <section id="tab-trade" class="hidden space-y-3 slide-fade-in">
-        <div class="flex items-center justify-between px-1">
+      <section id="tab-trade" class="hidden space-y-3.5 slide-fade-in">
+        <div class="flex items-center justify-between px-0.5">
           <div>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Circular Campus Exchange</span>
-            <h2 class="text-lg font-bold tracking-tight text-slate-900">RTu+ Trade</h2>
+            <span class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">Circular Exchange</span>
+            <h2 class="text-lg font-extrabold tracking-tight text-slate-900 mt-0.5">RTu+ Trade</h2>
           </div>
-          <button onclick="openModal('modal-trade')" class="pill-btn px-3.5 py-2 bg-slate-900 text-white text-xs font-bold shadow-xs">
+          <button onclick="openModal('modal-trade')" class="pill-btn px-3.5 py-2 bg-slate-900 text-white text-xs font-bold shadow-2xs">
             + Post Listing
           </button>
         </div>
 
         <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
           <button onclick="filterTrade('All', this)" class="trade-filter pill-btn px-3.5 py-1.5 text-xs font-bold bg-slate-900 text-white shrink-0">All</button>
-          <button onclick="filterTrade('Yes Sign', this)" class="trade-filter pill-btn px-3.5 py-1.5 text-xs font-semibold bg-white/80 text-slate-900 border border-white shrink-0">Yes Sign</button>
-          <button onclick="filterTrade('Buy & Sell', this)" class="trade-filter pill-btn px-3.5 py-1.5 text-xs font-semibold bg-white/80 text-slate-900 border border-white shrink-0">Buy &amp; Sell</button>
-          <button onclick="filterTrade('Barter', this)" class="trade-filter pill-btn px-3.5 py-1.5 text-xs font-semibold bg-white/80 text-slate-900 border border-white shrink-0">Barter</button>
-          <button onclick="filterTrade('Free-Box', this)" class="trade-filter pill-btn px-3.5 py-1.5 text-xs font-semibold bg-white/80 text-slate-900 border border-white shrink-0">Free-Box</button>
+          <button onclick="filterTrade('Yes Sign', this)" class="trade-filter pill-btn px-3.5 py-1.5 text-xs font-semibold bg-white/85 text-slate-900 border border-white shrink-0">Yes Sign</button>
+          <button onclick="filterTrade('Buy & Sell', this)" class="trade-filter pill-btn px-3.5 py-1.5 text-xs font-semibold bg-white/85 text-slate-900 border border-white shrink-0">Buy &amp; Sell</button>
+          <button onclick="filterTrade('Barter', this)" class="trade-filter pill-btn px-3.5 py-1.5 text-xs font-semibold bg-white/85 text-slate-900 border border-white shrink-0">Barter</button>
+          <button onclick="filterTrade('Free-Box', this)" class="trade-filter pill-btn px-3.5 py-1.5 text-xs font-semibold bg-white/85 text-slate-900 border border-white shrink-0">Free-Box</button>
         </div>
 
         <div class="masonry-grid" id="trade-masonry"></div>
       </section>
 
       <!-- ==================== TAB 4: COMMUNITY ==================== -->
-      <section id="tab-community" class="hidden space-y-3 slide-fade-in">
-        <div class="px-1">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Digital Civic Commons</span>
-          <h2 class="text-lg font-bold tracking-tight text-slate-900">Campus Community</h2>
+      <section id="tab-community" class="hidden space-y-3.5 slide-fade-in">
+        <div class="px-0.5">
+          <span class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">Civic Commons</span>
+          <h2 class="text-lg font-extrabold tracking-tight text-slate-900 mt-0.5">Campus Community</h2>
         </div>
 
-        <div id="comm-filters" class="space-y-2.5"></div>
+        <div class="glass-card p-3.5">
+          <div id="comm-filters" class="space-y-3"></div>
+        </div>
         <div id="comm-permits" class="space-y-2.5"></div>
       </section>
 
       <!-- ==================== TAB 5: MENTAL HELP ==================== -->
-      <section id="tab-mental" class="hidden space-y-3 slide-fade-in">
+      <section id="tab-mental" class="hidden space-y-3.5 slide-fade-in">
         <div class="glass-strong p-4 flex items-center justify-between gap-3"
              style="background: linear-gradient(135deg, rgba(254, 255, 185, 0.72), rgba(131, 170, 213, 0.35));">
           <div>
-            <div class="flex items-center gap-1.5">
-              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-900 text-white">Anonymous Only</span>
-            </div>
-            <h2 class="text-base font-bold text-slate-900 mt-1">Mental Help &amp; Vent Wall</h2>
+            <span class="text-[9.5px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-900 text-white">Anonymous Only</span>
+            <h2 class="text-base font-extrabold text-slate-900 mt-1.5">Mental Help &amp; Vent Wall</h2>
           </div>
-          <button onclick="openModal('modal-vent')" class="pill-btn px-3.5 py-2.5 bg-slate-900 text-white text-xs font-bold shrink-0 shadow-xs">
+          <button onclick="openModal('modal-vent')" class="pill-btn px-3.5 py-2 bg-slate-900 text-white text-xs font-bold shrink-0 shadow-2xs">
             Add Vent +
           </button>
         </div>
 
-        <div class="grid grid-cols-2 gap-1.5 bg-white/70 p-1.5 rounded-full border border-white">
+        <div class="grid grid-cols-2 gap-1.5 bg-white/75 p-1 rounded-full border border-white">
           <button onclick="switchMentalSection('vent', this)" class="mental-sec pill-btn py-1.5 px-2 text-[11px] font-bold bg-slate-900 text-white">Vent Wall</button>
           <button onclick="switchMentalSection('bigay', this)" class="mental-sec pill-btn py-1.5 px-2 text-[11px] font-semibold text-slate-900">Bigay-daan</button>
         </div>
@@ -848,21 +855,21 @@
       <section id="tab-suggest" class="hidden space-y-3.5 slide-fade-in">
         <div class="glass-strong p-4 space-y-3">
           <div>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Participatory Co-Design</span>
-            <h2 class="text-lg font-bold tracking-tight text-slate-900">Suggestion / Page Feedback</h2>
+            <span class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">Co-Design</span>
+            <h2 class="text-lg font-extrabold tracking-tight text-slate-900 mt-0.5">Suggestion / Page Feedback</h2>
           </div>
 
           <form onsubmit="submitSuggestion(event)" class="space-y-2.5">
             <textarea id="suggestion-input" rows="3" placeholder="Write your suggestion or page feedback..."
                       class="w-full rounded-[22px] bg-white border border-white p-3.5 text-xs focus:outline-none resize-none"></textarea>
-            <button type="submit" class="pill-btn w-full py-3 font-bold text-xs shadow-xs bg-slate-900 text-white">
+            <button type="submit" class="pill-btn w-full py-2.5 font-bold text-xs shadow-2xs bg-slate-900 text-white">
               Send
             </button>
           </form>
         </div>
 
         <div class="glass-card p-4 space-y-2.5">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Direct Contact</span>
+          <span class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">Direct Contact</span>
           <div class="space-y-2 text-xs">
             <div class="flex items-center justify-between bg-white/85 rounded-2xl px-3.5 py-2.5 border border-white">
               <span class="text-slate-600 font-medium">Email</span>
@@ -881,12 +888,10 @@
 
         <div class="glass-card p-4 space-y-2"
              style="background: linear-gradient(135deg, rgba(254, 255, 185, 0.72), rgba(131, 170, 213, 0.35));">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full text-slate-900" style="background:#FEFFB9;">
-              Salamat, RTU!
-            </span>
-          </div>
-          <h3 class="text-sm font-bold text-slate-900 pt-0.5">Thank you for using RTu+!</h3>
+          <span class="inline-block text-[9.5px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full text-slate-900" style="background:#FEFFB9;">
+            Salamat, RTU!
+          </span>
+          <h3 class="text-sm font-extrabold text-slate-900 pt-0.5">Thank you for using RTu+!</h3>
           <p class="text-xs text-slate-700 leading-relaxed">
             Every bug report, room tip, and feature idea helps us build a smoother, zero-cost campus companion for RTU – Boni students. Your input goes straight to the developer inbox.
           </p>
@@ -916,21 +921,21 @@
       </section>
 
       <!-- ==================== TAB 7: PROFILE (VERTICAL CARD + MUSIC + PRIVATE ORGANIZER) ==================== -->
-      <section id="tab-profile" class="hidden space-y-3.5 slide-fade-in">
+      <section id="tab-profile" class="hidden space-y-4 slide-fade-in">
         <div class="glass-strong p-5 flex flex-col items-center text-center space-y-3.5 relative overflow-hidden">
           <div class="w-full flex items-center justify-between">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Student Card</span>
-            <button onclick="toggleEditProfile()" id="edit-profile-btn" class="pill-btn px-3 py-1 text-[11px] font-semibold bg-white/85 border border-white text-slate-800 shadow-xs">
+            <span class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">Student Card</span>
+            <button onclick="toggleEditProfile()" id="edit-profile-btn" class="pill-btn px-3 py-1 text-[11px] font-semibold bg-white/85 border border-white text-slate-800 shadow-2xs">
               Edit Profile
             </button>
           </div>
 
           <div class="relative group">
             <label for="profile-pfp-upload" class="cursor-pointer block">
-              <div id="profile-pfp-circle" class="relative w-28 h-28 rounded-full flex items-center justify-center overflow-hidden border-2 border-white shadow-md"
+              <div id="profile-pfp-circle" class="relative w-24 h-24 rounded-full flex items-center justify-center overflow-hidden border-2 border-white shadow-md"
                    style="background: linear-gradient(135deg, #FEFFB9 0%, #83AAD5 100%);">
                 <img id="profile-pfp-img" src="" alt="Profile Photo" class="hidden w-full h-full object-cover" />
-                <span id="profile-pfp-initials" class="text-2xl font-bold text-slate-900">HM</span>
+                <span id="profile-pfp-initials" class="text-2xl font-extrabold text-slate-900">HM</span>
                 <div id="profile-upload-overlay" class="hidden absolute inset-0 bg-slate-900/45 backdrop-blur-[2px] flex flex-col items-center justify-center text-white">
                   <div class="w-6 h-6 rounded-full border-2 border-white border-t-transparent radar-ring"></div>
                   <span class="text-[9px] font-bold mt-1">Uploading</span>
@@ -943,10 +948,10 @@
             <input id="profile-pfp-upload" type="file" accept="image/*" class="hidden" onchange="handleProfilePfp(event)" />
           </div>
 
-          <div id="profile-display-view" class="w-full space-y-1.5">
-            <h2 class="text-lg font-bold text-slate-900 leading-tight" id="prof-display-name">Heart Mabini</h2>
+          <div id="profile-display-view" class="w-full space-y-1">
+            <h2 class="text-lg font-extrabold text-slate-900 leading-tight" id="prof-display-name">Heart Mabini</h2>
             <p class="text-xs font-semibold text-slate-600" id="prof-display-handle">@hea.nvmb · BS Psychology (CAS-06-101A)</p>
-            <p class="text-xs text-slate-700 max-w-[290px] mx-auto pt-1 leading-relaxed" id="prof-display-bio">
+            <p class="text-xs text-slate-600 max-w-[290px] mx-auto pt-1 leading-relaxed" id="prof-display-bio">
               building rtu+ for boni campus
             </p>
           </div>
@@ -970,12 +975,12 @@
           <div class="w-full rounded-[22px] bg-white/80 border border-white p-3 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0 text-left">
               <button onclick="toggleMusicSpin()" id="music-disc-btn"
-                      class="w-11 h-11 rounded-full shrink-0 flex items-center justify-center border-2 border-white shadow-sm"
+                      class="w-10 h-10 rounded-full shrink-0 flex items-center justify-center border-2 border-white shadow-2xs"
                       style="background: linear-gradient(135deg, #FEFFB9, #83AAD5);">
-                <div class="w-3 h-3 rounded-full bg-slate-900"></div>
+                <div class="w-2.5 h-2.5 rounded-full bg-slate-900"></div>
               </button>
               <div class="min-w-0">
-                <span class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500 block">Campus Rotation</span>
+                <span class="text-[9px] font-bold uppercase tracking-wider text-slate-500 block">Campus Rotation</span>
                 <p class="text-xs font-bold text-slate-900 truncate" id="prof-display-song">Linger</p>
                 <p class="text-[11px] text-slate-600 truncate" id="prof-display-artist">The Cranberries</p>
               </div>
@@ -990,8 +995,8 @@
         <div id="profile-organizer" class="glass-card p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-1.5">
-              <h3 class="text-sm font-bold text-slate-900">Schedule &amp; Task Organizer</h3>
-              <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-white/85 border border-white text-slate-700">Private</span>
+              <h3 class="text-sm font-extrabold text-slate-900">Schedule &amp; Task Organizer</h3>
+              <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-white/85 border border-white text-slate-600">Private</span>
             </div>
             <span id="task-counter" class="text-[11px] font-bold px-2.5 py-1 rounded-full text-slate-900 shrink-0" style="background-color: #FEFFB9;">2/4 Done</span>
           </div>
@@ -1392,6 +1397,29 @@
     let matchMode = 'Study Sprint';
     let tradeFilter = 'All';
 
+    const CAMPUS_WEATHER_STATES = [
+      { condition: 'Partly Cloudy · 31°C', feels: '34°C', rain: '20%', tip: 'B3 Shade' },
+      { condition: 'Breezy & Warm · 32°C', feels: '36°C', rain: '10%', tip: 'B6 Aircon' },
+      { condition: 'Afternoon Drizzle · 28°C', feels: '30°C', rain: '75%', tip: 'Covered Walk' },
+      { condition: 'Bright Sun · 33°C', feels: '37°C', rain: '5%', tip: 'Hydrate · B1' }
+    ];
+    let weatherIndex = 0;
+
+    function cycleCampusWeather() {
+      weatherIndex = (weatherIndex + 1) % CAMPUS_WEATHER_STATES.length;
+      const w = CAMPUS_WEATHER_STATES[weatherIndex];
+      const condEl = document.getElementById('weather-condition');
+      const feelsEl = document.getElementById('weather-feels');
+      const rainEl = document.getElementById('weather-rain');
+      const tipEl = document.getElementById('weather-tip');
+      if (condEl) condEl.innerText = w.condition;
+      if (feelsEl) feelsEl.innerText = w.feels;
+      if (rainEl) rainEl.innerText = w.rain;
+      if (tipEl) tipEl.innerText = w.tip;
+      triggerUploadMotion(document.getElementById('weather-card'), false);
+      playWaterDropSound();
+    }
+
     const STATUS_PILLS = [
       'B2 Registrar: Moderate · ~10m',
       'B6 Library: Aircon OK · 14 seats',
@@ -1548,14 +1576,14 @@
     let darkModeEnabled = false;
     let appZoomScale = 1;
     let audioCtx = null;
-    let iosAudioUnlocked = false;
-
-    // Cozy Minecraft/C418-inspired Procedural Felt Piano & Nature Breeze Engine
-    let bgmTimer = null;
-    let bgmStep = 0;
+    let iosSilentCarrier = null;
+    let iosHtml5AudioPool = [];
+    let bgmLoopAudio = null;
     let bgmMasterGain = null;
-    let breezeNode = null;
+    let bgmTimer = null;
     let jazzCompTimer = null;
+    let breezeNode = null;
+    let bgmStep = 0;
     let jazzBar = 0;
 
     // Prevent iOS Safari pinch-to-zoom & double-tap zoom gestures cleanly
@@ -1608,64 +1636,167 @@
       return URL.createObjectURL(new Blob([buffer], { type: 'audio/wav' }));
     }
 
-    let tapDropWavUrl = null;
-    let pianoNoteWavUrls = [];
+    // Create a seamless looping jazz chord & melody WAV track for reliable HTML5 media playback
+    function createJazzLoopWavUrl() {
+      const sampleRate = 22050;
+      const loopSeconds = 9.6;
+      const numSamples = Math.floor(sampleRate * loopSeconds);
+      const buffer = new ArrayBuffer(44 + numSamples * 2);
+      const view = new DataView(buffer);
+      const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
 
-    function initIosMediaAudio() {
-      if (tapDropWavUrl) return;
-      try {
-        tapDropWavUrl = createWavBlobUrl(520, 0.13, 0.28, false);
-        const melodyNotes = [261.63, 329.63, 392.00, 493.88, 440.00, 349.23, 329.63, 293.66];
-        pianoNoteWavUrls = melodyNotes.map((f) => createWavBlobUrl(f, 3.4, 0.22, true));
-      } catch (e) {}
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + numSamples * 2, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, numSamples * 2, true);
+
+      const chords = [
+        [146.83, 220.00, 261.63, 329.63], // Dm9
+        [196.00, 246.94, 293.66, 349.23], // G13
+        [130.81, 196.00, 246.94, 329.63], // Cmaj9
+        [110.00, 207.65, 261.63, 311.13]  // A7#9
+      ];
+      const leadNotes = [
+        { start: 0.0, dur: 2.2, freq: 440.00 },
+        { start: 2.4, dur: 2.2, freq: 392.00 },
+        { start: 4.8, dur: 2.2, freq: 329.63 },
+        { start: 7.2, dur: 2.2, freq: 293.66 }
+      ];
+
+      for (let i = 0; i < numSamples; i++) {
+        const t = i / sampleRate;
+        const chordIdx = Math.min(3, Math.floor(t / 2.4));
+        const chordLocalT = t - chordIdx * 2.4;
+        const chordEnv = Math.min(1, chordLocalT / 0.14) * Math.exp(-chordLocalT * 0.42);
+
+        let mixed = 0;
+        const cFreqs = chords[chordIdx];
+        for (let c = 0; c < cFreqs.length; c++) {
+          mixed += Math.sin(2 * Math.PI * cFreqs[c] * t) * 0.045 * chordEnv;
+        }
+
+        for (let n = 0; n < leadNotes.length; n++) {
+          const note = leadNotes[n];
+          if (t >= note.start && t <= note.start + note.dur) {
+            const nt = t - note.start;
+            const vib = Math.sin(2 * Math.PI * 4.8 * nt) * 1.6 * Math.min(1, nt / 0.6);
+            const f = note.freq + vib;
+            const nEnv = Math.min(1, nt / 0.12) * Math.exp(-nt * 0.55) * 0.13;
+            const saxTone = Math.sin(2 * Math.PI * f * nt) * 0.72 + Math.sin(2 * Math.PI * f * 2 * nt) * 0.22;
+            mixed += saxTone * nEnv;
+          }
+        }
+
+        const clamped = Math.max(-1, Math.min(1, mixed));
+        view.setInt16(44 + i * 2, clamped * 0x7FFF, true);
+      }
+
+      return URL.createObjectURL(new Blob([buffer], { type: 'audio/wav' }));
     }
 
-    function playHtml5Wav(url, loop = false) {
+    let tapDropWavUrl = null;
+    let pianoNoteWavUrls = [];
+    let jazzLoopWavUrl = null;
+
+    function initIosMediaAudio() {
+      if (!tapDropWavUrl) {
+        try {
+          tapDropWavUrl = createWavBlobUrl(520, 0.13, 0.34, false);
+          const melodyNotes = [261.63, 329.63, 392.00, 493.88, 440.00, 349.23, 329.63, 293.66];
+          pianoNoteWavUrls = melodyNotes.map((f) => createWavBlobUrl(f, 3.4, 0.22, true));
+        } catch (e) {}
+      }
+      if (!jazzLoopWavUrl) {
+        try {
+          jazzLoopWavUrl = createJazzLoopWavUrl();
+        } catch (e) {}
+      }
+    }
+
+    function playHtml5Wav(url, loop = false, vol = 0.7) {
       if (!url) return null;
       try {
-        const a = new Audio(url);
-        a.setAttribute('playsinline', '');
-        a.loop = loop;
-        const p = a.play();
-        if (p && p.catch) p.catch(() => {});
-        return a;
+        const audio = new Audio(url);
+        audio.loop = Boolean(loop);
+        audio.volume = vol;
+        audio.playsInline = true;
+        const p = audio.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => {});
+        }
+        return audio;
       } catch (e) {
         return null;
       }
     }
 
     function unlockIosAudio() {
-      initIosMediaAudio();
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (AudioContextClass) {
-        if (!audioCtx) {
-          audioCtx = new AudioContextClass();
-        }
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume().catch(() => {});
-        }
-      }
-      if (!iosAudioUnlocked) {
-        try {
-          if (audioCtx) {
-            const silentBuffer = audioCtx.createBuffer(1, 1, 22050);
-            const source = audioCtx.createBufferSource();
-            source.buffer = silentBuffer;
-            source.connect(audioCtx.destination);
-            source.start(0);
+      try {
+        initIosMediaAudio();
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          if (!audioCtx) {
+            audioCtx = new AudioContextClass();
           }
-          // Unlock iOS Safari HTML5 Media channel synchronously inside the user tap
-          const tinySilUrl = createWavBlobUrl(220, 0.05, 0.0001, false);
-          iosSilentCarrier = playHtml5Wav(tinySilUrl, false);
-          iosAudioUnlocked = true;
-        } catch (e) {}
-      }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+          }
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(audioCtx.currentTime);
+          osc.stop(audioCtx.currentTime + 0.02);
+        }
+        if (!iosSilentCarrier && tapDropWavUrl) {
+          iosSilentCarrier = new Audio(tapDropWavUrl);
+          iosSilentCarrier.volume = 0.001;
+          iosSilentCarrier.playsInline = true;
+          const p = iosSilentCarrier.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        }
+      } catch (e) {}
       return audioCtx;
     }
 
     function ensureAudioContext() {
       return unlockIosAudio();
     }
+
+    // Play a crisp water-drop sound whenever the user clicks or taps any interactive control
+    document.addEventListener('click', (e) => {
+      unlockIosAudio();
+      if (bgmEnabled && !bgmTimer && !bgmLoopAudio) {
+        startCozyNatureBgm();
+      }
+      if (soundEnabled && e.target && e.target.closest('button, a, [role="button"], .pill-btn, .nav-tab, .pin-chip')) {
+        playWaterDropSound();
+      }
+    }, { passive: true });
+
+    document.addEventListener('keydown', () => {
+      unlockIosAudio();
+      if (bgmEnabled && !bgmTimer && !bgmLoopAudio) {
+        startCozyNatureBgm();
+      }
+    }, { passive: true });
+
+    document.addEventListener('keydown', () => {
+      unlockIosAudio();
+      if (bgmEnabled && !bgmTimer) {
+        startCozyNatureBgm();
+      }
+    }, { passive: true });
 
     // Warm, breathy calm saxophone voice using a triangle/sawtooth blend + formant-like lowpass sweep
     function playCalmSaxNote(freq, duration = 3.2, volume = 0.13, slideFromFreq = null) {
@@ -1773,6 +1904,15 @@
 
     function startCozyNatureBgm() {
       const ctx = ensureAudioContext();
+      initIosMediaAudio();
+
+      if (!bgmLoopAudio && jazzLoopWavUrl) {
+        bgmLoopAudio = playHtml5Wav(jazzLoopWavUrl, true, 0.42);
+      } else if (bgmLoopAudio && bgmLoopAudio.paused) {
+        const p = bgmLoopAudio.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      }
+
       if (!ctx) return;
       if (bgmTimer) return;
 
@@ -1867,13 +2007,22 @@
         try { breezeNode.stop(); } catch (e) {}
         breezeNode = null;
       }
+      if (bgmLoopAudio) {
+        try {
+          bgmLoopAudio.pause();
+          bgmLoopAudio.currentTime = 0;
+        } catch (e) {}
+        bgmLoopAudio = null;
+      }
       iosHtml5AudioPool.forEach((a) => {
         try { a.pause(); } catch (e) {}
       });
       iosHtml5AudioPool = [];
       if (bgmMasterGain && audioCtx) {
         try {
-          bgmMasterGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.35);
+          bgmMasterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+          bgmMasterGain.gain.setValueAtTime(Math.max(0.0001, bgmMasterGain.gain.value), audioCtx.currentTime);
+          bgmMasterGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.25);
         } catch (e) {}
       }
     }
@@ -1945,201 +2094,34 @@
     function playWaterDropSound() {
       if (!soundEnabled) return;
       try {
-        const ctx = ensureAudioContext();
-        // Play via HTML5 Media channel as well so iPhone Safari plays even with the side Mute switch on
+        initIosMediaAudio();
         if (tapDropWavUrl) {
-          playHtml5Wav(tapDropWavUrl, false);
+          const dropAudio = playHtml5Wav(tapDropWavUrl, false, 0.75);
+          if (dropAudio) {
+            iosHtml5AudioPool.push(dropAudio);
+            dropAudio.onended = () => {
+              iosHtml5AudioPool = iosHtml5AudioPool.filter((item) => item !== dropAudio);
+            };
+          }
         }
-        if (!ctx) return;
-        const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(520, now);
-        osc.frequency.exponentialRampToValueAtTime(1180, now + 0.085);
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.16, now + 0.015);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.12);
-      } catch (e) {}
-    }
-
-    // Reusable upload motion trigger for cards, feeds, and badges
-    function triggerUploadMotion(el, withFlash = true) {
-      if (!el) return;
-      el.classList.remove('upload-motion', 'upload-flash');
-      void el.offsetWidth;
-      el.classList.add('upload-motion');
-      if (withFlash) el.classList.add('upload-flash');
-      setTimeout(() => {
-        el.classList.remove('upload-motion', 'upload-flash');
-      }, 680);
-    }
-
-    // Unlock iOS Web Audio & HTML5 Media channel on the very first touchstart/touchend
-    ['touchstart', 'touchend', 'pointerdown'].forEach((evt) => {
-      document.addEventListener(evt, () => {
-        unlockIosAudio();
-        if (bgmEnabled && !bgmTimer) startCozyNatureBgm();
-      }, { passive: true, capture: true });
-    });
-
-    document.addEventListener('click', (e) => {
-      unlockIosAudio();
-      if (e.target.closest('button, label[for]')) {
-        playWaterDropSound();
-        // Resume BGM automatically on first user gesture if user previously left BGM On
-        if (bgmEnabled && !bgmTimer) {
-          startCozyNatureBgm();
-        }
-      }
-    }, true);
-
-    function loadPrefs() {
-      try {
-        const p = JSON.parse(localStorage.getItem(PREFS_KEY) || 'null');
-        if (p) {
-          if (typeof p.soundEnabled === 'boolean') soundEnabled = p.soundEnabled;
-          if (typeof p.bgmEnabled === 'boolean') bgmEnabled = p.bgmEnabled;
-          if (typeof p.darkModeEnabled === 'boolean') darkModeEnabled = p.darkModeEnabled;
-          if (typeof p.appZoomScale === 'number') appZoomScale = p.appZoomScale;
-        }
-      } catch (e) {}
-      applyPrefsUI();
-    }
-
-    function savePrefs() {
-      try {
-        localStorage.setItem(PREFS_KEY, JSON.stringify({ soundEnabled, bgmEnabled, darkModeEnabled, appZoomScale }));
-      } catch (e) {}
-    }
-
-    function setZoomScale(scale) {
-      appZoomScale = scale;
-      savePrefs();
-      applyPrefsUI();
-    }
-
-    function applyPrefsUI() {
-      document.body.classList.toggle('dark-mode', darkModeEnabled);
-      document.documentElement.style.fontSize = (16 * appZoomScale) + 'px';
-
-      const zoomLabel = document.getElementById('zoom-level-label');
-      if (zoomLabel) {
-        zoomLabel.innerText = Math.round(appZoomScale * 100) + '%';
-      }
-      document.querySelectorAll('.zoom-opt').forEach((btn) => {
-        const active = parseFloat(btn.dataset.zoom) === appZoomScale;
-        btn.className = `zoom-opt pill-btn py-1.5 text-[11px] ${active ? 'font-bold bg-slate-900 text-white' : 'font-semibold bg-white border border-white text-slate-900'}`;
-      });
-
-      const soundBtn = document.getElementById('toggle-sound-btn');
-      const bgmBtn = document.getElementById('toggle-bgm-btn');
-      const darkBtn = document.getElementById('toggle-dark-btn');
-      if (soundBtn) {
-        soundBtn.innerText = soundEnabled ? 'On' : 'Off';
-        soundBtn.className = `pill-btn px-3.5 py-1.5 text-[11px] font-bold shrink-0 ${soundEnabled ? 'bg-slate-900 text-white' : 'bg-white border border-white text-slate-900'}`;
-      }
-      if (bgmBtn) {
-        bgmBtn.innerText = bgmEnabled ? 'On' : 'Off';
-        bgmBtn.className = `pill-btn px-3.5 py-1.5 text-[11px] font-bold shrink-0 ${bgmEnabled ? 'bg-slate-900 text-white' : 'bg-white border border-white text-slate-900'}`;
-      }
-      if (darkBtn) {
-        darkBtn.innerText = darkModeEnabled ? 'On' : 'Off';
-        darkBtn.className = `pill-btn px-3.5 py-1.5 text-[11px] font-bold shrink-0 ${darkModeEnabled ? 'bg-slate-900 text-white' : 'bg-white border border-white text-slate-900'}`;
-      }
-    }
-
-    const CAMPUS_WEATHER = [
-      { condition: 'Partly Cloudy · 31°C', feels: '34°C', rain: '20%', tip: 'B3 Shade' },
-      { condition: 'Light Afternoon Shower · 27°C', feels: '29°C', rain: '65%', tip: 'B2 Covered Walk' },
-      { condition: 'Breezy & Clear · 29°C', feels: '31°C', rain: '10%', tip: 'Promenade OK' }
-    ];
-    let weatherIndex = 0;
-
-    function cycleCampusWeather() {
-      weatherIndex = (weatherIndex + 1) % CAMPUS_WEATHER.length;
-      const w = CAMPUS_WEATHER[weatherIndex];
-      document.getElementById('weather-condition').innerText = w.condition;
-      document.getElementById('weather-feels').innerText = w.feels;
-      document.getElementById('weather-rain').innerText = w.rain;
-      document.getElementById('weather-tip').innerText = w.tip;
-      triggerUploadMotion(document.getElementById('weather-card'), false);
-    }
-
-    function toggleSoundSetting() {
-      soundEnabled = !soundEnabled;
-      savePrefs();
-      applyPrefsUI();
-      if (soundEnabled) playWaterDropSound();
-    }
-
-    function toggleBgmSetting() {
-      bgmEnabled = !bgmEnabled;
-      savePrefs();
-      applyPrefsUI();
-      if (bgmEnabled) {
-        startCozyNatureBgm();
-      } else {
-        stopCozyNatureBgm();
-      }
-    }
-
-    function toggleDarkModeSetting() {
-      darkModeEnabled = !darkModeEnabled;
-      savePrefs();
-      applyPrefsUI();
-    }
-
-    function openSuggestFromSettings() {
-      closeModal('modal-settings');
-      switchTab('suggest');
-    }
-
-    function acknowledgeHomeModal() {
-      closeModal('modal-info');
-      switchTab('map');
-    }
-
-    function dismissIntroSplash() {
-      const splash = document.getElementById('intro-splash');
-      if (!splash) return;
-      setTimeout(() => {
-        splash.style.opacity = '0';
-        splash.style.pointerEvents = 'none';
-        setTimeout(() => splash.classList.add('hidden'), 700);
-      }, 4200);
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORE_KEY, JSON.stringify({ CROWD_UPDATES, TRADE_ITEMS, VENTS, SUGGESTIONS }));
-      } catch (e) {}
-    }
-
-    function savePrivateTasks() {
-      try {
-        localStorage.setItem(PRIVATE_TASKS_KEY, JSON.stringify(TASKS));
-      } catch (e) {}
-    }
-
-    function loadState() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
-        if (saved) {
-          const targets = { CROWD_UPDATES, TRADE_ITEMS, VENTS, SUGGESTIONS };
-          Object.keys(targets).forEach((k) => {
-            if (!Array.isArray(saved[k])) return;
-            targets[k].splice(0, targets[k].length, ...saved[k]);
-            targets[k].forEach((item) => { if (item && item.time === 'Just now') item.time = 'Earlier'; });
-          });
-        }
-        const privateTasks = JSON.parse(localStorage.getItem(PRIVATE_TASKS_KEY) || 'null');
-        if (Array.isArray(privateTasks)) {
-          TASKS = privateTasks;
+        const ctx = ensureAudioContext();
+        if (ctx) {
+          if (ctx.state === 'suspended') {
+            ctx.resume().catch(() => {});
+          }
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(1180, now + 0.085);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.24, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.13);
         }
       } catch (e) {}
     }
@@ -2152,18 +2134,211 @@
     function initApp() {
       loadPrefs();
       loadState();
+      if (bgmEnabled) {
+        startCozyNatureBgm();
+      }
+      renderStatusPills();
+      selectPin(selectedPinKey);
+      renderAskFeed();
       renderFilters('match');
       renderFilters('comm');
-      renderStatusPills();
-      updateSignalBanner();
-      renderAskFeed();
       renderTrade();
       renderCommunity();
       renderTasks();
       renderVents();
       renderSuggestions();
-      renderTeamMembers();
+      updateSignalBanner();
       dismissIntroSplash();
+    }
+
+    function dismissIntroSplash() {
+      const splash = document.getElementById('intro-splash');
+      if (!splash) return;
+      setTimeout(() => {
+        splash.style.opacity = '0';
+        splash.style.pointerEvents = 'none';
+        setTimeout(() => {
+          splash.classList.add('hidden');
+        }, 720);
+      }, 2400);
+    }
+
+    function triggerUploadMotion(el, withRipple = true) {
+      if (!el) return;
+      try {
+        el.classList.remove('upload-motion');
+        void el.offsetWidth;
+        el.classList.add('upload-motion');
+        if (withRipple) {
+          el.classList.remove('upload-flash');
+          void el.offsetWidth;
+          el.classList.add('upload-flash');
+          setTimeout(() => el.classList.remove('upload-flash'), 700);
+        }
+        setTimeout(() => el.classList.remove('upload-motion'), 520);
+      } catch (e) {}
+    }
+
+    function applyZoomUI() {
+      const scale = Number(appZoomScale) || 1;
+      document.documentElement.style.fontSize = `${(16 * scale).toFixed(2)}px`;
+      const label = document.getElementById('zoom-level-label');
+      if (label) label.innerText = `${Math.round(scale * 100)}%`;
+
+      document.querySelectorAll('.zoom-opt').forEach((btn) => {
+        const val = parseFloat(btn.dataset.zoom);
+        const active = Math.abs(val - scale) < 0.01;
+        btn.classList.toggle('bg-slate-900', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('font-bold', active);
+        btn.classList.toggle('bg-white', !active);
+        btn.classList.toggle('text-slate-900', !active);
+        btn.classList.toggle('font-semibold', !active);
+      });
+    }
+
+    function setZoomScale(scale) {
+      appZoomScale = Number(scale) || 1;
+      applyZoomUI();
+      savePrefs();
+      playWaterDropSound();
+    }
+
+    function applySettingsUI() {
+      const bgmBtn = document.getElementById('toggle-bgm-btn');
+      if (bgmBtn) {
+        bgmBtn.innerText = bgmEnabled ? 'On' : 'Off';
+        bgmBtn.classList.toggle('bg-slate-900', bgmEnabled);
+        bgmBtn.classList.toggle('text-white', bgmEnabled);
+        bgmBtn.classList.toggle('bg-white', !bgmEnabled);
+        bgmBtn.classList.toggle('text-slate-900', !bgmEnabled);
+      }
+
+      const soundBtn = document.getElementById('toggle-sound-btn');
+      if (soundBtn) {
+        soundBtn.innerText = soundEnabled ? 'On' : 'Off';
+        soundBtn.classList.toggle('bg-slate-900', soundEnabled);
+        soundBtn.classList.toggle('text-white', soundEnabled);
+        soundBtn.classList.toggle('bg-white', !soundEnabled);
+        soundBtn.classList.toggle('text-slate-900', !soundEnabled);
+      }
+
+      const darkBtn = document.getElementById('toggle-dark-btn');
+      if (darkBtn) {
+        darkBtn.innerText = darkModeEnabled ? 'On' : 'Off';
+        darkBtn.classList.toggle('bg-slate-900', darkModeEnabled);
+        darkBtn.classList.toggle('text-white', darkModeEnabled);
+        darkBtn.classList.toggle('bg-white', !darkModeEnabled);
+        darkBtn.classList.toggle('text-slate-900', !darkModeEnabled);
+      }
+
+      document.body.classList.toggle('dark-mode', Boolean(darkModeEnabled));
+      applyZoomUI();
+    }
+
+    function toggleBgmSetting() {
+      unlockIosAudio();
+      bgmEnabled = !bgmEnabled;
+      if (bgmEnabled) {
+        startCozyNatureBgm();
+      } else {
+        stopCozyNatureBgm();
+      }
+      applySettingsUI();
+      savePrefs();
+      if (soundEnabled) {
+        playWaterDropSound();
+      }
+    }
+
+    function toggleDarkModeSetting() {
+      darkModeEnabled = !darkModeEnabled;
+      applySettingsUI();
+      savePrefs();
+      playWaterDropSound();
+    }
+
+    function openSuggestFromSettings() {
+      closeModal('modal-settings');
+      switchTab('suggest');
+      playWaterDropSound();
+    }
+
+    function acknowledgeHomeModal() {
+      closeModal('modal-info');
+      switchTab('map');
+      playWaterDropSound();
+    }
+
+    function savePrefs() {
+      try {
+        localStorage.setItem(PREFS_KEY, JSON.stringify({
+          soundEnabled,
+          bgmEnabled,
+          darkModeEnabled,
+          appZoomScale
+        }));
+      } catch (e) {}
+    }
+
+    function loadPrefs() {
+      try {
+        const raw = localStorage.getItem(PREFS_KEY);
+        if (raw) {
+          const prefs = JSON.parse(raw);
+          if (typeof prefs.soundEnabled === 'boolean') soundEnabled = prefs.soundEnabled;
+          if (typeof prefs.bgmEnabled === 'boolean') bgmEnabled = prefs.bgmEnabled;
+          if (typeof prefs.darkModeEnabled === 'boolean') darkModeEnabled = prefs.darkModeEnabled;
+          if (typeof prefs.appZoomScale === 'number') appZoomScale = prefs.appZoomScale;
+        }
+      } catch (e) {}
+      applySettingsUI();
+    }
+
+    function savePrivateTasks() {
+      try {
+        localStorage.setItem(PRIVATE_TASKS_KEY, JSON.stringify(TASKS));
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({
+          crowdUpdates: CROWD_UPDATES,
+          tradeItems: TRADE_ITEMS,
+          vents: VENTS,
+          suggestions: SUGGESTIONS
+        }));
+      } catch (e) {}
+      savePrivateTasks();
+    }
+
+    function loadState() {
+      try {
+        const rawTasks = localStorage.getItem(PRIVATE_TASKS_KEY);
+        if (rawTasks) {
+          const parsedTasks = JSON.parse(rawTasks);
+          if (Array.isArray(parsedTasks)) TASKS = parsedTasks;
+        }
+      } catch (e) {}
+
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (Array.isArray(data.crowdUpdates) && data.crowdUpdates.length) {
+          CROWD_UPDATES.splice(0, CROWD_UPDATES.length, ...data.crowdUpdates);
+        }
+        if (Array.isArray(data.tradeItems) && data.tradeItems.length) {
+          TRADE_ITEMS.splice(0, TRADE_ITEMS.length, ...data.tradeItems);
+        }
+        if (Array.isArray(data.vents) && data.vents.length) {
+          VENTS.splice(0, VENTS.length, ...data.vents);
+        }
+        if (Array.isArray(data.suggestions) && data.suggestions.length) {
+          SUGGESTIONS.splice(0, SUGGESTIONS.length, ...data.suggestions);
+        }
+      } catch (e) {}
     }
 
     function switchTab(tabName) {
