@@ -2,13 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#83AAD5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="RTu+" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FEFFB9'/%3E%3Cstop offset='100%25' stop-color='%2383AAD5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='120' fill='url(%23g)'/%3E%3Crect x='96' y='156' width='320' height='200' rx='100' fill='rgba(255,255,255,0.45)' stroke='%23FFFFFF' stroke-width='10'/%3E%3Cpath d='M256 206v100M206 256h100' stroke='%23FFFFFF' stroke-width='32' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
   <title>RTu+ · Boni Campus Prototype</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -188,6 +189,7 @@
                 style="background: linear-gradient(135deg, #FEFFB9 0%, #83AAD5 100%);">Start</button>
       </div>
     </header>
+    <div class="px-5 pb-1 text-[10px] text-slate-600 shrink-0 z-20">Prototype · sample data · <button type="button" onclick="resetDemoData()" class="underline font-semibold">reset demo</button></div>
 
     <!-- Scrollable Screen Viewport -->
     <main id="screen-container" class="flex-1 overflow-y-auto no-scrollbar px-4 pb-28 pt-1 space-y-3.5">
@@ -206,36 +208,11 @@
               <span class="text-[10px] uppercase tracking-wider font-semibold text-slate-600">Boni Campus Map · B1–B8 &amp; SNAGAH</span>
               <h2 class="text-sm font-bold text-slate-900 truncate" id="map-selected-title">B2 · Main Building (MAB)</h2>
             </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <label for="custom-map-upload" class="cursor-pointer pill-btn bg-white/85 border border-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-800 shadow-sm hover:bg-white">
-                Upload Map
-              </label>
-              <input id="custom-map-upload" type="file" accept="image/*" class="hidden" onchange="handleMapUpload(event)" />
-              <button onclick="openAskModal()" class="pill-btn px-2.5 py-1.5 text-[11px] font-semibold text-slate-900 shadow-sm border border-white"
-                      style="background: #FEFFB9;">
-                Ask
-              </button>
-            </div>
           </div>
 
           <!-- Cohesive Blue & Yellow RTU Campus Map Canvas -->
           <div class="relative w-full h-64 rounded-[22px] overflow-hidden border border-white/90 shadow-inner"
                style="background: linear-gradient(155deg, rgba(131,170,213,0.34) 0%, rgba(255,255,255,0.82) 52%, rgba(254,255,185,0.52) 100%);">
-
-            <!-- Optional Uploaded Map Photo Layer with Cohesive Blue/Yellow Duotone Tint -->
-            <div id="uploaded-map-wrapper" class="hidden absolute inset-0 w-full h-full">
-              <img id="uploaded-map-img" src="" alt="Uploaded RTU Campus Map"
-                   class="w-full h-full object-cover"
-                   style="filter: grayscale(100%) contrast(1.08) brightness(1.04);" />
-              <!-- Sky Blue & Butter Yellow Duotone Color Blend Overlay -->
-              <div class="absolute inset-0 pointer-events-none"
-                   style="background: linear-gradient(135deg, rgba(131,170,213,0.58) 0%, rgba(254,255,185,0.55) 100%); mix-blend-mode: multiply;"></div>
-              <div class="absolute inset-0 pointer-events-none"
-                   style="background: radial-gradient(circle at 30% 25%, rgba(254,255,185,0.35), rgba(131,170,213,0.25)); mix-blend-mode: screen;"></div>
-              <button onclick="resetCustomMap()" class="absolute top-2 right-2 z-10 pill-btn bg-slate-900/80 text-white text-[10px] font-semibold px-2.5 py-1 backdrop-blur-md">
-                Reset Vector Map
-              </button>
-            </div>
 
             <!-- Architectural RTU - Boni Vector Map (Strictly #83AAD5 Sky Blue & #FEFFB9 Butter Yellow) -->
             <svg id="campus-svg" viewBox="0 0 360 250" class="w-full h-full relative z-0">
@@ -412,9 +389,9 @@
             <button onclick="triggerNavigation()" class="pill-btn py-3 px-4 bg-slate-900 text-white font-semibold text-xs flex items-center justify-center gap-1.5 shadow-sm">
               <span>Navigate</span>
             </button>
-            <button onclick="openAskModal()" class="pill-btn py-3 px-4 font-semibold text-xs text-slate-900 flex items-center justify-center gap-1.5 border border-white"
+            <button onclick="openStatusModal()" class="pill-btn py-3 px-4 font-semibold text-xs text-slate-900 flex items-center justify-center gap-1.5 border border-white"
                     style="background: linear-gradient(135deg, #FEFFB9 0%, #83AAD5 100%);">
-              <span>Ask Crowd</span>
+              <span>Status</span>
             </button>
           </div>
         </div>
@@ -433,18 +410,8 @@
             </span>
           </div>
 
-          <!-- Inclusive Preference Filter Chips -->
-          <div>
-            <p class="text-[11px] font-bold text-slate-700 mb-1.5">Preference Filter</p>
-            <div class="flex flex-wrap gap-1.5" id="match-pref-chips">
-              <button onclick="setMatchPref('All', this)" class="match-pref pill-btn px-3 py-1.5 text-xs font-bold bg-slate-900 text-white">All</button>
-              <button onclick="setMatchPref('Female', this)" class="match-pref pill-btn px-3 py-1.5 text-xs font-semibold bg-white/80 text-slate-900 border border-white">Female</button>
-              <button onclick="setMatchPref('Male', this)" class="match-pref pill-btn px-3 py-1.5 text-xs font-semibold bg-white/80 text-slate-900 border border-white">Male</button>
-              <button onclick="setMatchPref('WLW', this)" class="match-pref pill-btn px-3 py-1.5 text-xs font-semibold bg-white/80 text-slate-900 border border-white">WLW</button>
-              <button onclick="setMatchPref('MLM', this)" class="match-pref pill-btn px-3 py-1.5 text-xs font-semibold bg-white/80 text-slate-900 border border-white">MLM</button>
-              <button onclick="setMatchPref('Rather not say', this)" class="match-pref pill-btn px-3 py-1.5 text-xs font-semibold bg-white/80 text-slate-900 border border-white">Rather not say</button>
-            </div>
-          </div>
+          <!-- Filters (built by renderFilters) -->
+          <div id="match-filters" class="space-y-2.5"></div>
 
           <!-- Campus Intent Mode -->
           <div>
@@ -471,6 +438,7 @@
                   Instant vacant-hour pairing for B6 Library study sprints, Promenade food splits, or quiet company.
                 </p>
               </div>
+              <p id="match-empty-msg" class="hidden text-[11px] font-semibold text-slate-800 bg-white/70 rounded-2xl px-3 py-2">Nobody free with those exact filters right now. Try adding more years or programs, or turn off "Exact matches only."</p>
               <button onclick="startFindMatch()" class="pill-btn w-full py-3.5 font-bold text-sm shadow-sm bg-slate-900 text-white">
                 Find Match
               </button>
@@ -548,50 +516,15 @@
         <div class="px-1">
           <span class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Digital Civic Commons</span>
           <h2 class="text-lg font-bold tracking-tight text-slate-900">Campus Community</h2>
+          <p class="text-[11px] text-slate-600">Permits &amp; campus announcements</p>
         </div>
 
-        <!-- Identity / Community Filter Pills -->
-        <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
-          <button onclick="filterCommIdentity('All', this)" class="comm-id pill-btn px-3 py-1 text-xs font-bold bg-slate-900 text-white shrink-0">All</button>
-          <button onclick="filterCommIdentity('Female', this)" class="comm-id pill-btn px-3 py-1 text-xs font-semibold bg-white/80 text-slate-900 border border-white shrink-0">Female</button>
-          <button onclick="filterCommIdentity('Male', this)" class="comm-id pill-btn px-3 py-1 text-xs font-semibold bg-white/80 text-slate-900 border border-white shrink-0">Male</button>
-          <button onclick="filterCommIdentity('WLW', this)" class="comm-id pill-btn px-3 py-1 text-xs font-semibold bg-white/80 text-slate-900 border border-white shrink-0">WLW</button>
-          <button onclick="filterCommIdentity('MLM', this)" class="comm-id pill-btn px-3 py-1 text-xs font-semibold bg-white/80 text-slate-900 border border-white shrink-0">MLM</button>
-        </div>
-
-        <!-- Sub-module Switcher: Permits · Bigay-daan · Schedule Organizer -->
-        <div class="grid grid-cols-3 gap-1.5 bg-white/70 p-1.5 rounded-full border border-white">
-          <button onclick="switchCommSection('permits', this)" class="comm-sec pill-btn py-1.5 px-2 text-[11px] font-bold bg-slate-900 text-white">Permits</button>
-          <button onclick="switchCommSection('donations', this)" class="comm-sec pill-btn py-1.5 px-2 text-[11px] font-semibold text-slate-900">Bigay-daan</button>
-          <button onclick="switchCommSection('organizer', this)" class="comm-sec pill-btn py-1.5 px-2 text-[11px] font-semibold text-slate-900">Organizer</button>
-        </div>
+        <!-- Filters (built by renderFilters) -->
+        <div id="comm-filters" class="space-y-2.5"></div>
 
         <!-- Sub-section 1: Permit Announcements -->
         <div id="comm-permits" class="space-y-2.5"></div>
 
-        <!-- Sub-section 2: Optional Bigay-daan & Donations -->
-        <div id="comm-donations" class="hidden space-y-2.5"></div>
-
-        <!-- Sub-section 3: Schedule / Task Organizer -->
-        <div id="comm-organizer" class="hidden glass-card p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <div>
-              <h3 class="text-sm font-bold text-slate-900">Schedule &amp; Task Organizer</h3>
-              <p class="text-[11px] text-slate-600">Campus Deadlines &amp; Deliverables</p>
-            </div>
-            <span id="task-counter" class="text-[11px] font-bold px-2.5 py-1 rounded-full text-slate-900" style="background-color: #FEFFB9;">2/4 Done</span>
-          </div>
-
-          <form onsubmit="addTask(event)" class="flex gap-1.5">
-            <input id="new-task-input" type="text" placeholder="Add class room, permit, or task..."
-                   class="flex-1 rounded-full bg-white border border-white px-3.5 py-2 text-xs focus:outline-none" />
-            <button type="submit" class="pill-btn px-3.5 py-2 bg-slate-900 text-white text-xs font-bold">+</button>
-          </form>
-
-          <div id="task-list" class="space-y-2">
-            <!-- Populated by JS -->
-          </div>
-        </div>
       </section>
 
       <!-- ==================== TAB 5: MENTAL HELP ==================== -->
@@ -612,9 +545,21 @@
           </button>
         </div>
 
+        <!-- Switcher: Vent Wall · Bigay-daan -->
+        <div class="grid grid-cols-2 gap-1.5 bg-white/70 p-1.5 rounded-full border border-white">
+          <button onclick="switchMentalSection('vent', this)" class="mental-sec pill-btn py-1.5 px-2 text-[11px] font-bold bg-slate-900 text-white">Vent Wall</button>
+          <button onclick="switchMentalSection('bigay', this)" class="mental-sec pill-btn py-1.5 px-2 text-[11px] font-semibold text-slate-900">Bigay-daan</button>
+        </div>
+
         <!-- Vent Cards Feed -->
         <div id="vent-feed" class="space-y-3">
           <!-- Populated by JS -->
+        </div>
+
+        <!-- Bigay-daan: Mutual-Aid Drives -->
+        <div id="mental-bigay" class="hidden space-y-2.5">
+          <p class="text-[11px] text-slate-700 px-1">Small acts help too. Pledge supplies, share what you can spare, and look out for each other this finals week.</p>
+          <div id="comm-donations" class="space-y-2.5"></div>
         </div>
       </section>
 
@@ -696,7 +641,7 @@
             <h2 class="text-lg font-bold text-slate-900 leading-tight" id="prof-display-name">Heart Mabini</h2>
             <p class="text-xs font-semibold text-slate-600" id="prof-display-handle">@hea.nvmb · BS Psychology (CAS-06-101A)</p>
             <p class="text-xs text-slate-700 max-w-[290px] mx-auto pt-1 leading-relaxed" id="prof-display-bio">
-              building rtu+ for boni campus · vacant block study sprints, barter &amp; iced coffee
+              building rtu+ for boni campus
             </p>
           </div>
 
@@ -707,10 +652,10 @@
             <input id="prof-input-handle" type="text" value="@hea.nvmb · BS Psychology (CAS-06-101A)" placeholder="@username · Program"
                    class="w-full rounded-full bg-white/90 border border-white px-3.5 py-2 focus:outline-none" />
             <textarea id="prof-input-bio" rows="2" placeholder="Short bio..."
-                      class="w-full rounded-2xl bg-white/90 border border-white px-3.5 py-2 focus:outline-none resize-none">building rtu+ for boni campus · vacant block study sprints, barter &amp; iced coffee</textarea>
-            <input id="prof-input-song" type="text" value="To the Bone" placeholder="Song Title"
+                      class="w-full rounded-2xl bg-white/90 border border-white px-3.5 py-2 focus:outline-none resize-none">building rtu+ for boni campus</textarea>
+            <input id="prof-input-song" type="text" value="Linger" placeholder="Song Title"
                    class="w-full rounded-full bg-white/90 border border-white px-3.5 py-2 focus:outline-none" />
-            <input id="prof-input-artist" type="text" value="Pamungkas" placeholder="Artist Name"
+            <input id="prof-input-artist" type="text" value="The Cranberries" placeholder="Artist Name"
                    class="w-full rounded-full bg-white/90 border border-white px-3.5 py-2 focus:outline-none" />
             <button type="submit" class="pill-btn w-full py-2.5 bg-slate-900 text-white font-bold">
               Save Card
@@ -727,13 +672,34 @@
               </button>
               <div class="min-w-0">
                 <span class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500 block">Campus Rotation</span>
-                <p class="text-xs font-bold text-slate-900 truncate" id="prof-display-song">To the Bone</p>
-                <p class="text-[11px] text-slate-600 truncate" id="prof-display-artist">Pamungkas</p>
+                <p class="text-xs font-bold text-slate-900 truncate" id="prof-display-song">Linger</p>
+                <p class="text-[11px] text-slate-600 truncate" id="prof-display-artist">The Cranberries</p>
               </div>
             </div>
             <span id="music-status-pill" class="text-[10px] font-bold px-2.5 py-1 rounded-full text-slate-900 shrink-0" style="background:#FEFFB9;">
               On Repeat
             </span>
+          </div>
+        </div>
+
+        <!-- Schedule / Task Organizer (moved to Profile) -->
+        <div id="profile-organizer" class="glass-card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">Schedule &amp; Task Organizer</h3>
+              <p class="text-[11px] text-slate-600">Campus Deadlines &amp; Deliverables</p>
+            </div>
+            <span id="task-counter" class="text-[11px] font-bold px-2.5 py-1 rounded-full text-slate-900" style="background-color: #FEFFB9;">2/4 Done</span>
+          </div>
+
+          <form onsubmit="addTask(event)" class="flex gap-1.5">
+            <input id="new-task-input" type="text" placeholder="Add class room, permit, or task..."
+                   class="flex-1 rounded-full bg-white border border-white px-3.5 py-2 text-xs focus:outline-none" />
+            <button type="submit" class="pill-btn px-3.5 py-2 bg-slate-900 text-white text-xs font-bold">+</button>
+          </form>
+
+          <div id="task-list" class="space-y-2">
+            <!-- Populated by JS -->
           </div>
         </div>
       </section>
@@ -778,15 +744,21 @@
       </button>
     </nav>
 
-    <!-- ==================== MODAL: ASK CROWD ==================== -->
+    <!-- ==================== MODAL: STATUS ==================== -->
     <div id="modal-ask" class="hidden absolute inset-0 z-40 bg-slate-900/35 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
       <div class="glass-strong w-full p-5 space-y-3.5 animate-fade-in">
         <div class="flex items-center justify-between">
           <div>
             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Live Crowdsourced Pulse</span>
-            <h3 class="text-base font-bold text-slate-900" id="ask-modal-title">Ask Crowd · B2 Main Building</h3>
+            <h3 class="text-base font-bold text-slate-900" id="ask-modal-title">Status · B2 Main Building</h3>
           </div>
           <button onclick="closeModal('modal-ask')" class="pill-btn w-8 h-8 bg-white/90 font-bold text-slate-700">×</button>
+        </div>
+
+        <!-- Signal status: auto-detects low connection on this phone, and lets students report weak signal for the building -->
+        <div id="signal-banner" class="rounded-2xl px-3 py-2 text-[11px] font-semibold flex items-center justify-between gap-2 border border-white">
+          <span id="signal-banner-text">Checking connection…</span>
+          <button type="button" id="signal-report-btn" onclick="reportSignal()" class="pill-btn px-2.5 py-1 text-[10px] font-bold bg-slate-900 text-white shrink-0">Report weak signal</button>
         </div>
 
         <div id="ask-feed-list" class="max-h-40 overflow-y-auto no-scrollbar space-y-2 text-xs">
@@ -800,8 +772,11 @@
               <option value="Moderate Line">Moderate Line</option>
               <option value="Packed">Packed</option>
               <option value="CR Bidet OK">CR Bidet OK</option>
+              <option value="Strong Signal">Strong Signal</option>
+              <option value="Weak Signal">Weak Signal</option>
+              <option value="No Signal">No Signal</option>
             </select>
-            <input id="ask-input" type="text" placeholder="Ask queue, aircon, or prof status..."
+            <input id="ask-input" type="text" placeholder="Share queue, aircon, or prof status..."
                    class="flex-1 rounded-full bg-white border border-white px-3.5 py-2 text-xs focus:outline-none" />
           </div>
           <button type="submit" class="pill-btn w-full py-2.5 bg-slate-900 text-white text-xs font-bold">
@@ -1034,10 +1009,10 @@
     };
 
     let selectedPinKey = 'b2';
-    let matchPref = 'All';
+    
     let matchMode = 'Study Sprint';
     let tradeFilter = 'All';
-    let commIdentity = 'All';
+    
 
     const STATUS_PILLS = [
       'B2 Registrar: Moderate · ~10m',
@@ -1047,6 +1022,7 @@
     ];
 
     const CROWD_UPDATES = [
+      { spot: 'B3', tag: 'Weak Signal', text: 'Wi-Fi and data drop near the 2F hallway.', time: '20m ago' },
       { spot: 'B2 Registrar', tag: 'Moderate Line', text: '10-minute wait for window 2, moving steady.', time: '3m ago' },
       { spot: 'B6 Library 2F', tag: 'Open / Chill', text: 'Cold aircon and 6 outlet seats open near the back!', time: '8m ago' },
       { spot: 'B2 2F CR', tag: 'CR Bidet OK', text: 'Clean and water pressure is working fine.', time: '14m ago' }
@@ -1062,11 +1038,11 @@
     ];
 
     const PERMIT_POSTS = [
-      { title: 'CAS Org Booth & Room Reservation Permit', office: 'OSA / B2 2nd Floor', identity: 'All', desc: 'Submit activity proposals at least 5 working days prior with adviser signature.' },
-      { title: 'Women & Safe Spaces Campus Desk', office: 'B1 CASU / Gender & Dev', identity: 'Female', desc: 'Walk-in support, peer accompaniment, and safe-zone reporting available Mon–Fri.' },
-      { title: 'Pride & Inclusive Peer Circle Meetup', office: 'B3 Promenade Lounge', identity: 'WLW', desc: 'Open vacant-block solidarity & study session every Wednesday 3:00–5:00 PM.' },
-      { title: 'Men’s Wellness & Peer Support Check-in', office: 'B1 CASU Room 104', identity: 'Male', desc: 'Confidential stress & academic coaching open to all RTU – Boni students.' },
-      { title: 'Queer Student Mutual-Aid & Study Hub', office: 'B6 Library Group Table', identity: 'MLM', desc: 'Peer notes sharing and safe campus buddy pairing during exam weeks.' }
+      { title: 'CAS Org Booth & Room Reservation Permit', office: 'OSA / B2 2nd Floor', college: 'CAS', year: 'All', identity: 'All', desc: 'Submit activity proposals at least 5 working days prior with adviser signature.' },
+      { title: 'Women & Safe Spaces Campus Desk', office: 'B1 CASU / Gender & Dev', college: 'All', year: 'All', identity: 'Female', desc: 'Walk-in support, peer accompaniment, and safe-zone reporting available Mon–Fri.' },
+      { title: 'Pride & Inclusive Peer Circle Meetup', office: 'B3 Promenade Lounge', college: 'All', year: 'All', identity: 'WLW', desc: 'Open vacant-block solidarity & study session every Wednesday 3:00–5:00 PM.' },
+      { title: 'Men’s Wellness & Peer Support Check-in', office: 'B1 CASU Room 104', college: 'All', year: 'All', identity: 'Male', desc: 'Confidential stress & academic coaching open to all RTU – Boni students.' },
+      { title: 'Queer Student Mutual-Aid & Study Hub', office: 'B6 Library Group Table', college: 'All', year: 'All', identity: 'MLM', desc: 'Peer notes sharing and safe campus buddy pairing during exam weeks.' }
     ];
 
     const DONATION_POSTS = [
@@ -1136,17 +1112,89 @@
       }
     ];
 
-    const PEERS_POOL = [
-      { name: '1st Yr BS Psychology · CAS', pref: 'Female', spot: 'B6 Library 2F · Vacant until 3:00 PM' },
-      { name: '2nd Yr BS Civil Eng · CEA', pref: 'Male', spot: 'B3 Promenade · Vacant 1:30–4:00 PM' },
-      { name: '1st Yr BA Political Science · CAS', pref: 'WLW', spot: 'B6 Library 1F · Study Sprint' },
-      { name: '1st Yr BSIT · CICT', pref: 'MLM', spot: 'B2 Main Lobby · Food Split' },
-      { name: '1st Yr BS Psychology · CAS', pref: 'Rather not say', spot: 'Quadrangle Bleachers · ₱0 Tambay' }
+    // ---------- Filter data (shared by Match + Community) ----------
+    const GENDER_OPTS = ['Female', 'Male', 'WLW', 'MLM'];
+    const YEAR_OPTS = ['1st', '2nd', '3rd', '4th'];
+    const COLLEGES = [
+      { v: 'CAS', t: 'CAS' }, { v: 'CEA', t: 'CEA' }, { v: 'ICS', t: 'ICS' }, { v: 'IA', t: 'Architecture' },
+      { v: 'CBEA', t: 'CBEA' }, { v: 'CED', t: 'CED' }, { v: 'IHK', t: 'IHK' }
     ];
+    const PROGRAM_GROUPS = [
+      { college: 'CEA', title: 'College of Engineering and Architecture', programs: [
+        'BS Mechanical Engineering', 'BS Civil Engineering', 'BS Electrical Engineering', 'BS Electronics Engineering',
+        'BS Computer Engineering', 'BS Industrial Engineering', 'BS Instrumentation and Control Engineering', 'BS Mechatronics' ] },
+      { college: 'ICS', title: 'Institute of Computer Studies', programs: [ 'BS Information Technology' ] },
+      { college: 'IA', title: 'Institute of Architecture', programs: [ 'BS Architecture' ] },
+      { college: 'CBEA', title: 'College of Business, Entrepreneurship and Accountancy', programs: [
+        'BS Accountancy', 'BS Entrepreneurship', 'BS Office Administration', 'BSBA Operations Management',
+        'BSBA Marketing Management', 'BSBA Financial Management', 'BSBA Human Resource Management' ] },
+      { college: 'CED', title: 'College of Education', programs: [
+        'BSEd English', 'BSEd Math', 'BSEd Science', 'BSEd Social Studies', 'BSEd Filipino',
+        'BTVTEd Animation', 'BTVTEd Computer Hardware Servicing', 'BTVTEd Visual Graphic Design',
+        'BTVTEd Garments Fashion and Design', 'BTVTEd Electronics Technology', 'BTVTEd Welding and Fabrication Technology' ] },
+      { college: 'CAS', title: 'College of Arts and Sciences', programs: [
+        'BS Psychology', 'BA Political Science', 'BS Statistics', 'BS Biology', 'BS Astronomy' ] },
+      { college: 'IHK', title: 'Institute of Human Kinetics', programs: [ 'BS Physical Education' ] }
+    ];
+    const PROGRAM_TO_COLLEGE = {};
+    PROGRAM_GROUPS.forEach((g) => g.programs.forEach((p) => { PROGRAM_TO_COLLEGE[p] = g.college; }));
+
+    // Sample peers (demo data)
+    const PEERS_POOL = [
+      { year: '1st', college: 'CAS', program: 'BS Psychology', pref: 'Female', spot: 'B6 Library 2F · Vacant until 3:00 PM' },
+      { year: '2nd', college: 'CEA', program: 'BS Civil Engineering', pref: 'Male', spot: 'B3 Promenade · Vacant 1:30–4:00 PM' },
+      { year: '1st', college: 'CAS', program: 'BA Political Science', pref: 'WLW', spot: 'B6 Library 1F · Vacant now' },
+      { year: '1st', college: 'ICS', program: 'BS Information Technology', pref: 'MLM', spot: 'B2 Main Lobby · Vacant now' },
+      { year: '1st', college: 'CAS', program: 'BS Psychology', pref: 'Male', spot: 'Quadrangle Bleachers · Vacant now' },
+      { year: '2nd', college: 'ICS', program: 'BS Information Technology', pref: 'Female', spot: 'B6 Library 2F · Vacant now' },
+      { year: '3rd', college: 'IA', program: 'BS Architecture', pref: 'Male', spot: 'B4 Lab Corridor · Vacant until 4:30 PM' },
+      { year: '2nd', college: 'CBEA', program: 'BSBA Marketing Management', pref: 'Female', spot: 'Promenade Kiosk · Vacant now' },
+      { year: '3rd', college: 'ICS', program: 'BS Information Technology', pref: 'MLM', spot: 'B6 Library 1F · Vacant now' },
+      { year: '4th', college: 'CED', program: 'BSEd Science', pref: 'Female', spot: 'B6 Library 2F · Vacant now' },
+      { year: '4th', college: 'CEA', program: 'BS Civil Engineering', pref: 'Male', spot: 'B2 Main Lobby · Vacant 2:00–3:30 PM' },
+      { year: '2nd', college: 'CEA', program: 'BS Computer Engineering', pref: 'MLM', spot: 'B2 Main Lobby · Vacant now' },
+      { year: '3rd', college: 'CAS', program: 'BS Biology', pref: 'WLW', spot: 'B6 Library 1F · Vacant until 3:30 PM' },
+      { year: '1st', college: 'IHK', program: 'BS Physical Education', pref: 'Male', spot: 'University Gym · Vacant now' },
+      { year: '4th', college: 'CBEA', program: 'BS Accountancy', pref: 'Female', spot: 'B6 Library 2F · Vacant now' }
+    ].map((p) => ({ ...p, name: `${p.year} Yr ${p.program} · ${p.college}` }));
+
+    // Filter selections (one set per tab). Empty set = "All".
+    const makeFilterState = () => ({
+      gender: new Set(), year: new Set(), college: new Set(), program: new Set(), othersOpen: false, exact: false
+    });
+    const FILTER_STATE = { match: makeFilterState(), comm: makeFilterState() };
+
+    // ==================== SAVE / LOAD (this phone only) ====================
+    const STORE_KEY = 'rtuplus-demo-v1';
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ CROWD_UPDATES, TRADE_ITEMS, TASKS, VENTS, SUGGESTIONS }));
+      } catch (e) { /* storage unavailable: app still works, just won't remember */ }
+    }
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+        if (!saved) return;
+        const targets = { CROWD_UPDATES, TRADE_ITEMS, TASKS, VENTS, SUGGESTIONS };
+        Object.keys(targets).forEach((k) => {
+          if (!Array.isArray(saved[k])) return;
+          targets[k].splice(0, targets[k].length, ...saved[k]);
+          targets[k].forEach((item) => { if (item && item.time === 'Just now') item.time = 'Earlier'; });
+        });
+      } catch (e) { /* ignore corrupted saved data */ }
+    }
+    function resetDemoData() {
+      try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+      location.reload();
+    }
 
     // ==================== INITIALIZATION ====================
     function initApp() {
+      loadState();
+      renderFilters('match');
+      renderFilters('comm');
       renderStatusPills();
+      updateSignalBanner();
       renderAskFeed();
       renderTrade();
       renderCommunity();
@@ -1173,11 +1221,77 @@
     }
 
     // ==================== MAP FUNCTIONS ====================
+    // ---------- Signal / connection status ----------
+    function getConnectionLevel() {
+      if (navigator.onLine === false) return 'offline';
+      const c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      if (c) {
+        if (['slow-2g', '2g'].includes(c.effectiveType)) return 'low';
+        if (typeof c.downlink === 'number' && c.downlink > 0 && c.downlink < 0.7) return 'low';
+        if (typeof c.rtt === 'number' && c.rtt > 1200) return 'low';
+      }
+      return 'good';
+    }
+
+    function updateSignalBanner() {
+      const level = getConnectionLevel();
+      const box = document.getElementById('signal-banner');
+      const text = document.getElementById('signal-banner-text');
+      const btn = document.getElementById('signal-report-btn');
+      if (!box) return;
+      const styles = {
+        good: { bg: 'rgba(255,255,255,0.78)', color: '#14181F', msg: 'Your connection looks good.' },
+        low: { bg: '#FEFFB9', color: '#14181F', msg: 'Low connection detected. Keep updates short; the map still works offline.' },
+        offline: { bg: '#14181F', color: '#FFFFFF', msg: 'No connection. You can still use the map offline.' }
+      };
+      const st = styles[level];
+      box.style.background = st.bg;
+      box.style.color = st.color;
+      text.innerText = st.msg;
+      btn.style.background = level === 'offline' ? '#FEFFB9' : '';
+      btn.style.color = level === 'offline' ? '#14181F' : '';
+    }
+
+    function refreshSignal() {
+      updateSignalBanner();
+      renderStatusPills();
+    }
+
+    function reportSignal() {
+      const data = CAMPUS_PINS[selectedPinKey] || CAMPUS_PINS.b2;
+      const spot = data.title.split('·')[0].trim();
+      const tag = getConnectionLevel() === 'offline' ? 'No Signal' : 'Weak Signal';
+      CROWD_UPDATES.unshift({ spot, tag, text: `${tag === 'No Signal' ? 'No signal' : 'Weak signal'} around ${spot}.`, time: 'Just now' });
+      saveState();
+      renderAskFeed();
+      renderStatusPills();
+      const btn = document.getElementById('signal-report-btn');
+      btn.innerText = 'Reported ✓';
+      setTimeout(() => { btn.innerText = 'Report weak signal'; }, 2500);
+    }
+
+    window.addEventListener('online', refreshSignal);
+    window.addEventListener('offline', refreshSignal);
+    (navigator.connection || {}).onchange = refreshSignal;
+
     function renderStatusPills() {
       const wrap = document.getElementById('map-status-pills');
-      wrap.innerHTML = STATUS_PILLS.map(
-        (txt) => `<span class="shrink-0 px-3 py-1 rounded-full bg-white/85 border border-white text-[11px] font-semibold text-slate-800 shadow-2xs flex items-center gap-1.5">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#83AAD5]"></span>${txt}
+      const pills = STATUS_PILLS.map((txt) => ({ txt, dot: '#83AAD5', bg: '' }));
+      // This phone's own signal, only shown when it is low or offline
+      const level = getConnectionLevel();
+      if (level !== 'good') {
+        pills.unshift({ txt: level === 'offline' ? 'You: No connection' : 'You: Low connection', dot: '#14181F', bg: '#FEFFB9' });
+      }
+      // Latest signal report from other students
+      const report = CROWD_UPDATES.find((u) => u.tag === 'Weak Signal' || u.tag === 'No Signal');
+      if (report) {
+        pills.splice(level !== 'good' ? 1 : 0, 0, {
+          txt: `${report.spot}: ${report.tag === 'No Signal' ? 'No signal' : 'Weak signal'}`, dot: '#14181F', bg: '#FEFFB9'
+        });
+      }
+      wrap.innerHTML = pills.map(
+        (p) => `<span class="shrink-0 px-3 py-1 rounded-full bg-white/85 border border-white text-[11px] font-semibold text-slate-800 shadow-2xs flex items-center gap-1.5"${p.bg ? ` style="background:${p.bg};"` : ''}>
+          <span class="w-1.5 h-1.5 rounded-full" style="background:${p.dot};"></span>${escapeHtml(p.txt)}
         </span>`
       ).join('');
     }
@@ -1216,25 +1330,10 @@
       document.getElementById('navigation-steps').classList.add('hidden');
     }
 
-    function handleMapUpload(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        document.getElementById('uploaded-map-img').src = e.target.result;
-        document.getElementById('uploaded-map-wrapper').classList.remove('hidden');
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function resetCustomMap() {
-      document.getElementById('uploaded-map-wrapper').classList.add('hidden');
-      document.getElementById('uploaded-map-img').src = '';
-    }
-
-    function openAskModal() {
+    function openStatusModal() {
       const data = CAMPUS_PINS[selectedPinKey] || CAMPUS_PINS.b2;
-      document.getElementById('ask-modal-title').innerText = 'Ask Crowd · ' + data.title;
+      document.getElementById('ask-modal-title').innerText = 'Status · ' + data.title;
+      updateSignalBanner();
       openModal('modal-ask');
     }
 
@@ -1243,10 +1342,10 @@
       list.innerHTML = CROWD_UPDATES.map(
         (u) => `<div class="bg-white/85 rounded-2xl p-2.5 border border-white">
           <div class="flex items-center justify-between">
-            <span class="font-bold text-slate-900">${u.spot}</span>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full text-slate-900" style="background:#FEFFB9;">${u.tag}</span>
+            <span class="font-bold text-slate-900">${escapeHtml(u.spot)}</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full text-slate-900" style="background:#FEFFB9;">${escapeHtml(u.tag)}</span>
           </div>
-          <p class="text-slate-700 mt-1">${u.text}</p>
+          <p class="text-slate-700 mt-1">${escapeHtml(u.text)}</p>
           <span class="text-[10px] text-slate-400">${u.time}</span>
         </div>`
       ).join('');
@@ -1261,19 +1360,98 @@
       const data = CAMPUS_PINS[selectedPinKey] || CAMPUS_PINS.b2;
       CROWD_UPDATES.unshift({ spot: data.title.split('·')[0].trim(), tag, text: val, time: 'Just now' });
       input.value = '';
+      saveState();
       renderAskFeed();
+      renderStatusPills();
     }
 
     // ==================== MATCH FUNCTIONS ====================
-    function setMatchPref(pref, btn) {
-      matchPref = pref;
-      document.querySelectorAll('.match-pref').forEach((b) => {
-        b.classList.remove('bg-slate-900', 'text-white', 'font-bold');
-        b.classList.add('bg-white/80', 'text-slate-900', 'font-semibold');
-      });
-      btn.classList.remove('bg-white/80', 'text-slate-900', 'font-semibold');
-      btn.classList.add('bg-slate-900', 'text-white', 'font-bold');
+    // ==================== SHARED FILTERS (Match + Community) ====================
+    const CHIP_ON = 'bg-slate-900 text-white font-bold';
+    const CHIP_OFF = 'bg-white/80 text-slate-900 font-semibold border border-white';
+
+    function chipBtn(scope, group, val, label, small) {
+      const size = small ? 'px-2.5 py-1 text-[11px]' : 'px-3 py-1.5 text-xs';
+      return `<button type="button" data-f-scope="${scope}" data-f-group="${group}" data-f-val="${escapeHtml(val)}" class="pill-btn ${size} ${CHIP_OFF}">${escapeHtml(label)}</button>`;
     }
+
+    function renderFilters(scope) {
+      const row = (title, inner) => `<div><p class="text-[11px] font-bold text-slate-700 mb-1.5">${title}</p><div class="flex flex-wrap gap-1.5">${inner}</div></div>`;
+      const gender = row('Filter · Gender <span class="font-medium text-slate-500">(pick one or more)</span>',
+        chipBtn(scope, 'gender', 'All', 'All') + GENDER_OPTS.map((g) => chipBtn(scope, 'gender', g, g)).join(''));
+      const year = row('Filter · Year Level',
+        chipBtn(scope, 'year', 'All', 'All') + YEAR_OPTS.map((y) => chipBtn(scope, 'year', y, y + ' Yr')).join(''));
+      const college = row('Filter · Program / College',
+        chipBtn(scope, 'college', 'All', 'All') +
+        COLLEGES.map((c) => chipBtn(scope, 'college', c.v, c.t)).join('') +
+        `<button type="button" data-f-scope="${scope}" data-f-group="others" data-f-val="" class="pill-btn px-3 py-1.5 text-xs ${CHIP_OFF}">Others ▾</button>`);
+      const panel = `<div id="${scope}-others" class="hidden max-h-52 overflow-y-auto rounded-2xl bg-white/60 border border-white p-2.5 space-y-2.5">` +
+        PROGRAM_GROUPS.map((g) => `<div><p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500 mb-1">${escapeHtml(g.title)}</p><div class="flex flex-wrap gap-1.5">${
+          g.programs.map((p) => chipBtn(scope, 'program', p, p, true)).join('')}</div></div>`).join('') +
+        '</div>';
+      const controls = `<div class="flex items-center justify-between gap-2 pt-0.5">${
+        scope === 'match'
+          ? `<button type="button" data-f-scope="${scope}" data-f-group="exact" data-f-val="" class="pill-btn px-3 py-1.5 text-[11px] ${CHIP_OFF}">Exact matches only: Off</button>`
+          : '<span class="text-[10.5px] text-slate-500">Tap chips to add or remove</span>'}
+        <button type="button" data-f-scope="${scope}" data-f-group="reset" data-f-val="" class="pill-btn px-2.5 py-1.5 text-[11px] font-bold underline text-slate-700">Reset filters</button></div>`;
+      document.getElementById(scope + '-filters').innerHTML = gender + year + college + panel + controls;
+      paintFilters(scope);
+    }
+
+    function paintFilters(scope) {
+      const st = FILTER_STATE[scope];
+      const paint = (b, on) => {
+        CHIP_ON.split(' ').forEach((c) => b.classList.toggle(c, on));
+        CHIP_OFF.split(' ').forEach((c) => b.classList.toggle(c, !on));
+      };
+      document.querySelectorAll(`#${scope}-filters [data-f-group]`).forEach((b) => {
+        const g = b.dataset.fGroup;
+        const v = b.dataset.fVal;
+        if (g === 'gender' || g === 'year') paint(b, v === 'All' ? st[g].size === 0 : st[g].has(v));
+        else if (g === 'college') paint(b, v === 'All' ? st.college.size === 0 && st.program.size === 0 : st.college.has(v));
+        else if (g === 'program') paint(b, st.program.has(v));
+        else if (g === 'others') {
+          b.innerText = `Others${st.program.size ? ' (' + st.program.size + ')' : ''} ${st.othersOpen ? '▴' : '▾'}`;
+          paint(b, st.othersOpen || st.program.size > 0);
+        } else if (g === 'exact') {
+          b.innerText = `Exact matches only: ${st.exact ? 'On' : 'Off'}`;
+          paint(b, st.exact);
+        } else if (g === 'reset') {
+          b.classList.remove('bg-white/80', 'border');
+        }
+      });
+      const panel = document.getElementById(scope + '-others');
+      if (panel) panel.classList.toggle('hidden', !st.othersOpen);
+    }
+
+    // One click handler for every filter chip on both tabs
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-f-group]');
+      if (!btn) return;
+      const scope = btn.dataset.fScope;
+      const group = btn.dataset.fGroup;
+      const val = btn.dataset.fVal;
+      const st = FILTER_STATE[scope];
+      if (group === 'others') {
+        st.othersOpen = !st.othersOpen;
+      } else if (group === 'exact') {
+        st.exact = !st.exact;
+      } else if (group === 'reset') {
+        ['gender', 'year', 'college', 'program'].forEach((k) => st[k].clear());
+        st.exact = false;
+        st.othersOpen = false;
+        if (scope === 'match') document.getElementById('match-empty-msg').classList.add('hidden');
+      } else if (val === 'All') {
+        st[group].clear();
+        if (group === 'college') st.program.clear();
+      } else if (st[group].has(val)) {
+        st[group].delete(val);
+      } else {
+        st[group].add(val);
+      }
+      paintFilters(scope);
+      if (scope === 'comm') renderCommunity();
+    });
 
     function setMatchMode(mode, btn) {
       matchMode = mode;
@@ -1288,19 +1466,43 @@
     }
 
     function startFindMatch() {
+      const st = FILTER_STATE.match;
+      const okGender = (p) => st.gender.size === 0 || st.gender.has(p.pref);
+      const okYear = (p) => st.year.size === 0 || st.year.has(p.year);
+      const okProg = (p) => (st.college.size === 0 && st.program.size === 0) || st.college.has(p.college) || st.program.has(p.program);
+      let candidates = PEERS_POOL.filter((p) => okGender(p) && okYear(p) && okProg(p));
+      const emptyMsg = document.getElementById('match-empty-msg');
+      emptyMsg.classList.add('hidden');
+
+      // Exact mode: nobody fits, so say so instead of showing someone random
+      if (!candidates.length && st.exact) {
+        emptyMsg.classList.remove('hidden');
+        return;
+      }
+
       document.getElementById('match-idle').classList.add('hidden');
       document.getElementById('match-connected').classList.add('hidden');
       document.getElementById('match-scanning').classList.remove('hidden');
-      document.getElementById('match-scan-sub').innerText = `Filtering: ${matchPref} · ${matchMode}`;
+      const parts = [];
+      if (st.gender.size) parts.push([...st.gender].join('/'));
+      parts.push(st.year.size ? `${[...st.year].join('/')} Yr` : 'All years');
+      const progs = [...st.college, ...st.program];
+      parts.push(progs.length ? (progs.length > 2 ? `${progs.length} programs` : progs.join('/')) : 'All programs');
+      document.getElementById('match-scan-sub').innerText = `Filtering: ${parts.join(' · ')} · ${matchMode}`;
 
       setTimeout(() => {
-        const candidates = matchPref === 'All'
-          ? PEERS_POOL
-          : PEERS_POOL.filter((p) => p.pref === matchPref);
-        const chosen = candidates[Math.floor(Math.random() * candidates.length)] || PEERS_POOL[0];
+        let closest = false;
+        if (!candidates.length) {
+          // Relax year first, then program, but keep the gender choice as long as possible
+          closest = true;
+          candidates = PEERS_POOL.filter((p) => okGender(p) && okProg(p));
+          if (!candidates.length) candidates = PEERS_POOL.filter(okGender);
+          if (!candidates.length) candidates = PEERS_POOL;
+        }
+        const chosen = candidates[Math.floor(Math.random() * candidates.length)];
 
         document.getElementById('peer-name').innerText = chosen.name;
-        document.getElementById('peer-meta').innerText = `${chosen.spot} · ${matchMode}`;
+        document.getElementById('peer-meta').innerText = `${chosen.spot} · ${matchMode}${closest ? ' · closest match' : ''}`;
         document.getElementById('match-scanning').classList.add('hidden');
         document.getElementById('match-connected').classList.remove('hidden');
       }, 1100);
@@ -1347,13 +1549,13 @@
         const badgeText = item.cat === 'Free-Box' || item.cat === 'Yes Sign' ? 'text-slate-900' : 'text-white';
         return `<div class="masonry-item glass-card p-3.5 space-y-2">
           <div class="flex items-center justify-between gap-1">
-            <span class="text-[9.5px] font-bold px-2 py-0.5 rounded-full ${badgeText}" style="background:${badgeBg};">${item.cat}</span>
-            <span class="text-[11px] font-extrabold text-slate-900">${item.price}</span>
+            <span class="text-[9.5px] font-bold px-2 py-0.5 rounded-full ${badgeText}" style="background:${badgeBg};">${escapeHtml(item.cat)}</span>
+            <span class="text-[11px] font-extrabold text-slate-900">${escapeHtml(item.price)}</span>
           </div>
-          <h4 class="text-xs font-bold text-slate-900 leading-snug">${item.title}</h4>
-          <p class="text-[10.5px] text-slate-600">Pin: ${item.spot}</p>
+          <h4 class="text-xs font-bold text-slate-900 leading-snug">${escapeHtml(item.title)}</h4>
+          <p class="text-[10.5px] text-slate-600">Pin: ${escapeHtml(item.spot)}</p>
           <div class="pt-1 border-t border-white flex items-center justify-between">
-            <span class="text-[10px] font-semibold text-slate-500">${item.seller}</span>
+            <span class="text-[10px] font-semibold text-slate-500">${escapeHtml(item.seller)}</span>
             <button onclick="claimTradeItem(${idx}, this)" class="pill-btn px-2.5 py-1 bg-slate-900 text-white text-[10px] font-bold">
               Ping
             </button>
@@ -1381,47 +1583,43 @@
       document.getElementById('trade-price').value = '';
       document.getElementById('trade-spot').value = '';
       closeModal('modal-trade');
+      saveState();
       renderTrade();
     }
 
     // ==================== COMMUNITY FUNCTIONS ====================
-    function filterCommIdentity(id, btn) {
-      commIdentity = id;
-      document.querySelectorAll('.comm-id').forEach((b) => {
-        b.classList.remove('bg-slate-900', 'text-white', 'font-bold');
-        b.classList.add('bg-white/80', 'text-slate-900', 'font-semibold');
-      });
-      btn.classList.remove('bg-white/80', 'text-slate-900', 'font-semibold');
-      btn.classList.add('bg-slate-900', 'text-white', 'font-bold');
-      renderCommunity();
-    }
-
-    function switchCommSection(sec, btn) {
-      ['permits', 'donations', 'organizer'].forEach((s) => {
-        document.getElementById('comm-' + s).classList.toggle('hidden', s !== sec);
-      });
-      document.querySelectorAll('.comm-sec').forEach((b) => {
+    function switchMentalSection(sec, btn) {
+      document.getElementById('vent-feed').classList.toggle('hidden', sec !== 'vent');
+      document.getElementById('mental-bigay').classList.toggle('hidden', sec !== 'bigay');
+      document.querySelectorAll('.mental-sec').forEach((b) => {
         b.classList.remove('bg-slate-900', 'text-white', 'font-bold');
         b.classList.add('text-slate-900', 'font-semibold');
       });
+      btn.classList.remove('text-slate-900', 'font-semibold');
       btn.classList.add('bg-slate-900', 'text-white', 'font-bold');
     }
 
     function renderCommunity() {
-      const filteredPermits = commIdentity === 'All'
-        ? PERMIT_POSTS
-        : PERMIT_POSTS.filter((p) => p.identity === commIdentity || p.identity === 'All');
+      const st = FILTER_STATE.comm;
+      // Picking a specific program also counts as picking its college
+      const colleges = new Set(st.college);
+      st.program.forEach((p) => colleges.add(PROGRAM_TO_COLLEGE[p]));
+      const filteredPermits = PERMIT_POSTS.filter((p) =>
+        (st.gender.size === 0 || p.identity === 'All' || st.gender.has(p.identity)) &&
+        (st.year.size === 0 || p.year === 'All' || st.year.has(p.year)) &&
+        (colleges.size === 0 || p.college === 'All' || colleges.has(p.college))
+      );
 
-      document.getElementById('comm-permits').innerHTML = filteredPermits.map(
+      document.getElementById('comm-permits').innerHTML = filteredPermits.length ? filteredPermits.map(
         (p) => `<div class="glass-card p-3.5 space-y-1.5">
           <div class="flex items-center justify-between">
-            <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full text-slate-900" style="background:#FEFFB9;">${p.office}</span>
-            <span class="text-[10px] font-bold text-slate-600">${p.identity}</span>
+            <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full text-slate-900" style="background:#FEFFB9;">${escapeHtml(p.office)}</span>
+            <span class="text-[10px] font-bold text-slate-600">${escapeHtml([p.college, p.identity].filter((x) => x !== 'All').join(' · ') || 'All')}</span>
           </div>
-          <h4 class="text-xs font-bold text-slate-900">${p.title}</h4>
-          <p class="text-[11px] text-slate-600 leading-relaxed">${p.desc}</p>
+          <h4 class="text-xs font-bold text-slate-900">${escapeHtml(p.title)}</h4>
+          <p class="text-[11px] text-slate-600 leading-relaxed">${escapeHtml(p.desc)}</p>
         </div>`
-      ).join('');
+      ).join('') : '<div class="glass-card p-4 text-xs text-slate-700 text-center">No announcements match these filters yet. Try “Reset filters.”</div>';
 
       document.getElementById('comm-donations').innerHTML = DONATION_POSTS.map(
         (d) => `<div class="glass-card p-3.5 space-y-2">
@@ -1446,13 +1644,14 @@
           <span class="w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold ${t.done ? 'bg-slate-900 text-white' : 'border border-slate-400'}">
             ${t.done ? '✓' : ''}
           </span>
-          <span class="text-xs ${t.done ? 'line-through text-slate-400' : 'font-semibold text-slate-800'}">${t.text}</span>
+          <span class="text-xs ${t.done ? 'line-through text-slate-400' : 'font-semibold text-slate-800'}">${escapeHtml(t.text)}</span>
         </div>`
       ).join('');
     }
 
     function toggleTask(index) {
       TASKS[index].done = !TASKS[index].done;
+      saveState();
       renderTasks();
     }
 
@@ -1463,6 +1662,7 @@
       if (!val) return;
       TASKS.unshift({ text: val, done: false });
       input.value = '';
+      saveState();
       renderTasks();
     }
 
@@ -1471,10 +1671,10 @@
       document.getElementById('vent-feed').innerHTML = VENTS.map(
         (v, i) => `<div class="glass-card p-4 space-y-2.5">
           <div class="flex items-center justify-between">
-            <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full text-slate-900" style="background:#FEFFB9;">${v.tag}</span>
+            <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full text-slate-900" style="background:#FEFFB9;">${escapeHtml(v.tag)}</span>
             <span class="text-[10px] text-slate-500">Anonymous · ${v.time}</span>
           </div>
-          <p class="text-xs text-slate-800 leading-relaxed">${v.text}</p>
+          <p class="text-xs text-slate-800 leading-relaxed">${escapeHtml(v.text)}</p>
           <div class="flex items-center justify-between pt-1">
             <span class="text-[10.5px] text-slate-500">Safe wall · No replies</span>
             <button onclick="sendHug(${i})" class="pill-btn px-3 py-1 bg-white/90 border border-white text-[11px] font-bold text-slate-900 shadow-2xs">
@@ -1487,6 +1687,7 @@
 
     function sendHug(idx) {
       VENTS[idx].hugs += 1;
+      saveState();
       renderVents();
     }
 
@@ -1498,6 +1699,7 @@
       VENTS.unshift({ tag, text, hugs: 1, time: 'Just now' });
       document.getElementById('vent-text').value = '';
       closeModal('modal-vent');
+      saveState();
       renderVents();
     }
 
@@ -1505,7 +1707,7 @@
     function renderSuggestions() {
       document.getElementById('suggestion-list').innerHTML = SUGGESTIONS.map(
         (s) => `<div class="bg-white/85 rounded-2xl p-3 border border-white flex items-center justify-between gap-2">
-          <p class="text-slate-800">${s.text}</p>
+          <p class="text-slate-800">${escapeHtml(s.text)}</p>
           <span class="text-[10px] font-semibold text-slate-400 shrink-0">${s.time}</span>
         </div>`
       ).join('');
@@ -1518,6 +1720,7 @@
       if (!val) return;
       SUGGESTIONS.unshift({ text: val, time: 'Just now' });
       input.value = '';
+      saveState();
       renderSuggestions();
     }
 
@@ -1607,7 +1810,7 @@
       } else {
         title.innerText = 'Project Goals · GE07 STS';
         body.innerHTML = `<p><strong>1. Frictionless Wayfinding:</strong> Help students locate B1–B8, SNAGAH, Quadrangle, and working facilities fast.</p>
-          <p><strong>2. Safe Peer Connection:</strong> Verified vacant-block pairing with inclusive preference filters.</p>
+          <p><strong>2. Safe Peer Connection:</strong> Verified vacant-block pairing filtered by year level and program.</p>
           <p><strong>3. Circular Campus Economy:</strong> Anti-consumerist barter, buy/sell, and ₱0 free-box sharing to ease student allowance stress.</p>
           <p><strong>4. Student Well-Being:</strong> Centralized permits, Bigay-daan drives, and an anonymous vent wall.</p>`;
       }
@@ -1644,13 +1847,19 @@
     }
 
     function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, (m) => ({
+      return String(str).replace(/[&<>"']/g, (m) => ({
         '&': '&amp;',
         '<': '&lt;',
         '>': '&gt;',
         '"': '&quot;',
         "'": '&#39;'
       }[m]));
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
     }
 
     window.onload = initApp;
