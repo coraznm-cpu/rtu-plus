@@ -89,6 +89,21 @@
       }
     }
 
+    /* Lift app slightly higher on mobile/iOS viewports so it never feels sunk down */
+    @media (max-width: 479px) {
+      body {
+        align-items: flex-start;
+        padding: env(safe-area-inset-top, 10px) 10px calc(env(safe-area-inset-bottom, 12px) + 18px) 10px;
+      }
+      .app-frame {
+        height: calc(100dvh - env(safe-area-inset-top, 10px) - env(safe-area-inset-bottom, 12px) - 22px);
+        max-height: none;
+        border-radius: 34px;
+        border: 1.5px solid rgba(255, 255, 255, 0.9);
+        box-shadow: 0 16px 38px rgba(20, 24, 31, 0.1);
+      }
+    }
+
     /* Frosted Glass Surfaces */
     .glass-card {
       background: var(--glass-bg);
