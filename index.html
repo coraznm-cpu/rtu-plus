@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#83AAD5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -44,7 +44,15 @@
       display: flex;
       justify-content: center;
       align-items: center;
+      touch-action: pan-x pan-y;
+      -webkit-text-size-adjust: 100%;
       transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    html {
+      touch-action: manipulation;
+      font-size: 16px;
+      transition: font-size 0.2s ease;
     }
 
     /* Mobile App Shell */
@@ -1188,6 +1196,32 @@
         </div>
 
         <div class="space-y-2.5 text-xs">
+          <!-- Font Size / App Zoom Selector -->
+          <div class="bg-white/85 rounded-2xl p-3.5 border border-white space-y-2">
+            <div class="flex items-center justify-between">
+              <p class="font-bold text-slate-900">Text Size / Zoom</p>
+              <span id="zoom-level-label" class="text-[10.5px] font-bold text-slate-600">100%</span>
+            </div>
+            <div class="grid grid-cols-4 gap-1.5" id="zoom-options-group">
+              <button type="button" onclick="setZoomScale(0.9)" data-zoom="0.9"
+                      class="zoom-opt pill-btn py-1.5 text-[11px] font-semibold bg-white border border-white text-slate-900">
+                90%
+              </button>
+              <button type="button" onclick="setZoomScale(1)" data-zoom="1"
+                      class="zoom-opt pill-btn py-1.5 text-[11px] font-bold bg-slate-900 text-white">
+                100%
+              </button>
+              <button type="button" onclick="setZoomScale(1.1)" data-zoom="1.1"
+                      class="zoom-opt pill-btn py-1.5 text-[11px] font-semibold bg-white border border-white text-slate-900">
+                110%
+              </button>
+              <button type="button" onclick="setZoomScale(1.25)" data-zoom="1.25"
+                      class="zoom-opt pill-btn py-1.5 text-[11px] font-semibold bg-white border border-white text-slate-900">
+                125%
+              </button>
+            </div>
+          </div>
+
           <!-- Background Music Toggle -->
           <div class="bg-white/85 rounded-2xl p-3.5 border border-white flex items-center justify-between gap-3">
             <p class="font-bold text-slate-900">Background Music</p>
@@ -1497,7 +1531,9 @@
     let soundEnabled = true;
     let bgmEnabled = false;
     let darkModeEnabled = false;
+    let appZoomScale = 1;
     let audioCtx = null;
+    let iosAudioUnlocked = false;
 
     // Cozy Minecraft/C418-inspired Procedural Felt Piano & Nature Breeze Engine
     let bgmTimer = null;
@@ -1505,15 +1541,42 @@
     let bgmMasterGain = null;
     let breezeNode = null;
 
-    function ensureAudioContext() {
+    // Prevent iOS Safari pinch-to-zoom & double-tap zoom gestures cleanly
+    document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
+    document.addEventListener('gesturechange', (e) => e.preventDefault(), { passive: false });
+    document.addEventListener('gestureend', (e) => e.preventDefault(), { passive: false });
+    document.addEventListener('touchmove', (e) => {
+      if (e.touches && e.touches.length > 1) e.preventDefault();
+    }, { passive: false });
+
+    function unlockIosAudio() {
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
       if (!AudioContextClass) return null;
-      if (!audioCtx) audioCtx = new AudioContextClass();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
+      if (!audioCtx) {
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      if (!iosAudioUnlocked && audioCtx) {
+        try {
+          // Play an inaudible 1-sample buffer directly inside the touch/click event to unlock iOS Web Audio hardware
+          const silentBuffer = audioCtx.createBuffer(1, 1, 22050);
+          const source = audioCtx.createBufferSource();
+          source.buffer = silentBuffer;
+          source.connect(audioCtx.destination);
+          source.start(0);
+          iosAudioUnlocked = true;
+        } catch (e) {}
+      }
       return audioCtx;
     }
 
-    function playFeltPianoNote(freq, duration = 4.2, volume = 0.055) {
+    function ensureAudioContext() {
+      return unlockIosAudio();
+    }
+
+    function playFeltPianoNote(freq, duration = 4.2, volume = 0.14) {
       const ctx = ensureAudioContext();
       if (!ctx || !bgmMasterGain) return;
       const now = ctx.currentTime;
@@ -1531,15 +1594,15 @@
       subOsc.frequency.setValueAtTime(freq * 2, now);
 
       const subGain = ctx.createGain();
-      subGain.gain.setValueAtTime(0.08, now);
+      subGain.gain.setValueAtTime(0.12, now);
 
       filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(920, now);
-      filter.frequency.exponentialRampToValueAtTime(340, now + duration);
+      filter.frequency.setValueAtTime(1100, now);
+      filter.frequency.exponentialRampToValueAtTime(420, now + duration);
 
       // Slow cozy attack & long ambient release
       env.gain.setValueAtTime(0.0001, now);
-      env.gain.linearRampToValueAtTime(volume, now + 0.14);
+      env.gain.linearRampToValueAtTime(volume, now + 0.12);
       env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
       osc.connect(filter);
@@ -1560,8 +1623,8 @@
       if (bgmTimer) return;
 
       bgmMasterGain = ctx.createGain();
-      bgmMasterGain.gain.setValueAtTime(0.001, ctx.currentTime);
-      bgmMasterGain.gain.linearRampToValueAtTime(0.85, ctx.currentTime + 1.5);
+      bgmMasterGain.gain.setValueAtTime(0.01, ctx.currentTime);
+      bgmMasterGain.gain.linearRampToValueAtTime(1.0, ctx.currentTime + 0.6);
       bgmMasterGain.connect(ctx.destination);
 
       // Soft filtered pink-ish breeze layer
@@ -1574,7 +1637,7 @@
         b0 = 0.99765 * b0 + white * 0.0990460;
         b1 = 0.96300 * b1 + white * 0.2965164;
         b2 = 0.57000 * b2 + white * 1.0526913;
-        data[i] = (b0 + b1 + b2 + white * 0.1848) * 0.012;
+        data[i] = (b0 + b1 + b2 + white * 0.1848) * 0.018;
       }
 
       breezeNode = ctx.createBufferSource();
@@ -1583,10 +1646,10 @@
 
       const breezeFilter = ctx.createBiquadFilter();
       breezeFilter.type = 'lowpass';
-      breezeFilter.frequency.setValueAtTime(380, ctx.currentTime);
+      breezeFilter.frequency.setValueAtTime(420, ctx.currentTime);
 
       const breezeGain = ctx.createGain();
-      breezeGain.gain.setValueAtTime(0.18, ctx.currentTime);
+      breezeGain.gain.setValueAtTime(0.24, ctx.currentTime);
 
       breezeNode.connect(breezeFilter);
       breezeFilter.connect(breezeGain);
@@ -1606,11 +1669,11 @@
       ];
 
       bgmStep = 0;
-      playFeltPianoNote(melodyNotes[0], 4.5, 0.05);
+      playFeltPianoNote(melodyNotes[0], 4.5, 0.14);
       bgmTimer = setInterval(() => {
         if (!bgmEnabled) return;
         bgmStep = (bgmStep + 1) % melodyNotes.length;
-        playFeltPianoNote(melodyNotes[bgmStep], 4.5, 0.05);
+        playFeltPianoNote(melodyNotes[bgmStep], 4.5, 0.14);
       }, 2800);
     }
 
@@ -1706,7 +1769,7 @@
         osc.frequency.setValueAtTime(520, now);
         osc.frequency.exponentialRampToValueAtTime(1180, now + 0.085);
         gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.08, now + 0.015);
+        gain.gain.linearRampToValueAtTime(0.16, now + 0.015);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
         osc.connect(gain);
         gain.connect(ctx.destination);
@@ -1727,7 +1790,14 @@
       }, 680);
     }
 
+    // Unlock iOS Web Audio on the very first touchstart or pointerdown
+    document.addEventListener('touchstart', () => {
+      unlockIosAudio();
+      if (bgmEnabled && !bgmTimer) startCozyNatureBgm();
+    }, { passive: true, capture: true });
+
     document.addEventListener('click', (e) => {
+      unlockIosAudio();
       if (e.target.closest('button, label[for]')) {
         playWaterDropSound();
         // Resume BGM automatically on first user gesture if user previously left BGM On
@@ -1744,6 +1814,7 @@
           if (typeof p.soundEnabled === 'boolean') soundEnabled = p.soundEnabled;
           if (typeof p.bgmEnabled === 'boolean') bgmEnabled = p.bgmEnabled;
           if (typeof p.darkModeEnabled === 'boolean') darkModeEnabled = p.darkModeEnabled;
+          if (typeof p.appZoomScale === 'number') appZoomScale = p.appZoomScale;
         }
       } catch (e) {}
       applyPrefsUI();
@@ -1751,12 +1822,29 @@
 
     function savePrefs() {
       try {
-        localStorage.setItem(PREFS_KEY, JSON.stringify({ soundEnabled, bgmEnabled, darkModeEnabled }));
+        localStorage.setItem(PREFS_KEY, JSON.stringify({ soundEnabled, bgmEnabled, darkModeEnabled, appZoomScale }));
       } catch (e) {}
+    }
+
+    function setZoomScale(scale) {
+      appZoomScale = scale;
+      savePrefs();
+      applyPrefsUI();
     }
 
     function applyPrefsUI() {
       document.body.classList.toggle('dark-mode', darkModeEnabled);
+      document.documentElement.style.fontSize = (16 * appZoomScale) + 'px';
+
+      const zoomLabel = document.getElementById('zoom-level-label');
+      if (zoomLabel) {
+        zoomLabel.innerText = Math.round(appZoomScale * 100) + '%';
+      }
+      document.querySelectorAll('.zoom-opt').forEach((btn) => {
+        const active = parseFloat(btn.dataset.zoom) === appZoomScale;
+        btn.className = `zoom-opt pill-btn py-1.5 text-[11px] ${active ? 'font-bold bg-slate-900 text-white' : 'font-semibold bg-white border border-white text-slate-900'}`;
+      });
+
       const soundBtn = document.getElementById('toggle-sound-btn');
       const bgmBtn = document.getElementById('toggle-bgm-btn');
       const darkBtn = document.getElementById('toggle-dark-btn');
