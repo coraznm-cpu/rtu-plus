@@ -53,6 +53,8 @@
       touch-action: manipulation;
       font-size: 16px;
       transition: font-size 0.2s ease;
+    }
+
     /* App Viewport Shell (Full-Screen Fit) */
     .app-frame {
       width: 100%;
@@ -1299,6 +1301,9 @@
       </div>
     </div>
 
+    <!-- Hidden YouTube Audio Player for "Linger - The Cranberries - Piano Cover" (D0yLRBmlwjc) -->
+    <div id="yt-bgm-host" class="fixed -left-[9999px] -top-[9999px] w-1 h-1 opacity-0 pointer-events-none overflow-hidden" aria-hidden="true"></div>
+
   </div>
 
   <script>
@@ -1597,6 +1602,61 @@
     let breezeNode = null;
     let bgmStep = 0;
     let jazzBar = 0;
+    const YT_BGM_VIDEO_ID = 'D0yLRBmlwjc';
+    let ytPlayer = null;
+    let ytPlayerReady = false;
+    let ytApiRequested = false;
+
+    function initYtBgmPlayer() {
+      if (ytPlayer || ytApiRequested) return;
+      ytApiRequested = true;
+
+      window.onYouTubeIframeAPIReady = function () {
+        const host = document.getElementById('yt-bgm-host');
+        if (!host || !window.YT || !window.YT.Player) return;
+        ytPlayer = new YT.Player('yt-bgm-host', {
+          height: '1',
+          width: '1',
+          videoId: YT_BGM_VIDEO_ID,
+          playerVars: {
+            autoplay: bgmEnabled ? 1 : 0,
+            controls: 0,
+            loop: 1,
+            playlist: YT_BGM_VIDEO_ID,
+            playsinline: 1,
+            rel: 0,
+            modestbranding: 1
+          },
+          events: {
+            onReady: function (e) {
+              ytPlayerReady = true;
+              e.target.setVolume(22);
+              if (bgmEnabled) {
+                e.target.unMute();
+                e.target.playVideo();
+              }
+            },
+            onStateChange: function (e) {
+              if (e.data === YT.PlayerState.PLAYING) {
+                // Stop offline fallback synth once real YouTube piano cover starts streaming
+                stopFallbackSynthBgm();
+              } else if (e.data === YT.PlayerState.ENDED && bgmEnabled) {
+                e.target.seekTo(0);
+                e.target.playVideo();
+              }
+            },
+            onError: function () {
+              ytPlayerReady = false;
+              if (bgmEnabled) startFallbackSynthBgm();
+            }
+          }
+        });
+      };
+
+      const tag = document.createElement('script');
+      tag.src = 'https://www.youtube.com/iframe_api';
+      document.head.appendChild(tag);
+    }
 
     // Prevent iOS Safari pinch-to-zoom & double-tap zoom gestures cleanly
     document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
@@ -1648,10 +1708,10 @@
       return URL.createObjectURL(new Blob([buffer], { type: 'audio/wav' }));
     }
 
-    // Create a seamless looping jazz chord & melody WAV track for reliable HTML5 media playback
+    // Create a seamless looping solo felt-piano WAV track inspired by "Linger" (The Cranberries)
     function createJazzLoopWavUrl() {
       const sampleRate = 22050;
-      const loopSeconds = 9.6;
+      const loopSeconds = 19.2; // 8 relaxed bars at ~50 BPM so the melody breathes clearly
       const numSamples = Math.floor(sampleRate * loopSeconds);
       const buffer = new ArrayBuffer(44 + numSamples * 2);
       const view = new DataView(buffer);
@@ -1671,40 +1731,62 @@
       writeStr(36, 'data');
       view.setUint32(40, numSamples * 2, true);
 
-      const chords = [
-        [146.83, 220.00, 261.63, 329.63], // Dm9
-        [196.00, 246.94, 293.66, 349.23], // G13
-        [130.81, 196.00, 246.94, 329.63], // Cmaj9
-        [110.00, 207.65, 261.63, 311.13]  // A7#9
+      // Slow, dreamy D - A - C - G chord progression with unhurried left-hand arpeggios (4.8s per chord)
+      const bars = [
+        { root: 146.83, arp: [220.00, 293.66, 369.99, 293.66] }, // D major (D3, A3, D4, F#4)
+        { root: 110.00, arp: [220.00, 277.18, 329.63, 277.18] }, // A major (A2, A3, C#4, E4)
+        { root: 130.81, arp: [196.00, 261.63, 329.63, 261.63] }, // C major (C3, G3, C4, E4)
+        { root: 98.00,  arp: [196.00, 246.94, 293.66, 246.94] }  // G major (G2, G3, B3, D4)
       ];
-      const leadNotes = [
-        { start: 0.0, dur: 2.2, freq: 440.00 },
-        { start: 2.4, dur: 2.2, freq: 392.00 },
-        { start: 4.8, dur: 2.2, freq: 329.63 },
-        { start: 7.2, dur: 2.2, freq: 293.66 }
+
+      // Right-hand "Linger" vocal melody adapted to solo piano at an unhurried ballad tempo
+      const melody = [
+        // Bar 1-2 (D -> A): "If you, if you could return..."
+        { s: 0.6,  d: 1.0, f: 440.00 }, // A4 ("If")
+        { s: 1.5,  d: 1.3, f: 369.99 }, // F#4 ("you,")
+        { s: 2.7,  d: 1.0, f: 440.00 }, // A4 ("if")
+        { s: 3.6,  d: 1.2, f: 369.99 }, // F#4 ("you")
+        { s: 4.8,  d: 1.1, f: 329.63 }, // E4 ("could")
+        { s: 5.8,  d: 1.1, f: 293.66 }, // D4 ("re-")
+        { s: 6.8,  d: 2.6, f: 329.63 }, // E4 ("-turn...")
+        // Bar 3-4 (C -> G): "...don't let it burn, don't let it fade"
+        { s: 10.2, d: 1.0, f: 392.00 }, // G4 ("don't")
+        { s: 11.1, d: 1.3, f: 329.63 }, // E4 ("let")
+        { s: 12.3, d: 1.0, f: 392.00 }, // G4 ("it")
+        { s: 13.2, d: 1.3, f: 329.63 }, // E4 ("burn,")
+        { s: 14.4, d: 1.1, f: 293.66 }, // D4 ("don't")
+        { s: 15.4, d: 1.1, f: 261.63 }, // C4 ("let it")
+        { s: 16.4, d: 2.6, f: 293.66 }  // D4 ("fade...")
       ];
+
+      const pianoTone = (freq, localT, vol) => {
+        if (localT < 0) return 0;
+        const env = Math.min(1, localT / 0.025) * Math.exp(-localT * 1.15);
+        const wave =
+          Math.sin(2 * Math.PI * freq * localT) * 0.78 +
+          Math.sin(2 * Math.PI * freq * 2 * localT) * 0.16 * Math.exp(-localT * 2.6) +
+          Math.sin(2 * Math.PI * freq * 3 * localT) * 0.04 * Math.exp(-localT * 4.8);
+        return wave * env * vol;
+      };
 
       for (let i = 0; i < numSamples; i++) {
         const t = i / sampleRate;
-        const chordIdx = Math.min(3, Math.floor(t / 2.4));
-        const chordLocalT = t - chordIdx * 2.4;
-        const chordEnv = Math.min(1, chordLocalT / 0.14) * Math.exp(-chordLocalT * 0.42);
+        const barIdx = Math.min(3, Math.floor(t / 4.8));
+        const barT = t - barIdx * 4.8;
+        const bar = bars[barIdx];
 
-        let mixed = 0;
-        const cFreqs = chords[chordIdx];
-        for (let c = 0; c < cFreqs.length; c++) {
-          mixed += Math.sin(2 * Math.PI * cFreqs[c] * t) * 0.045 * chordEnv;
-        }
+        // Warm left-hand bass root + gentle slow arpeggio (0.6s per step)
+        let mixed = pianoTone(bar.root, barT, 0.08);
+        const stepIdx = Math.floor(barT / 0.6);
+        const stepT = barT - stepIdx * 0.6;
+        const arpFreq = bar.arp[stepIdx % bar.arp.length];
+        mixed += pianoTone(arpFreq, stepT, 0.05);
 
-        for (let n = 0; n < leadNotes.length; n++) {
-          const note = leadNotes[n];
-          if (t >= note.start && t <= note.start + note.dur) {
-            const nt = t - note.start;
-            const vib = Math.sin(2 * Math.PI * 4.8 * nt) * 1.6 * Math.min(1, nt / 0.6);
-            const f = note.freq + vib;
-            const nEnv = Math.min(1, nt / 0.12) * Math.exp(-nt * 0.55) * 0.13;
-            const saxTone = Math.sin(2 * Math.PI * f * nt) * 0.72 + Math.sin(2 * Math.PI * f * 2 * nt) * 0.22;
-            mixed += saxTone * nEnv;
+        // Right-hand melody
+        for (let m = 0; m < melody.length; m++) {
+          const note = melody[m];
+          if (t >= note.s && t <= note.s + note.d + 1.2) {
+            mixed += pianoTone(note.f, t - note.s, 0.14);
           }
         }
 
@@ -1781,6 +1863,12 @@
           const bp = bgmLoopAudio.play();
           if (bp && typeof bp.catch === 'function') bp.catch(() => {});
         }
+        if (bgmEnabled && ytPlayerReady && ytPlayer && typeof ytPlayer.playVideo === 'function') {
+          try {
+            ytPlayer.unMute();
+            ytPlayer.playVideo();
+          } catch (e) {}
+        }
       } catch (e) {}
       return audioCtx;
     }
@@ -1792,7 +1880,7 @@
     // Play a crisp water-drop sound whenever the user clicks or taps any interactive control
     document.addEventListener('pointerdown', (e) => {
       unlockIosAudio();
-      if (bgmEnabled && !bgmTimer && !bgmLoopAudio) {
+      if (bgmEnabled && !bgmTimer && !bgmLoopAudio && !ytPlayerReady) {
         startCozyNatureBgm();
       }
       if (soundEnabled && e.target && e.target.closest('button, a, [role="button"], .pill-btn, .nav-tab, .pin-chip')) {
@@ -1802,142 +1890,119 @@
 
     document.addEventListener('click', (e) => {
       unlockIosAudio();
-      if (bgmEnabled && !bgmTimer && !bgmLoopAudio) {
+      if (bgmEnabled && !bgmTimer && !bgmLoopAudio && !ytPlayerReady) {
         startCozyNatureBgm();
       }
     }, { passive: true });
 
     document.addEventListener('keydown', () => {
       unlockIosAudio();
-      if (bgmEnabled && !bgmTimer && !bgmLoopAudio) {
+      if (bgmEnabled && !bgmTimer && !bgmLoopAudio && !ytPlayerReady) {
         startCozyNatureBgm();
       }
     }, { passive: true });
 
-    // Warm, breathy calm saxophone voice using a triangle/sawtooth blend + formant-like lowpass sweep
-    function playCalmSaxNote(freq, duration = 3.2, volume = 0.13, slideFromFreq = null) {
+    // Soft, intimate felt-piano note voice (hammer warmth + gentle sustain)
+    function playFeltPianoNote(freq, duration = 2.6, volume = 0.12) {
       const ctx = ensureAudioContext();
       if (!ctx || !bgmMasterGain) return;
       const now = ctx.currentTime;
 
-      const bodyOsc = ctx.createOscillator();
-      const reedOsc = ctx.createOscillator();
-      const breathFilter = ctx.createBiquadFilter();
-      const warmthFilter = ctx.createBiquadFilter();
-      const vibratoOsc = ctx.createOscillator();
-      const vibratoGain = ctx.createGain();
+      const fundOsc = ctx.createOscillator();
+      const overtoneOsc = ctx.createOscillator();
+      const thirdOsc = ctx.createOscillator();
+      const feltFilter = ctx.createBiquadFilter();
+      const overtoneGain = ctx.createGain();
+      const thirdGain = ctx.createGain();
       const env = ctx.createGain();
 
-      // Saxophone body + subtle reed harmonic
-      bodyOsc.type = 'triangle';
-      reedOsc.type = 'sawtooth';
+      fundOsc.type = 'sine';
+      overtoneOsc.type = 'triangle';
+      thirdOsc.type = 'sine';
 
-      if (slideFromFreq && slideFromFreq !== freq) {
-        bodyOsc.frequency.setValueAtTime(slideFromFreq, now);
-        bodyOsc.frequency.exponentialRampToValueAtTime(freq, now + 0.18);
-        reedOsc.frequency.setValueAtTime(slideFromFreq, now);
-        reedOsc.frequency.exponentialRampToValueAtTime(freq, now + 0.18);
-      } else {
-        bodyOsc.frequency.setValueAtTime(freq, now);
-        reedOsc.frequency.setValueAtTime(freq, now);
-      }
+      fundOsc.frequency.setValueAtTime(freq, now);
+      overtoneOsc.frequency.setValueAtTime(freq * 2, now);
+      thirdOsc.frequency.setValueAtTime(freq * 3, now);
 
-      // Gentle late-onset saxophone vibrato
-      vibratoOsc.type = 'sine';
-      vibratoOsc.frequency.setValueAtTime(4.8, now);
-      vibratoGain.gain.setValueAtTime(0.0001, now);
-      vibratoGain.gain.linearRampToValueAtTime(2.2, now + Math.min(0.9, duration * 0.35));
-      vibratoOsc.connect(vibratoGain);
-      vibratoGain.connect(bodyOsc.frequency);
-      vibratoGain.connect(reedOsc.frequency);
+      // Gentle upper-harmonic decay like felt piano hammers
+      overtoneGain.gain.setValueAtTime(0.22, now);
+      overtoneGain.gain.exponentialRampToValueAtTime(0.015, now + 0.65);
 
-      const reedMix = ctx.createGain();
-      reedMix.gain.setValueAtTime(0.24, now);
+      thirdGain.gain.setValueAtTime(0.06, now);
+      thirdGain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
 
-      // Mellow low-pass filter so the sax stays smooth, intimate, and lounge-calm (never harsh)
-      breathFilter.type = 'lowpass';
-      breathFilter.Q.setValueAtTime(1.6, now);
-      breathFilter.frequency.setValueAtTime(520, now);
-      breathFilter.frequency.linearRampToValueAtTime(980, now + 0.25);
-      breathFilter.frequency.exponentialRampToValueAtTime(460, now + duration);
+      feltFilter.type = 'lowpass';
+      feltFilter.frequency.setValueAtTime(1150, now);
+      feltFilter.frequency.exponentialRampToValueAtTime(520, now + duration);
 
-      warmthFilter.type = 'peaking';
-      warmthFilter.frequency.setValueAtTime(340, now);
-      warmthFilter.gain.setValueAtTime(3.0, now);
-
-      // Soft breathy attack & smooth release
+      // Crisp soft hammer attack + natural piano string decay
       env.gain.setValueAtTime(0.0001, now);
-      env.gain.linearRampToValueAtTime(volume, now + 0.16);
-      env.gain.setValueAtTime(volume * 0.88, now + Math.max(0.2, duration - 0.65));
+      env.gain.linearRampToValueAtTime(volume, now + 0.022);
       env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
-      bodyOsc.connect(breathFilter);
-      reedOsc.connect(reedMix);
-      reedMix.connect(breathFilter);
-      breathFilter.connect(warmthFilter);
-      warmthFilter.connect(env);
+      fundOsc.connect(feltFilter);
+      overtoneOsc.connect(overtoneGain);
+      overtoneGain.connect(feltFilter);
+      thirdOsc.connect(thirdGain);
+      thirdGain.connect(feltFilter);
+
+      feltFilter.connect(env);
       env.connect(bgmMasterGain);
 
-      bodyOsc.start(now);
-      reedOsc.start(now);
-      vibratoOsc.start(now);
+      fundOsc.start(now);
+      overtoneOsc.start(now);
+      thirdOsc.start(now);
 
-      const stopAt = now + duration + 0.12;
-      bodyOsc.stop(stopAt);
-      reedOsc.stop(stopAt);
-      vibratoOsc.stop(stopAt);
+      const stopAt = now + duration + 0.1;
+      fundOsc.stop(stopAt);
+      overtoneOsc.stop(stopAt);
+      thirdOsc.stop(stopAt);
     }
 
-    // Soft electric-piano / Rhodes-style jazz chord comping underneath the sax
-    function playJazzChordVoicing(freqs, duration = 4.6, volume = 0.045) {
-      const ctx = ensureAudioContext();
-      if (!ctx || !bgmMasterGain) return;
-      const now = ctx.currentTime;
-
-      freqs.forEach((f, idx) => {
-        const osc = ctx.createOscillator();
-        const filter = ctx.createBiquadFilter();
-        const gain = ctx.createGain();
-
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(f, now + idx * 0.03);
-
-        filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(720, now);
-
-        gain.gain.setValueAtTime(0.0001, now + idx * 0.03);
-        gain.gain.linearRampToValueAtTime(volume, now + idx * 0.03 + 0.14);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-        osc.connect(filter);
-        filter.connect(gain);
-        gain.connect(bgmMasterGain);
-
-        osc.start(now + idx * 0.03);
-        osc.stop(now + duration + 0.12);
+    // Gentle left-hand piano arpeggio for "Linger" (D - A - C - G)
+    function playLingerLeftHandBar(rootFreq, arpNotes) {
+      playFeltPianoNote(rootFreq, 4.6, 0.075);
+      arpNotes.forEach((f, idx) => {
+        setTimeout(() => {
+          if (bgmEnabled) playFeltPianoNote(f, 2.1, 0.045);
+        }, idx * 600);
       });
     }
 
     function startCozyNatureBgm() {
-      const ctx = ensureAudioContext();
-      initIosMediaAudio();
+      initYtBgmPlayer();
 
-      if (!bgmLoopAudio && jazzLoopWavUrl) {
-        bgmLoopAudio = playHtml5Wav(jazzLoopWavUrl, true, 0.42);
-      } else if (bgmLoopAudio && bgmLoopAudio.paused) {
-        const p = bgmLoopAudio.play();
-        if (p && typeof p.catch === 'function') p.catch(() => {});
+      if (navigator.onLine !== false) {
+        if (ytPlayerReady && ytPlayer && typeof ytPlayer.playVideo === 'function') {
+          try {
+            ytPlayer.unMute();
+            ytPlayer.setVolume(22);
+            ytPlayer.playVideo();
+            stopFallbackSynthBgm();
+            return;
+          } catch (e) {}
+        }
       }
 
+      startFallbackSynthBgm();
+    }
+
+    function startFallbackSynthBgm() {
+      initIosMediaAudio();
+      if (jazzLoopWavUrl && !bgmLoopAudio) {
+        bgmLoopAudio = playHtml5Wav(jazzLoopWavUrl, true, 0.24);
+      }
+
+      const ctx = ensureAudioContext();
       if (!ctx) return;
       if (bgmTimer) return;
 
       bgmMasterGain = ctx.createGain();
       bgmMasterGain.gain.setValueAtTime(0.01, ctx.currentTime);
-      bgmMasterGain.gain.linearRampToValueAtTime(1.0, ctx.currentTime + 0.65);
+      bgmMasterGain.gain.linearRampToValueAtTime(0.35, ctx.currentTime + 0.5);
       bgmMasterGain.connect(ctx.destination);
 
-      // Subtle warm lounge air / breeze layer
+      // Subtle warm room tone (felt-piano ambiance)
       const bufferSize = ctx.sampleRate * 3;
       const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
       const data = noiseBuffer.getChannelData(0);
@@ -1947,7 +2012,7 @@
         b0 = 0.99765 * b0 + white * 0.0990460;
         b1 = 0.96300 * b1 + white * 0.2965164;
         b2 = 0.57000 * b2 + white * 1.0526913;
-        data[i] = (b0 + b1 + b2 + white * 0.1848) * 0.012;
+        data[i] = (b0 + b1 + b2 + white * 0.1848) * 0.007;
       }
 
       breezeNode = ctx.createBufferSource();
@@ -1956,61 +2021,66 @@
 
       const breezeFilter = ctx.createBiquadFilter();
       breezeFilter.type = 'lowpass';
-      breezeFilter.frequency.setValueAtTime(360, ctx.currentTime);
+      breezeFilter.frequency.setValueAtTime(320, ctx.currentTime);
 
       const breezeGain = ctx.createGain();
-      breezeGain.gain.setValueAtTime(0.18, ctx.currentTime);
+      breezeGain.gain.setValueAtTime(0.14, ctx.currentTime);
 
       breezeNode.connect(breezeFilter);
       breezeFilter.connect(breezeGain);
       breezeGain.connect(bgmMasterGain);
       breezeNode.start();
 
-      // Smooth late-afternoon jazz progression (Dm9 -> G13 -> Cmaj9 -> A7alt)
-      const jazzChords = [
-        [146.83, 220.00, 261.63, 329.63, 392.00], // Dm9
-        [196.00, 246.94, 293.66, 349.23, 440.00], // G13
-        [130.81, 196.00, 246.94, 293.66, 329.63], // Cmaj9
-        [110.00, 207.65, 261.63, 311.13, 392.00]  // A7#9
+      // The Cranberries — "Linger" (D -> A -> C -> G) at slow ballad tempo
+      const lingerBars = [
+        { root: 146.83, arp: [220.00, 293.66, 369.99, 293.66, 220.00, 293.66, 369.99, 293.66] }, // D
+        { root: 110.00, arp: [220.00, 277.18, 329.63, 277.18, 220.00, 277.18, 329.63, 277.18] }, // A
+        { root: 130.81, arp: [196.00, 261.63, 329.63, 261.63, 196.00, 261.63, 329.63, 261.63] }, // C
+        { root: 98.00,  arp: [196.00, 246.94, 293.66, 246.94, 196.00, 246.94, 293.66, 246.94] }  // G
       ];
 
-      // Saxophone-dominant lead phrase (note freq, duration in sec, optional pickup slide)
-      const saxPhrase = [
-        { freq: 440.00, dur: 3.1, slide: 392.00 }, // A4 (warm breathy entry)
-        { freq: 392.00, dur: 2.2, slide: null },   // G4
-        { freq: 329.63, dur: 3.4, slide: 349.23 }, // E4
-        { freq: 293.66, dur: 2.8, slide: null },   // D4
-        { freq: 392.00, dur: 2.4, slide: 349.23 }, // G4
-        { freq: 493.88, dur: 3.2, slide: 440.00 }, // B4
-        { freq: 440.00, dur: 2.3, slide: null },   // A4
-        { freq: 392.00, dur: 3.6, slide: 440.00 }, // G4
-        { freq: 329.63, dur: 3.2, slide: null },   // E4
-        { freq: 293.66, dur: 2.4, slide: 261.63 }, // D4
-        { freq: 261.63, dur: 3.8, slide: null },   // C4 (calm resolve)
-        { freq: 329.63, dur: 2.6, slide: 293.66 }  // E4 (soft turn)
+      // Right-hand "Linger" vocal melody line (16 half-bar steps, 19.2s relaxed loop)
+      const lingerLead = [
+        { freq: 440.00, dur: 2.0 }, // A4 ("If...")
+        { freq: 369.99, dur: 2.0 }, // F#4 ("...you,")
+        { freq: 440.00, dur: 2.0 }, // A4 ("if...")
+        { freq: 369.99, dur: 2.0 }, // F#4 ("...you")
+        { freq: 329.63, dur: 2.0 }, // E4 ("could")
+        { freq: 293.66, dur: 2.0 }, // D4 ("re-")
+        { freq: 329.63, dur: 3.4 }, // E4 ("-turn...")
+        { freq: null,   dur: 1.2 }, // breath
+        { freq: 392.00, dur: 2.0 }, // G4 ("don't...")
+        { freq: 329.63, dur: 2.0 }, // E4 ("...let")
+        { freq: 392.00, dur: 2.0 }, // G4 ("it")
+        { freq: 329.63, dur: 2.0 }, // E4 ("burn,")
+        { freq: 293.66, dur: 2.0 }, // D4 ("don't")
+        { freq: 261.63, dur: 2.0 }, // C4 ("let it")
+        { freq: 293.66, dur: 3.6 }, // D4 ("fade...")
+        { freq: null,   dur: 1.2 }  // breath
       ];
 
       jazzBar = 0;
-      playJazzChordVoicing(jazzChords[0], 5.4, 0.042);
+      playLingerLeftHandBar(lingerBars[0].root, lingerBars[0].arp);
       jazzCompTimer = setInterval(() => {
         if (!bgmEnabled) return;
-        jazzBar = (jazzBar + 1) % jazzChords.length;
-        playJazzChordVoicing(jazzChords[jazzBar], 5.4, 0.042);
+        jazzBar = (jazzBar + 1) % lingerBars.length;
+        playLingerLeftHandBar(lingerBars[jazzBar].root, lingerBars[jazzBar].arp);
       }, 4800);
 
       bgmStep = 0;
-      const first = saxPhrase[0];
-      playCalmSaxNote(first.freq, first.dur, 0.135, first.slide);
+      playFeltPianoNote(lingerLead[0].freq, lingerLead[0].dur, 0.14);
 
       bgmTimer = setInterval(() => {
         if (!bgmEnabled) return;
-        bgmStep = (bgmStep + 1) % saxPhrase.length;
-        const n = saxPhrase[bgmStep];
-        playCalmSaxNote(n.freq, n.dur, 0.135, n.slide);
-      }, 2400);
+        bgmStep = (bgmStep + 1) % lingerLead.length;
+        const n = lingerLead[bgmStep];
+        if (n.freq) {
+          playFeltPianoNote(n.freq, n.dur, 0.14);
+        }
+      }, 1200);
     }
 
-    function stopCozyNatureBgm() {
+    function stopFallbackSynthBgm() {
       if (bgmTimer) {
         clearInterval(bgmTimer);
         bgmTimer = null;
@@ -2030,10 +2100,6 @@
         } catch (e) {}
         bgmLoopAudio = null;
       }
-      iosHtml5AudioPool.forEach((a) => {
-        try { a.pause(); } catch (e) {}
-      });
-      iosHtml5AudioPool = [];
       if (bgmMasterGain && audioCtx) {
         try {
           bgmMasterGain.gain.cancelScheduledValues(audioCtx.currentTime);
@@ -2041,6 +2107,17 @@
           bgmMasterGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.25);
         } catch (e) {}
       }
+    }
+
+    function stopCozyNatureBgm() {
+      if (ytPlayerReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+        try { ytPlayer.pauseVideo(); } catch (e) {}
+      }
+      stopFallbackSynthBgm();
+      iosHtml5AudioPool.forEach((a) => {
+        try { a.pause(); } catch (e) {}
+      });
+      iosHtml5AudioPool = [];
     }
 
     // ==================== SUGGESTIONS FUNCTIONS (DEVELOPER-EXCLUSIVE INBOX) ====================
@@ -2150,6 +2227,7 @@
     function initApp() {
       loadPrefs();
       loadState();
+      initYtBgmPlayer();
       startCampusClock();
       if (bgmEnabled) {
         startCozyNatureBgm();
