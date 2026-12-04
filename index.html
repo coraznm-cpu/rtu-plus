@@ -1540,6 +1540,8 @@
     let bgmStep = 0;
     let bgmMasterGain = null;
     let breezeNode = null;
+    let jazzCompTimer = null;
+    let jazzBar = 0;
 
     // Prevent iOS Safari pinch-to-zoom & double-tap zoom gestures cleanly
     document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
@@ -1549,23 +1551,97 @@
       if (e.touches && e.touches.length > 1) e.preventDefault();
     }, { passive: false });
 
+    // Generate a tiny in-memory PCM WAV Blob URL so iOS Safari routes audio through the Media channel (works even on Silent Mode)
+    function createWavBlobUrl(freq, durationSec, volume, isChord) {
+      const sampleRate = 22050;
+      const numSamples = Math.floor(sampleRate * durationSec);
+      const buffer = new ArrayBuffer(44 + numSamples * 2);
+      const view = new DataView(buffer);
+      const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + numSamples * 2, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, numSamples * 2, true);
+
+      for (let i = 0; i < numSamples; i++) {
+        const t = i / sampleRate;
+        const attack = Math.min(1, t / (isChord ? 0.08 : 0.01));
+        const decay = Math.exp(-t * (isChord ? 1.15 : 28));
+        const env = attack * decay * volume;
+        let sample = 0;
+        if (isChord) {
+          // Warm felt-piano fundamental + soft octave harmonic
+          sample = Math.sin(2 * Math.PI * freq * t) * 0.78 + Math.sin(2 * Math.PI * (freq * 2) * t) * 0.16;
+        } else {
+          // Crisp water-droplet upward pitch sweep
+          const sweepFreq = freq + (660 * Math.min(1, t / 0.09));
+          sample = Math.sin(2 * Math.PI * sweepFreq * t);
+        }
+        const s = Math.max(-1, Math.min(1, sample * env));
+        view.setInt16(44 + i * 2, s * 0x7FFF, true);
+      }
+      return URL.createObjectURL(new Blob([buffer], { type: 'audio/wav' }));
+    }
+
+    let tapDropWavUrl = null;
+    let pianoNoteWavUrls = [];
+
+    function initIosMediaAudio() {
+      if (tapDropWavUrl) return;
+      try {
+        tapDropWavUrl = createWavBlobUrl(520, 0.13, 0.28, false);
+        const melodyNotes = [261.63, 329.63, 392.00, 493.88, 440.00, 349.23, 329.63, 293.66];
+        pianoNoteWavUrls = melodyNotes.map((f) => createWavBlobUrl(f, 3.4, 0.22, true));
+      } catch (e) {}
+    }
+
+    function playHtml5Wav(url, loop = false) {
+      if (!url) return null;
+      try {
+        const a = new Audio(url);
+        a.setAttribute('playsinline', '');
+        a.loop = loop;
+        const p = a.play();
+        if (p && p.catch) p.catch(() => {});
+        return a;
+      } catch (e) {
+        return null;
+      }
+    }
+
     function unlockIosAudio() {
+      initIosMediaAudio();
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) return null;
-      if (!audioCtx) {
-        audioCtx = new AudioContextClass();
+      if (AudioContextClass) {
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
       }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume().catch(() => {});
-      }
-      if (!iosAudioUnlocked && audioCtx) {
+      if (!iosAudioUnlocked) {
         try {
-          // Play an inaudible 1-sample buffer directly inside the touch/click event to unlock iOS Web Audio hardware
-          const silentBuffer = audioCtx.createBuffer(1, 1, 22050);
-          const source = audioCtx.createBufferSource();
-          source.buffer = silentBuffer;
-          source.connect(audioCtx.destination);
-          source.start(0);
+          if (audioCtx) {
+            const silentBuffer = audioCtx.createBuffer(1, 1, 22050);
+            const source = audioCtx.createBufferSource();
+            source.buffer = silentBuffer;
+            source.connect(audioCtx.destination);
+            source.start(0);
+          }
+          // Unlock iOS Safari HTML5 Media channel synchronously inside the user tap
+          const tinySilUrl = createWavBlobUrl(220, 0.05, 0.0001, false);
+          iosSilentCarrier = playHtml5Wav(tinySilUrl, false);
           iosAudioUnlocked = true;
         } catch (e) {}
       }
@@ -1576,45 +1652,108 @@
       return unlockIosAudio();
     }
 
-    function playFeltPianoNote(freq, duration = 4.2, volume = 0.14) {
+    // Warm, breathy calm saxophone voice using a triangle/sawtooth blend + formant-like lowpass sweep
+    function playCalmSaxNote(freq, duration = 3.2, volume = 0.13, slideFromFreq = null) {
       const ctx = ensureAudioContext();
       if (!ctx || !bgmMasterGain) return;
       const now = ctx.currentTime;
 
-      const osc = ctx.createOscillator();
-      const subOsc = ctx.createOscillator();
-      const filter = ctx.createBiquadFilter();
+      const bodyOsc = ctx.createOscillator();
+      const reedOsc = ctx.createOscillator();
+      const breathFilter = ctx.createBiquadFilter();
+      const warmthFilter = ctx.createBiquadFilter();
+      const vibratoOsc = ctx.createOscillator();
+      const vibratoGain = ctx.createGain();
       const env = ctx.createGain();
 
-      // Warm sine + gentle octave harmonic passed through lowpass filter for felt-piano warmth
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, now);
+      // Saxophone body + subtle reed harmonic
+      bodyOsc.type = 'triangle';
+      reedOsc.type = 'sawtooth';
 
-      subOsc.type = 'triangle';
-      subOsc.frequency.setValueAtTime(freq * 2, now);
+      if (slideFromFreq && slideFromFreq !== freq) {
+        bodyOsc.frequency.setValueAtTime(slideFromFreq, now);
+        bodyOsc.frequency.exponentialRampToValueAtTime(freq, now + 0.18);
+        reedOsc.frequency.setValueAtTime(slideFromFreq, now);
+        reedOsc.frequency.exponentialRampToValueAtTime(freq, now + 0.18);
+      } else {
+        bodyOsc.frequency.setValueAtTime(freq, now);
+        reedOsc.frequency.setValueAtTime(freq, now);
+      }
 
-      const subGain = ctx.createGain();
-      subGain.gain.setValueAtTime(0.12, now);
+      // Gentle late-onset saxophone vibrato
+      vibratoOsc.type = 'sine';
+      vibratoOsc.frequency.setValueAtTime(4.8, now);
+      vibratoGain.gain.setValueAtTime(0.0001, now);
+      vibratoGain.gain.linearRampToValueAtTime(2.2, now + Math.min(0.9, duration * 0.35));
+      vibratoOsc.connect(vibratoGain);
+      vibratoGain.connect(bodyOsc.frequency);
+      vibratoGain.connect(reedOsc.frequency);
 
-      filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(1100, now);
-      filter.frequency.exponentialRampToValueAtTime(420, now + duration);
+      const reedMix = ctx.createGain();
+      reedMix.gain.setValueAtTime(0.24, now);
 
-      // Slow cozy attack & long ambient release
+      // Mellow low-pass filter so the sax stays smooth, intimate, and lounge-calm (never harsh)
+      breathFilter.type = 'lowpass';
+      breathFilter.Q.setValueAtTime(1.6, now);
+      breathFilter.frequency.setValueAtTime(520, now);
+      breathFilter.frequency.linearRampToValueAtTime(980, now + 0.25);
+      breathFilter.frequency.exponentialRampToValueAtTime(460, now + duration);
+
+      warmthFilter.type = 'peaking';
+      warmthFilter.frequency.setValueAtTime(340, now);
+      warmthFilter.gain.setValueAtTime(3.0, now);
+
+      // Soft breathy attack & smooth release
       env.gain.setValueAtTime(0.0001, now);
-      env.gain.linearRampToValueAtTime(volume, now + 0.12);
+      env.gain.linearRampToValueAtTime(volume, now + 0.16);
+      env.gain.setValueAtTime(volume * 0.88, now + Math.max(0.2, duration - 0.65));
       env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
-      osc.connect(filter);
-      subOsc.connect(subGain);
-      subGain.connect(filter);
-      filter.connect(env);
+      bodyOsc.connect(breathFilter);
+      reedOsc.connect(reedMix);
+      reedMix.connect(breathFilter);
+      breathFilter.connect(warmthFilter);
+      warmthFilter.connect(env);
       env.connect(bgmMasterGain);
 
-      osc.start(now);
-      subOsc.start(now);
-      osc.stop(now + duration + 0.1);
-      subOsc.stop(now + duration + 0.1);
+      bodyOsc.start(now);
+      reedOsc.start(now);
+      vibratoOsc.start(now);
+
+      const stopAt = now + duration + 0.12;
+      bodyOsc.stop(stopAt);
+      reedOsc.stop(stopAt);
+      vibratoOsc.stop(stopAt);
+    }
+
+    // Soft electric-piano / Rhodes-style jazz chord comping underneath the sax
+    function playJazzChordVoicing(freqs, duration = 4.6, volume = 0.045) {
+      const ctx = ensureAudioContext();
+      if (!ctx || !bgmMasterGain) return;
+      const now = ctx.currentTime;
+
+      freqs.forEach((f, idx) => {
+        const osc = ctx.createOscillator();
+        const filter = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, now + idx * 0.03);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(720, now);
+
+        gain.gain.setValueAtTime(0.0001, now + idx * 0.03);
+        gain.gain.linearRampToValueAtTime(volume, now + idx * 0.03 + 0.14);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(bgmMasterGain);
+
+        osc.start(now + idx * 0.03);
+        osc.stop(now + duration + 0.12);
+      });
     }
 
     function startCozyNatureBgm() {
@@ -1624,10 +1763,10 @@
 
       bgmMasterGain = ctx.createGain();
       bgmMasterGain.gain.setValueAtTime(0.01, ctx.currentTime);
-      bgmMasterGain.gain.linearRampToValueAtTime(1.0, ctx.currentTime + 0.6);
+      bgmMasterGain.gain.linearRampToValueAtTime(1.0, ctx.currentTime + 0.65);
       bgmMasterGain.connect(ctx.destination);
 
-      // Soft filtered pink-ish breeze layer
+      // Subtle warm lounge air / breeze layer
       const bufferSize = ctx.sampleRate * 3;
       const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
       const data = noiseBuffer.getChannelData(0);
@@ -1637,7 +1776,7 @@
         b0 = 0.99765 * b0 + white * 0.0990460;
         b1 = 0.96300 * b1 + white * 0.2965164;
         b2 = 0.57000 * b2 + white * 1.0526913;
-        data[i] = (b0 + b1 + b2 + white * 0.1848) * 0.018;
+        data[i] = (b0 + b1 + b2 + white * 0.1848) * 0.012;
       }
 
       breezeNode = ctx.createBufferSource();
@@ -1646,35 +1785,58 @@
 
       const breezeFilter = ctx.createBiquadFilter();
       breezeFilter.type = 'lowpass';
-      breezeFilter.frequency.setValueAtTime(420, ctx.currentTime);
+      breezeFilter.frequency.setValueAtTime(360, ctx.currentTime);
 
       const breezeGain = ctx.createGain();
-      breezeGain.gain.setValueAtTime(0.24, ctx.currentTime);
+      breezeGain.gain.setValueAtTime(0.18, ctx.currentTime);
 
       breezeNode.connect(breezeFilter);
       breezeFilter.connect(breezeGain);
       breezeGain.connect(bgmMasterGain);
       breezeNode.start();
 
-      // Gentle Fmaj7 / Cmaj9 pentatonic felt-piano motif
-      const melodyNotes = [
-        261.63, // C4
-        329.63, // E4
-        392.00, // G4
-        493.88, // B4
-        440.00, // A4
-        349.23, // F4
-        329.63, // E4
-        293.66  // D4
+      // Smooth late-afternoon jazz progression (Dm9 -> G13 -> Cmaj9 -> A7alt)
+      const jazzChords = [
+        [146.83, 220.00, 261.63, 329.63, 392.00], // Dm9
+        [196.00, 246.94, 293.66, 349.23, 440.00], // G13
+        [130.81, 196.00, 246.94, 293.66, 329.63], // Cmaj9
+        [110.00, 207.65, 261.63, 311.13, 392.00]  // A7#9
       ];
 
+      // Saxophone-dominant lead phrase (note freq, duration in sec, optional pickup slide)
+      const saxPhrase = [
+        { freq: 440.00, dur: 3.1, slide: 392.00 }, // A4 (warm breathy entry)
+        { freq: 392.00, dur: 2.2, slide: null },   // G4
+        { freq: 329.63, dur: 3.4, slide: 349.23 }, // E4
+        { freq: 293.66, dur: 2.8, slide: null },   // D4
+        { freq: 392.00, dur: 2.4, slide: 349.23 }, // G4
+        { freq: 493.88, dur: 3.2, slide: 440.00 }, // B4
+        { freq: 440.00, dur: 2.3, slide: null },   // A4
+        { freq: 392.00, dur: 3.6, slide: 440.00 }, // G4
+        { freq: 329.63, dur: 3.2, slide: null },   // E4
+        { freq: 293.66, dur: 2.4, slide: 261.63 }, // D4
+        { freq: 261.63, dur: 3.8, slide: null },   // C4 (calm resolve)
+        { freq: 329.63, dur: 2.6, slide: 293.66 }  // E4 (soft turn)
+      ];
+
+      jazzBar = 0;
+      playJazzChordVoicing(jazzChords[0], 5.4, 0.042);
+      jazzCompTimer = setInterval(() => {
+        if (!bgmEnabled) return;
+        jazzBar = (jazzBar + 1) % jazzChords.length;
+        playJazzChordVoicing(jazzChords[jazzBar], 5.4, 0.042);
+      }, 4800);
+
       bgmStep = 0;
-      playFeltPianoNote(melodyNotes[0], 4.5, 0.14);
+      const first = saxPhrase[0];
+      playCalmSaxNote(first.freq, first.dur, 0.135, first.slide);
+
       bgmTimer = setInterval(() => {
         if (!bgmEnabled) return;
-        bgmStep = (bgmStep + 1) % melodyNotes.length;
-        playFeltPianoNote(melodyNotes[bgmStep], 4.5, 0.14);
-      }, 2800);
+        bgmStep = (bgmStep + 1) % saxPhrase.length;
+        const n = saxPhrase[bgmStep];
+        playCalmSaxNote(n.freq, n.dur, 0.135, n.slide);
+      }, 2400);
     }
 
     function stopCozyNatureBgm() {
@@ -1682,10 +1844,18 @@
         clearInterval(bgmTimer);
         bgmTimer = null;
       }
+      if (jazzCompTimer) {
+        clearInterval(jazzCompTimer);
+        jazzCompTimer = null;
+      }
       if (breezeNode) {
         try { breezeNode.stop(); } catch (e) {}
         breezeNode = null;
       }
+      iosHtml5AudioPool.forEach((a) => {
+        try { a.pause(); } catch (e) {}
+      });
+      iosHtml5AudioPool = [];
       if (bgmMasterGain && audioCtx) {
         try {
           bgmMasterGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.35);
@@ -1761,6 +1931,10 @@
       if (!soundEnabled) return;
       try {
         const ctx = ensureAudioContext();
+        // Play via HTML5 Media channel as well so iPhone Safari plays even with the side Mute switch on
+        if (tapDropWavUrl) {
+          playHtml5Wav(tapDropWavUrl, false);
+        }
         if (!ctx) return;
         const now = ctx.currentTime;
         const osc = ctx.createOscillator();
@@ -1790,11 +1964,13 @@
       }, 680);
     }
 
-    // Unlock iOS Web Audio on the very first touchstart or pointerdown
-    document.addEventListener('touchstart', () => {
-      unlockIosAudio();
-      if (bgmEnabled && !bgmTimer) startCozyNatureBgm();
-    }, { passive: true, capture: true });
+    // Unlock iOS Web Audio & HTML5 Media channel on the very first touchstart/touchend
+    ['touchstart', 'touchend', 'pointerdown'].forEach((evt) => {
+      document.addEventListener(evt, () => {
+        unlockIosAudio();
+        if (bgmEnabled && !bgmTimer) startCozyNatureBgm();
+      }, { passive: true, capture: true });
+    });
 
     document.addEventListener('click', (e) => {
       unlockIosAudio();
