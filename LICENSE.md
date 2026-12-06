@@ -1,4 +1,4 @@
-Copyright (c) 2026 Heart Novicio Mabini. All Rights Reserved.
+Copyright (c) 2026 Heart N. Mabini. All Rights Reserved.
 
 PROPRIETARY SOFTWARE & DESIGN NOTICE:
 The RTu+ source code, custom Boni Campus vector map, UI/UX layout, visual assets,
